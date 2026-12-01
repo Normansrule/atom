@@ -96,7 +96,7 @@ if (!app.requestSingleInstanceLock()) {
       title: "About Atom",
       message: `Atom ${app.getVersion()}`,
       detail: "Every element, computed from the equations and set in the cosmos that made it.\n\n" +
-              "Made by Thomas J. Norman. MIT License.\nThe Archivo typeface is used under the SIL Open Font License.\n\n" + SITE,
+              "Made by Aleksander Norman. MIT License.\nThe Archivo typeface is used under the SIL Open Font License.\n\n" + SITE,
       buttons: ["OK"],
     });
   }

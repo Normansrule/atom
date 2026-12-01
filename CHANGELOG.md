@@ -2,6 +2,11 @@
 
 Atom follows [semantic versioning](https://semver.org). The newest release is at the top.
 
+## [2.3.1] - 2026-11-27
+
+### Changed
+- Atom is made by Aleksander Norman. His name is now on the website, the teacher guide, the handout, the license, the desktop apps' About boxes and package records, and in all eleven languages. The teacher guide and the handout no longer name a university, because the affiliation they gave was not his.
+
 ## [2.3.0] - 2026-11-25
 
 Atom in eleven languages, with display options for readers who need them, a security pass over the site, the apps, and the release pipeline, and measured electron energies beside the estimates. Version 2.2.0 was prepared and never published; this release carries all of it, and its entry follows this one.

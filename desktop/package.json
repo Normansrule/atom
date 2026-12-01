@@ -1,10 +1,10 @@
 {
   "name": "atom-periodic-table",
   "productName": "Atom",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "Every element, computed from the equations and set in the cosmos that made it. Fall into any one, down to the quarks.",
   "author": {
-    "name": "Thomas J. Norman",
+    "name": "Aleksander Norman",
     "email": "normansrule@users.noreply.github.com",
     "url": "https://github.com/normansrule/atom"
   },
@@ -26,7 +26,7 @@
   "build": {
     "appId": "io.github.normansrule.atom",
     "productName": "Atom",
-    "copyright": "Copyright © 2026 Thomas J. Norman. MIT License.",
+    "copyright": "Copyright © 2026 Aleksander Norman. MIT License.",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -80,7 +80,7 @@
       "category": "Education",
       "synopsis": "A living periodic table you can fall into, down to the quarks",
       "description": "Every element's electron cloud computed live from the equations, set in the cosmos that made it, with a zoom from any element down to its quarks.",
-      "maintainer": "Thomas J. Norman <normansrule@users.noreply.github.com>",
+      "maintainer": "Aleksander Norman <normansrule@users.noreply.github.com>",
       "target": [
         {
           "target": "AppImage",

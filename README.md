@@ -234,4 +234,4 @@ Constants are from the Committee on Data of the International Science Council (C
 
 ## License
 
-MIT License. Made by Thomas J. Norman. The Archivo typeface is used under the SIL Open Font License; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT License. Made by Aleksander Norman. The Archivo typeface is used under the SIL Open Font License; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

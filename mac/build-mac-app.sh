@@ -92,7 +92,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>LSApplicationCategoryType</key><string>public.app-category.education</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSSupportsAutomaticGraphicsSwitching</key><true/>
-  <key>NSHumanReadableCopyright</key><string>Thomas J. Norman. MIT License. Archivo typeface under the SIL Open Font License.</string>
+  <key>NSHumanReadableCopyright</key><string>Aleksander Norman. MIT License. Archivo typeface under the SIL Open Font License.</string>
 </dict>
 </plist>
 PLIST

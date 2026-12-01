@@ -896,7 +896,7 @@
 "n": 1,
 "slice": "site"
 },
-"<b>It is free</b> and open source (MIT License), made by a professor at California State University, Dominguez Hills. It costs nothing and sells nothing.": {
+"<b>It is free</b> and open source (MIT License), made by Aleksander Norman. It costs nothing and sells nothing.": {
 "in": [
 "handout"
 ],
@@ -11180,21 +11180,21 @@
 "n": 1,
 "slice": "site"
 },
-"Made by Thomas J. Norman, California State University, Dominguez Hills. Corrections and requests are welcome as issues on GitHub.": {
-"in": [
-"teachers"
-],
-"n": 1,
-"slice": "site"
-},
-"Made by Thomas J. Norman. Constants are CODATA 2022, quark masses PDG 2026, spectral lines NIST. Corrections and requests are welcome as issues on GitHub: github.com/Normansrule/atom.": {
+"Made by Aleksander Norman. Constants are CODATA 2022, quark masses PDG 2026, spectral lines NIST. Corrections and requests are welcome as issues on GitHub: github.com/Normansrule/atom.": {
 "in": [
 "handout"
 ],
 "n": 1,
 "slice": "site"
 },
-"Made by Thomas J. Norman. MIT License. Constants are CODATA 2022, quark masses PDG 2026, spectral lines NIST. Undiscovered physics appears here only as open questions.": {
+"Made by Aleksander Norman. Corrections and requests are welcome as issues on GitHub.": {
+"in": [
+"teachers"
+],
+"n": 1,
+"slice": "site"
+},
+"Made by Aleksander Norman. MIT License. Constants are CODATA 2022, quark masses PDG 2026, spectral lines NIST. Undiscovered physics appears here only as open questions.": {
 "in": [
 "site"
 ],
