@@ -894,6 +894,258 @@ function mixPartner(n,l,m){ if(n<5) return [n+1,l+1,m]; if(l===0) return [n-1,1,
 function sig(x,d){ if(!x) return 0; var e=Math.floor(Math.log10(Math.abs(x)))-d+1, p=Math.pow(10,e); return Math.round(x/p)*p; }
 function subNum(n){ return String(n).split("").map(function(c){ return "₀₁₂₃₄₅₆₇₈₉".charAt(+c); }).join(""); }
 
+  /* ------------------------------------------------------------ 2.4: the Particles lab's four new parts, as data and arithmetic
+     Fermions and bosons, gluons and color, the Higgs up close, and reactions and antimatter. Every number here is read from SMP
+     and MK (PDG 2026, CODATA 2022) or carries its source beside it; the drawing and the words are in labs-sm2.js. The research
+     notes these numbers were checked against are kept outside the repository (atom-research, December 12, 2026). */
+
+  /* spin as a number, read from SMP's spin field ("1/2", "1", "0"): half an odd whole number is a fermion, a whole number a boson */
+  function smSpin(p){ var m=/^(\d+)(?:\/(\d+))?$/.exec(String(p.spin)); return m?(+m[1])/(m[2]?+m[2]:1):NaN; }
+  function smFermion(p){ var h=smSpin(p)*2; return Math.abs(h-Math.round(h))<1e-9&&Math.round(h)%2===1; }
+  function smKinds(){ var f=[], b=[]; SMP.forEach(function(p){ (smFermion(p)?f:b).push(p.id); }); return {f:f, b:b}; }
+
+  /* the levels lab: n identical particles on a ladder of `levels` levels, lowest first. Fermions take two to a level (one spin up,
+     one spin down: the exclusion principle); bosons may all share the lowest. Returns the count on each level. */
+  var LADDER=5;
+  function fillLevels(n, fermion, levels){ var L=[], i; levels=levels||LADDER; for(i=0;i<levels;i++) L.push(0);
+    if(!fermion){ L[0]=n; return L; }
+    for(i=0;i<levels&&n>0;i++){ L[i]=Math.min(2,n); n-=L[i]; } return L; }
+
+  /* color: three charges; a gluon carries one color and one anticolor (3 × 3 pairings), less the one colorless mix */
+  var SM_COLORS=3;
+  function gluonCount(){ return SM_COLORS*SM_COLORS-1; }
+  /* the strong coupling at the Z boson's mass, PDG 2026, Review 1 (Physical Constants), Table 1.1, revised May 2026 */
+  var ALPHA_S={v:0.1180, u:0.0009};
+
+  /* where the proton's mass comes from: lattice QCD, MS-bar scheme at 2 GeV. Y.-B. Yang, J. Liang, Y.-J. Bi, Y. Chen, T. Draper,
+     K.-F. Liu, Z. Liu, "Proton Mass Decomposition from the QCD Energy Momentum Tensor", Phys. Rev. Lett. 121, 212001 (2018),
+     arXiv:1808.08677; the published abstract's percentages (the arXiv abstract says 33 and 37 for the first two). The four add to
+     100. u is the statistical and systematic uncertainty, in points. */
+  var PMASS=[{k:"quark", p:32, u:[4,4]}, {k:"glue", p:36, u:[5,4]}, {k:"anomaly", p:23, u:[1,1]}, {k:"masses", p:9, u:[2,1]}];
+  /* the share of the proton's mass the Higgs field gives its three quarks, from SMP's running masses and the proton's mass in MK */
+  function higgsShare(){ return (2*smP("u").mev+smP("d").mev)/MK.mp; }
+
+  /* the Higgs boson's decays as the Standard Model predicts them for a mass of 125 GeV: PDG 2026, Review 11 (Status of Higgs Boson
+     Physics; Cepeda, Reina, and Savard), Table 11.2, compiled from the LHC Higgs Working Group. st: obs (observed), ev (evidence
+     only), no (not yet seen), with the year the observation or the first evidence was published:
+       gamma gamma and ZZ*: the discovery papers, ATLAS and CMS, Phys. Lett. B 716 (2012) 1 and 30;
+       WW*: ATLAS, 6.1 standard deviations, Phys. Rev. D 92 (2015) 012006;
+       tau tau: CMS, 5.9, Phys. Lett. B 779 (2018) 283;
+       b bbar: ATLAS 5.4, Phys. Lett. B 786 (2018) 59, and CMS 5.6, Phys. Rev. Lett. 121 (2018) 121801;
+       mu mu: CMS 3.0, JHEP 01 (2021) 148 (ATLAS 3.4 in Phys. Rev. Lett. 135 (2025) 231802; ATLAS 4.3, preliminary, CERN,
+         December 8, 2026);
+       Z gamma: ATLAS and CMS together, 3.4, Phys. Rev. Lett. 132 (2024) 021803;
+       c cbar and gg: not observed (PDG 2026, Section 11.3.1; gg is not searched for directly).
+     The predicted total width is 4.1 MeV (same review, Section 11.2.5.3); the measured one, PDG 2026's average, 3.0 +1.5 -0.7 MeV. */
+  var HDEC=[{c:"bb̄", br:0.582, st:"obs", y:2018}, {c:"WW*", br:0.214, st:"obs", y:2015}, {c:"gg", br:0.0818, st:"no"},
+    {c:"ττ", br:0.0627, st:"obs", y:2018}, {c:"cc̄", br:0.0289, st:"no"}, {c:"ZZ*", br:0.0262, st:"obs", y:2012},
+    {c:"γγ", br:0.00227, st:"obs", y:2012}, {c:"Zγ", br:0.00153, st:"ev", y:2024}, {c:"μμ", br:0.000218, st:"ev", y:2021}];
+  var H_WIDTH=4.1, H_WIDTH_MEAS=[3.0, 1.5, 0.7];
+
+  /* mesons: a quark and an antiquark, keyed quark-antiquark. Masses from the PDG 2026 Summary Tables (light unflavored mesons and
+     strange mesons): pi+- 139.57039 MeV, pi0 134.9768 MeV, K+- 493.677 MeV. The neutral kaons are named without a mass here, and
+     strange-antistrange makes no meson Atom lists. The pi0 is a quantum mix of up-antiup and down-antidown. */
+  var MESON={"u-u":{s:"π⁰", m:134.9768}, "d-d":{s:"π⁰", m:134.9768}, "u-d":{s:"π⁺", m:139.57039}, "d-u":{s:"π⁻", m:139.57039},
+    "u-s":{s:"K⁺", m:493.677}, "s-u":{s:"K⁻", m:493.677}, "d-s":{s:"K⁰", m:null}, "s-d":{s:"K̄⁰", m:null}, "s-s":{s:"", m:null}};
+  function meson(q, a){ var M=MESON[q+"-"+a]||{s:"", m:null}; return {q3:smP(q).q3-smP(a).q3, sym:M.s, mev:M.m}; }
+
+  /* "Can this happen?": the particles in the reactions, and what each one carries. q3 is the charge in thirds of e, B the baryon
+     number, L the electron, muon, and tau numbers, f 1 for a fermion, m the mass in MeV. A neutrino's mass is under 0.45 eV
+     (NU_EV) and counts as zero. Masses: SMP and MK; the pions from the PDG 2026 Summary Tables (above). */
+  var RP={p:{h:"p", q3:3, B:1, L:[0,0,0], f:1, m:MK.mp}, n:{h:"n", q3:0, B:1, L:[0,0,0], f:1, m:MK.mn},
+    "e-":{h:"e⁻", q3:-3, B:0, L:[1,0,0], f:1, m:smP("e").mev}, "e+":{h:"e⁺", q3:3, B:0, L:[-1,0,0], f:1, m:smP("e").mev},
+    "mu-":{h:"μ⁻", q3:-3, B:0, L:[0,1,0], f:1, m:smP("mu").mev}, "mu+":{h:"μ⁺", q3:3, B:0, L:[0,-1,0], f:1, m:smP("mu").mev},
+    ve:{h:"ν<sub>e</sub>", q3:0, B:0, L:[1,0,0], f:1, m:0}, "ve~":{h:"ν̄<sub>e</sub>", q3:0, B:0, L:[-1,0,0], f:1, m:0},
+    vm:{h:"ν<sub>μ</sub>", q3:0, B:0, L:[0,1,0], f:1, m:0}, "vm~":{h:"ν̄<sub>μ</sub>", q3:0, B:0, L:[0,-1,0], f:1, m:0},
+    "pi+":{h:"π⁺", q3:3, B:0, L:[0,0,0], f:0, m:MESON["u-d"].m}, pi0:{h:"π⁰", q3:0, B:0, L:[0,0,0], f:0, m:MESON["u-u"].m},
+    g:{h:"γ", q3:0, B:0, L:[0,0,0], f:0, m:0}};
+  /* the cases, and what nature says. v: yes (seen), no (never seen), nucleus (a free particle cannot, a nucleus can). Numbers:
+       n: mean life 878.3 s; mu: 2.1969811 microseconds; pi+: 2.6033e-8 s, to mu+ nu_mu 99.9877 percent; pi0: 8.43e-17 s, to two
+       photons 98.823 percent (PDG 2026 Summary Tables: N baryons, leptons, light unflavored mesons);
+       fluorine-18: half-life 109.77 minutes (ENSDF, A = 18 evaluation, Tilley et al., Nucl. Phys. A595, 1 (1995), via NuDat 3);
+       the proton: p -> e+ pi0 has a partial lifetime over 2.4e34 years at 90 percent confidence (Super-Kamiokande I-IV,
+       April 1996 to May 2018, Phys. Rev. D 102, 112011 (2020), arXiv:2010.16098). Super-Kamiokande's limit for p -> e+ gamma is
+       not in Atom's sources, so the sentence quotes the e+ pi0 search and says so. */
+  var RX=[{id:"n", a:["n"], b:["p","e-","ve~"], v:"yes"}, {id:"mu", a:["mu-"], b:["e-","ve~","vm"], v:"yes"},
+    {id:"pi", a:["pi+"], b:["mu+","vm"], v:"yes"}, {id:"pi0", a:["pi0"], b:["g","g"], v:"yes"},
+    {id:"pet", a:["p"], b:["n","e+","ve"], v:"nucleus"}, {id:"ann", a:["e+","e-"], b:["g","g"], v:"yes"},
+    {id:"pdec", a:["p"], b:["e+","g"], v:"no"}, {id:"nbad", a:["n"], b:["p","e-"], v:"no"}];
+  var RX_NUM={n:878.3, mu:2.1969811, pi:26.033, piBr:99.9877, pi0:8.43, pi0Br:98.823, f18:109.77, pLim:2.4};
+  /* the books a reaction keeps: each quantity before and after, and whether it is kept. Mass is kept when what comes out is no
+     heavier than what goes in; spin when the number of fermions changes by an even number (half-whole spins pair up). */
+  function rxCheck(c){ var sum=function(list, f){ return list.reduce(function(s, k){ return s+f(RP[k]); }, 0); }, r={};
+    r.q=[sum(c.a, function(x){ return x.q3; }), sum(c.b, function(x){ return x.q3; })];
+    r.B=[sum(c.a, function(x){ return x.B; }), sum(c.b, function(x){ return x.B; })];
+    r.L=[0,1,2].map(function(i){ return [sum(c.a, function(x){ return x.L[i]; }), sum(c.b, function(x){ return x.L[i]; })]; });
+    r.f=[sum(c.a, function(x){ return x.f; }), sum(c.b, function(x){ return x.f; })];
+    r.m=[sum(c.a, function(x){ return x.m; }), sum(c.b, function(x){ return x.m; })];
+    r.ok={q:r.q[0]===r.q[1], B:r.B[0]===r.B[1], L:r.L.map(function(x){ return x[0]===x[1]; }), f:(r.f[0]-r.f[1])%2===0, m:r.m[1]<r.m[0]};
+    r.laws=r.ok.q&&r.ok.B&&r.ok.L.every(Boolean)&&r.ok.f;
+    r.verdict=r.laws?(r.ok.m?"yes":"nucleus"):"no";
+    return r; }
+  /* a positron and an electron, nearly at rest, leave as two photons sharing their energy: each carries one electron's mass */
+  function annihilationKeV(){ return smP("e").mev*1000; }
+
+  /* ------------------------------------------------------------ Up and coming (2.4)
+     Twenty-seven results that are new, under way, or still argued about, as of December 2026, in six groups. Each has a status, the
+     date of its newest source, a plain explanation, a few key numbers, and its sources. The research behind them opened each source
+     on December 12, 2026 and wrote down what it could not confirm; that is honored here: no nuclear clock is described as losing
+     "one second in N million years" (the sources disagree), the island of stability gets no numbers (none were opened), the
+     LHCb count of new hadrons is left out (no LHCb source), and where sources differ (92 antiprotons in CERN Courier, "around 100"
+     from MPIK) the CERN figure is used.
+     A number in a value is written {1.2} and shown in the reader's notation; a year is written plain. Links name the source by its
+     arXiv number or its site, never by a title in English. */
+  var NEXT_G=[["nu",TT("Neutrinos",{})],["mw",TT("The muon and the W")],["hc",TT("The Higgs and new colliders")],
+    ["ca",TT("Clocks and antimatter")],["dm",TT("Dark matter and new hadrons")],["el",TT("Elements, neutrons, and protons")]];
+  var NEXT_ST={measured:TT("Measured",{}), limit:TT("Limit only"), hint:TT("A hint"), building:TT("Being built"), planned:TT("Planned",{}),
+    decision:TT("Decision due"), hold:TT("On hold"), achieved:TT("Achieved",{}), paused:TT("Paused",{}), prediction:TT("Prediction",{}),
+    disputed:TT("Disputed",{}), settled:TT("Settled",{}), open:TT("Open puzzle"), searching:TT("Still searching")};
+  var AX="https://arxiv.org/abs/";
+  var NEXT=[
+    /* ---- neutrinos */
+    {id:"katrin", g:"nu", st:"limit", d:"2026-10", t:TT("Weighing the neutrino"),
+     x:TT("Neutrinos have mass, but nobody knows how much. KATRIN, in Karlsruhe, Germany, weighs them indirectly: it measures, very precisely, the energies of electrons from the beta decay of tritium near the highest energy they can have. Its best result, from 259 days of data, puts the neutrino's mass below 0.45 electron volts, and with all its data it expects to reach about 0.3."),
+     n:[["< {0.45} eV",TT("the neutrino's mass at most (90 percent confidence)")],["{0.3} eV",TT("the sensitivity KATRIN aims for with all its data")]],
+     s:[[AX+"2406.13516","2024-06"],[AX+"2601.00248","2026-10"]]},
+    {id:"juno", g:"nu", st:"hint", d:"2026-09", t:TT("JUNO: a first hint of which neutrino is heaviest"),
+     x:TT("JUNO is a 20,000-ton ball of liquid, 700 meters underground in southern China, that flashes when an antineutrino hits it; the antineutrinos come from nuclear reactors about 52 kilometers away. Running since August 2025, it has already measured two of the numbers that govern how neutrinos change kind more precisely than all earlier experiments together. Together with accelerator data it slightly favors the ordering in which the third neutrino is the heaviest, at about 2 standard deviations: a hint, not a discovery."),
+     n:[["({7.388} ± {0.078}) × 10⁻⁵ eV²",TT("the smaller difference between the neutrino masses squared")],["{2.1}σ",TT("the strength of the hint for the normal ordering")],["{207.2}",TT("days of data in the September 2026 result")]],
+     s:[[AX+"2609.37895","2026-09"],["https://english.ihep.cas.cn/nw/han/y26/202606/t20260610_1161472.html","2026-06"]]},
+    {id:"dune", g:"nu", st:"building", d:"2026-06", t:TT("DUNE: a neutrino beam through the Earth"),
+     x:TT("The Deep Underground Neutrino Experiment will send the world's most intense neutrino beam 1,300 kilometers through the Earth, from Fermilab near Chicago to giant tanks of liquid argon in South Dakota. Comparing how neutrinos and antineutrinos change kind on the way could show whether nature treats matter and antimatter differently. First beam physics is planned for 2031; an April 2026 review found construction bids well above estimates, so that date could slip."),
+     n:[["{1300} km",TT("from Fermilab to the far detectors")],["{1.2} MW",TT("beam power in the first phase")],["2031",TT("planned start of beam physics")]],
+     s:[["https://arxiv.org/html/2503.23744v1","2025-03"],["https://pac.fnal.gov/wp-content/uploads/2026/06/Public_PAC_Report_April_2026.pdf","2026-06"]]},
+    {id:"hyperk", g:"nu", st:"building", d:"2025-08", t:TT("Hyper-Kamiokande: a giant new tank of water"),
+     x:TT("Hyper-Kamiokande is a tank of ultra-pure water being built 600 meters under a mountain in Hida, Japan, with a usable volume 8.4 times that of Super-Kamiokande. It will catch neutrinos sent 295 kilometers from the J-PARC accelerator, and neutrinos from the Sun, the air, and exploding stars, and it will watch for protons decaying. Its main cavern was finished on July 31, 2025, and it is scheduled to start in 2028."),
+     n:[["{260000} m³",TT("of ultra-pure water")],["> {20000}",TT("new light sensors")],["2028",TT("scheduled start")]],
+     s:[["https://www.icrr.u-tokyo.ac.jp/prwps/wp-content/uploads/HKpressrelease_v1.9_2.pdf","2025-08"],[AX+"1805.04163","2018-05"]]},
+    {id:"0vbb", g:"nu", st:"searching", d:"2026-03", t:TT("Is the neutrino its own antiparticle?"),
+     x:TT("If the neutrino is its own antiparticle, some nuclei should be able to give off two electrons and no neutrinos at all, a decay that would make matter without making antimatter. KamLAND-Zen in Japan watched 745 kilograms of xenon enriched in xenon-136 and saw none, so that decay must take longer than 3.8 × 10²⁶ years. Planned experiments with a ton or more of material, LEGEND-1000 and nEXO, aim to reach about 10²⁸ years."),
+     n:[["> {3.8} × 10²⁶",TT("years: the shortest half-life still allowed for xenon-136 (90 percent confidence)")],["{745} kg",TT("of enriched xenon watched by KamLAND-Zen")],["~10²⁸",TT("years: what LEGEND-1000 and nEXO aim to reach")]],
+     s:[[AX+"2406.11438","2026-03"],[AX+"2107.11462","2021-07"],[AX+"2106.16243","2021-06"]]},
+    /* ---- the muon and the W */
+    {id:"g2", g:"mw", st:"measured", d:"2026-04", t:TT("The muon's magnetism: experiment and theory agree"),
+     x:TT("The muon, a heavy cousin of the electron, behaves like a tiny magnet whose strength can be both measured and calculated. In June 2025 Fermilab's Muon g-2 experiment gave its final value, to 127 parts per billion, and a new Standard Model prediction that uses lattice QCD for the hardest piece agrees with it. The prediction is about four times less precise than the measurement, and an older way of computing that piece gives answers that disagree with each other, so the test goes on."),
+     n:[["{127} ppb",TT("the precision of Fermilab's final measurement")],["({38} ± {63}) × 10⁻¹¹",TT("experiment minus theory: no gap at today's precision")]],
+     s:[[AX+"2506.03069","2025-06"],[AX+"2505.21476","2025-05"],[AX+"2407.10913","2026-04"]]},
+    {id:"wmass", g:"mw", st:"measured", d:"2026-05", t:TT("The W boson's mass: one stubborn outlier"),
+     x:TT("The Standard Model predicts the W boson's mass from other measurements. In 2022 Fermilab's CDF experiment reported a W noticeably heavier than predicted, which could have pointed to unknown particles. ATLAS (2024) and CMS (2026) have since measured values that match the prediction, and the 2026 world average, which leaves CDF out, agrees with it. Nobody has found what makes the CDF result different."),
+     n:[["{80362.5} ± {7.7} MeV",TT("the 2026 world average, without CDF")],["{80357} ± {6} MeV",TT("the Standard Model's prediction")],["{80433.5} ± {9.4} MeV","CDF, 2022"]],
+     s:[["https://pdg.lbl.gov/2026/reviews/rpp2026-rev-w-mass.pdf","2026-05"],[AX+"2403.15085","2024-03"],[AX+"2412.13872","2026-04"],["https://news.fnal.gov/2022/04/cdf-collaboration-at-fermilab-announces-most-precise-ever-measurement-of-w-boson-mass/","2022-04"]]},
+    /* ---- the Higgs and new colliders */
+    {id:"hh", g:"hc", st:"limit", d:"2026-02", t:TT("Does the Higgs boson pull on itself?"),
+     x:TT("The shape of the Higgs field depends partly on how strongly Higgs bosons interact with each other. That shows up when one collision makes two Higgs bosons, which is extremely rare. Combining their data in 2026, ATLAS and CMS still could not see such pairs, so the self-coupling is only boxed in. The High-Luminosity LHC is expected to observe the pairs and measure it to better than 30 percent."),
+     n:[["{-0.71} … {6.1}",TT("the range still allowed, in units of the Standard Model's value (95 percent confidence)")],["< {30}%",TT("the precision expected from the High-Luminosity LHC")]],
+     s:[[AX+"2602.23991","2026-02"],["https://cms-results.web.cern.ch/cms-results/public-results/publications/HIG-25-002/ESU2025_ATLAS_CMS_submitted_ESU.pdf","2025-03"]]},
+    {id:"hllhc", g:"hc", st:"building", d:"2026-12", t:TT("The LHC shuts down to come back stronger"),
+     x:TT("The Large Hadron Collider made its last collisions of this era on June 27, 2026, and Long Shutdown 3 began two days later. Over up to four years, more than 1.2 kilometers of the collider are being replaced, and ATLAS and CMS are getting new inner trackers, to build the High-Luminosity LHC, which will make many more collisions. The upgraded collider is due back in mid-2030."),
+     n:[["> {1.2} km",TT("of the collider being replaced")],["2030",TT("planned restart, in the middle of the year")],["2041",TT("planned end of the LHC's run")]],
+     s:[["https://home.cern/science/long-shutdown-3/","2026-12"],["https://home.cern/the-cern-council-decided-to-update-the-european-strategy-for-particle-physics/","2026-05"]]},
+    {id:"fcc", g:"hc", st:"decision", d:"2026-05", t:TT("Europe picks its next big collider"),
+     x:TT("On May 22, 2026, the CERN Council named the Future Circular Collider, in its electron-positron form, as the preferred next flagship at CERN. The 2025 feasibility study describes a 90.7-kilometer ring about 200 meters under the Geneva area that would first study the Higgs boson with extreme precision, and could later collide protons. Nothing is approved yet: the money has to be found, and the Council aims to decide by 2028."),
+     n:[["{90.7} km",TT("around the ring")],["{15} × 10⁹ CHF",TT("estimated cost of the first stage, in Swiss francs")],["2028",TT("the year a decision is aimed for")]],
+     s:[["https://home.cern/the-cern-council-decided-to-update-the-european-strategy-for-particle-physics/","2026-05"],["https://home.cern/cern-releases-report-feasibility-possible-future-circular-collider/","2025-03"]]},
+    {id:"cepc", g:"hc", st:"hold", d:"2026-09", t:TT("China's CEPC collider is on hold"),
+     x:TT("China's Institute of High Energy Physics designed the Circular Electron Positron Collider as its own factory for Higgs bosons. It is not in China's five-year plan for 2026 to 2030, so it will not be built in that time. The institute will keep refining the design, aims to be a major partner in CERN's planned collider, and will propose CEPC again if that collider is not approved before 2030."),
+     n:[["2026–2030",TT("the five-year plan that leaves CEPC out")]],
+     s:[["https://indico.ijclab.in2p3.fr/event/12648/contributions/40778/attachments/28498/42797/CEPC-Higgs%20Hunting2.pdf","2026-09"]]},
+    {id:"eic", g:"hc", st:"building", d:"2026-05", t:TT("The Electron-Ion Collider rises from RHIC"),
+     x:TT("Brookhaven's Relativistic Heavy Ion Collider made its final collisions on February 6, 2026, after 25 years, and work to turn it into the Electron-Ion Collider began that April. The new machine will collide spinning electrons with spinning protons and nuclei, mapping how quarks and gluons are arranged inside and how they give the proton its mass and spin. The project expects to start operating before 2040."),
+     n:[["{20}–{100} GeV",TT("collision energy")],["~{70}%",TT("of each beam's spins lined up")],["2040",TT("operations are expected to start before this year")]],
+     s:[["https://www.ipac26.org/prepress/pdf/WEP1319.pdf","2026-05"],["https://www.bnl.gov/newsroom/news.php?a=122794","2026-02"],["https://www.bnl.gov/newsroom/news.php?a=122807","2026-02"]]},
+    /* ---- clocks and antimatter */
+    {id:"thclock", g:"ca", st:"achieved", d:"2026-10", t:TT("The first nuclear clocks"),
+     x:TT("Almost every nucleus needs X-rays or gamma rays to jump to a higher energy, but thorium-229 has a state so low that an ultraviolet laser near 148 nanometers can reach it. It was excited with a laser for the first time in 2024. In October 2026 two groups, one in Vienna and Braunschweig and one at Tsinghua University in Beijing, ran thorium nuclei held in small crystals as clocks. They are still less stable than the best atomic clocks, but they could become compact, rugged timekeepers and sensitive tests of whether nature's constants drift."),
+     n:[["{148.3821} nm",TT("the wavelength of the nuclear transition")],["{8.35574} eV",TT("its energy")],["> {24} h",TT("how long the Vienna clock ran on its own")]],
+     s:[["https://www.tuwien.at/fileadmin/Assets/tu-wien/News/2024/Thorium_Preprint.pdf","2024-03"],["https://arxiv.org/pdf/2406.18719","2024-06"],["https://www.nist.gov/news-events/news/2024/09/major-leap-nuclear-clock-paves-way-ultraprecise-timekeeping","2024-09"],[AX+"2606.04997","2026-06"],[AX+"2606.08870","2026-10"],["https://www.tuwien.at/en/tu-wien/news/press-releases/news/die-erste-selbststabilisierende-atomkernuhr-tickt-in-wien","2026-10"],["https://www.tsinghua.edu.cn/info/1175/128595.htm","2026-10"]]},
+    {id:"hbarg", g:"ca", st:"measured", d:"2023-11", t:TT("Antimatter falls down"),
+     x:TT("In 2023 CERN's ALPHA-g experiment trapped groups of about 100 antihydrogen atoms in a tall magnetic bottle, slowly opened the top and the bottom, and counted where they escaped. Most left through the bottom, as ordinary hydrogen would: antimatter is pulled toward the Earth. The measurement is rough, and experiments at CERN now aim to pin it down to about 1 percent."),
+     n:[["{0.75} ± {0.13} ± {0.16} g",TT("antihydrogen's measured fall, in units of ordinary gravity")],["{1}%",TT("the precision now being aimed for")]],
+     s:[["https://cerncourier.com/a/alpha-g-clocks-the-freefall-of-antihydrogen/","2023-11"]]},
+    {id:"hbarhf", g:"ca", st:"measured", d:"2026-07", t:TT("Antihydrogen's light matches hydrogen's"),
+     x:TT("If matter and antimatter obey mirror-image laws, antihydrogen should absorb exactly the same frequencies as hydrogen. In 2026 ALPHA measured a tiny split in antihydrogen's lowest energy level with microwaves and found that it matches hydrogen's to 4 parts per million, 100 times more precisely than its first try in 2017. Cooling positrons with laser-cooled beryllium ions let the team trap about 1,500 antiatoms a run."),
+     n:[["{4} ppm",TT("agreement with hydrogen, 2026")],["{400} ppm",TT("the first such measurement, 2017")],["~{1500}",TT("antihydrogen atoms per run")]],
+     s:[["https://cerncourier.com/a/antihydrogen-toes-the-line/","2026-07"]]},
+    {id:"truck", g:"ca", st:"achieved", d:"2026-06", t:TT("Antimatter goes for a drive"),
+     x:TT("CERN's Antimatter Factory is the only place that makes slow antiprotons, and its magnets are too noisy for the finest measurements. The BASE collaboration built a portable superconducting trap, BASE-STEP, and on March 24, 2026, carried 92 antiprotons on a truck around CERN's site and back, the first controlled transport of antimatter. The goal is a trip of about 10 hours to a quieter lab in Düsseldorf, Germany."),
+     n:[["{92}",TT("antiprotons on the test drive")],["{4} h",TT("how long the trap runs without outside power")],["{8.2} K",TT("its magnet must stay colder than this")]],
+     s:[["https://cerncourier.com/a/antimatter-hits-the-road/","2026-06"],["https://www.mpi-hd.mpg.de/mpi/en/public-relations/news/news-item/antimatter-on-the-move","2026-03"],["https://base.web.cern.ch/first-transport-of-antiprotons-in-our-open-penning-trap-system-base-step/",""]]},
+    /* ---- dark matter and new hadrons */
+    {id:"lz", g:"dm", st:"searching", d:"2026-09", t:TT("LZ: the most sensitive dark matter search, and one strange event"),
+     x:TT("LUX-ZEPLIN watches 10 tonnes of liquid xenon a mile underground in South Dakota for the faint flash of a dark matter particle bumping a xenon nucleus. In December 2025 it reported no sign of light dark matter, and for the first time it saw neutrinos from the Sun bumping xenon nuclei, a fog every later search must see through. In September 2026 it reported one event at an unusually high energy that known backgrounds struggle to explain. With one event at 2.6 standard deviations, the team says plainly that it is not a discovery."),
+     n:[["{10} t",TT("of liquid xenon")],["{417}",TT("days of data in the December 2025 result")],["{2.6}σ",TT("how unusual the September 2026 event is, overall")]],
+     s:[["https://newscenter.lbl.gov/2025/12/08/lz-sets-a-worlds-best-in-the-hunt-for-galactic-dark-matter/","2025-12"],["https://lz.lbl.gov/","2026-09"],["https://www.bnl.gov/newsroom/news.php?a=123133","2026-09"]]},
+    {id:"xlzd", g:"dm", st:"planned", d:"2026-07", t:TT("XLZD: the next giant xenon detector"),
+     x:TT("Most of the scientists behind LZ, XENONnT, and DARWIN have joined forces on XLZD, a planned detector with about 60 tonnes of liquid xenon. It would push the dark matter search down to where neutrinos from the Sun and the air become an unavoidable background, and it would also look for a rare decay that could show whether neutrinos are their own antiparticles. Four underground labs, in the United Kingdom, Italy, Canada, and the United States, are candidates; none had been chosen by mid-2026."),
+     n:[["{60} t",TT("of liquid xenon in the design")],["> {400}",TT("scientists in the collaboration")]],
+     s:[[AX+"2410.17137","2025-10"],["https://indico.global/event/16618/contributions/154467/attachments/74496/144562/20260730-LightDM-2026-Brunner-finalv1.pdf","2026-07"]]},
+    {id:"admx", g:"dm", st:"searching", d:"2025-10", t:TT("ADMX: tuning a radio for axions"),
+     x:TT("Axions are proposed particles, extremely light, that could be the dark matter and also explain why the strong force respects mirror symmetry. ADMX, at the University of Washington, uses a strong magnet and a tunable microwave cavity cooled close to absolute zero, hoping axions turn into faint radio waves at one exact frequency. Its 2025 results ruled out the hardest-to-see standard kind of axion in a narrow range of masses, if axions are all of the dark matter. No axion has been seen."),
+     n:[["{3.27}–{3.34} μeV",TT("the axion masses ruled out in 2025")],["{1.10}–{1.31} GHz",TT("the frequencies of its latest search")]],
+     s:[[AX+"2408.15227","2025-05"],[AX+"2504.07279","2025-10"]]},
+    {id:"exotic", g:"dm", st:"measured", d:"2026-01", t:TT("Particles of four and five quarks"),
+     x:TT("For decades every known hadron was three quarks, like the proton, or a quark and an antiquark. In 2015 CERN's LHCb experiment reported two particles that fit five quarks, called pentaquarks, and in 2021 it found a tetraquark with two charm quarks that lives unusually long. Physicists still argue whether these are tight lumps of quarks or looser molecules of two hadrons. Next on LHCb's list is a tetraquark with two bottom quarks, predicted to be stable against the strong force."),
+     n:[["{4449.8} MeV",TT("the narrower of the two 2015 pentaquarks")],["~{3875} MeV",TT("the 2021 tetraquark with two charm quarks")]],
+     s:[[AX+"1507.03414","2015-07"],[AX+"2109.01038","2021-09"],["https://cerncourier.com/the-many-flavors-of-lhcb/","2026-01"]]},
+    {id:"glue", g:"dm", st:"disputed", d:"2026-09", t:TT("A particle made of glue?"),
+     x:TT("The theory of the strong force predicts glueballs: particles made only of gluons, with no quarks inside. In 2024 China's BESIII experiment, using 10 billion J/ψ decays, found that a particle called X(2370) has the spin and parity predicted for the lightest such glueball, and in August 2026 it announced that X(2370) is mostly a glueball. Some theorists dispute that reading, and no other experiment has confirmed it."),
+     n:[["{2395} MeV",TT("the measured mass of X(2370)")],["> {11.7}σ",TT("how clearly the particle stands out")]],
+     s:[[AX+"2312.05324","2024-05"],["https://english.ihep.cas.cn/bes/hi/202405/t20240517_663054.html","2024-05"],["https://english.ihep.cas.cn/bes/hi/202608/t20260813_1187889.html","2026-08"],[AX+"2609.01342","2026-09"]]},
+    /* ---- elements, neutrons, and protons */
+    {id:"e120", g:"el", st:"planned", d:"2026-09", t:TT("Hunting element 120"),
+     x:TT("Every element from 114 to 118 was made by firing calcium-48 at a heavy target, but no target is heavy enough to reach element 120 that way. In 2024 Berkeley Lab showed that a titanium-50 beam can build superheavy atoms too, making two atoms of livermorium, element 116, in 22 days. The next step is to aim that beam at californium-249, adding 22 protons to 98. In September 2026 the target was still being made at Oak Ridge, and no atom of element 120 had been reported."),
+     n:[["{2}",TT("atoms of livermorium made with a titanium-50 beam")],["~{45} mg",TT("of californium-249 needed for the target")],["~{10}×",TT("as long as element 116 took, Berkeley Lab expects")]],
+     s:[["https://newscenter.lbl.gov/2024/07/23/a-new-way-to-make-element-116-opens-the-door-to-heavier-atoms/","2024-07"],[AX+"2407.16079","2024-07"],["https://indico2.riken.jp/event/5355/contributions/28965/","2026-09"]]},
+    {id:"e119", g:"el", st:"paused", d:"2026", t:TT("RIKEN's search for element 119"),
+     x:TT("Japan's RIKEN, which discovered nihonium, element 113, has been firing vanadium-51 at curium-248, hoping their 23 and 96 protons fuse into element 119. The run lasted years, because the odds of fusion are tiny. In 2026 the team said it had reached its planned sensitivity and paused the run without announcing a new element, and that it is planning what to try next."),
+     n:[["{23} + {96} = {119}",TT("protons in the beam, the target, and the nucleus hoped for")]],
+     s:[["https://indico.gsi.de/event/23727/contributions/95308/attachments/54987/83923/TASCA26_abstract_Morimoto_v3.pdf","2026"]]},
+    {id:"island", g:"el", st:"prediction", d:"2024-07", t:TT("The island of stability"),
+     x:TT("The superheavy elements made so far fall apart in seconds or less. Nuclear theory predicts that some combinations of protons and neutrons could last noticeably longer, a region nicknamed the island of stability, and Berkeley Lab describes element 120 as lying on its shores. Nobody has yet made nuclei with enough neutrons to land on it, so whether it exists, and how long its nuclei would last, is still open."),
+     n:[],
+     s:[["https://newscenter.lbl.gov/2024/07/23/a-new-way-to-make-element-116-opens-the-door-to-heavier-atoms/","2024-07"]]},
+    {id:"ntau", g:"el", st:"open", d:"2026-01", t:TT("How long does a free neutron live?"),
+     x:TT("Outside a nucleus a neutron lasts about 15 minutes before it decays, but two ways of timing it disagree. Bottle experiments trap very cold neutrons and count how many are left; beam experiments count the protons made as neutrons fly past, and they get about 9 to 10 seconds longer. A beam experiment in Japan that counts electrons instead agrees with the bottles, which hints at a hidden error in the proton-counting beams, but the puzzle is not settled."),
+     n:[["{877.8} ± {0.3} s",TT("bottles, the most precise average")],["{888.1} ± {2.0} s",TT("beams that count protons, the most precise average")],["~5σ",TT("the size of the gap in a 2026 workshop report; other ways of averaging give 4.0 to 4.6")]],
+     s:[["https://www.lanl.gov/media/news/0731-free-neutron-record","2025-07"],[AX+"2106.10375","2021-06"],[AX+"1309.2623","2013-09"],[AX+"2412.19519","2024-12"],["https://cerncourier.com/a/the-beam-bottle-debate-at-psi/","2026-01"]]},
+    {id:"rp", g:"el", st:"settled", d:"2026-06", t:TT("How big is a proton? A puzzle closes"),
+     x:TT("In 2010 physicists measured the proton with muonic hydrogen, in which a heavy cousin of the electron circles a proton, and found it about 4 percent smaller than older measurements with electrons had said. For more than a decade the gap hinted at new physics. Newer electron measurements, and two very precise hydrogen laser experiments published in 2026 in Germany and in Colorado, now agree with the smaller value, about 0.84 femtometers."),
+     n:[["{0.8406} ± {0.0015} fm",TT("ordinary hydrogen, Max Planck Institute of Quantum Optics, 2026")],["{0.84087} ± {0.00039} fm",TT("muonic hydrogen, 2013")],["{0.8751} ± {0.0061} fm",TT("the older value, before 2010")]],
+     s:[["https://www.psi.ch/en/news/media-releases/proton-size-puzzle-reinforced","2013-01"],["https://www.energy.gov/science/np/articles/new-measurement-fits-another-piece-proton-radius-puzzle","2020-10"],[AX+"2602.14980","2026-02"],["https://www.mpq.mpg.de/7224282/02-precision-to-the-thirteenth-decimal-place","2026-02"],[AX+"2604.26401","2026-04"],["https://natsci.source.colostate.edu/precise-measurement-by-csu-physicists-helps-resolve-long-standing-proton-radius-puzzle/","2026-06"],[AX+"2604.15546","2026-04"]]},
+    {id:"pdecay", g:"el", st:"searching", d:"2026-04", t:TT("Do protons last forever?"),
+     x:TT("Some theories that unite the forces of nature predict that protons eventually decay, for example into a positron and a neutral pion. Super-Kamiokande watched a huge tank of water in Japan from 1996 to 2018 and never saw it happen, so that decay must take longer than 2.4 × 10³⁴ years on average. Hyper-Kamiokande, with a much bigger tank, is expected to push the search toward 10³⁵ years."),
+     n:[["> {2.4} × 10³⁴",TT("years: Super-Kamiokande's limit for a positron and a neutral pion")],["10³⁵",TT("years: the reach expected of the next detectors")]],
+     s:[[AX+"2010.16098","2020-10"],[AX+"2602.23063","2026-04"],[AX+"2203.02029","2022-03"],["https://www.icrr.u-tokyo.ac.jp/prwps/wp-content/uploads/HKpressrelease_v1.9_2.pdf","2025-08"]]}];
+  /* a value's numbers in the reader's notation: {1.2} keeps one decimal, {1300} none (a year is never written this way) */
+  function nextVal(v){ return String(v).replace(/\{(-?\d+)(?:\.(\d+))?\}/g, function(m, a, b){ return AtomI18N.N(parseFloat(a+(b?"."+b:"")), b?b.length:0); }); }
+  /* a year and month (2026-06) in the reader's language; a bare year as it is */
+  function nextWhen(d){ if(!d) return ""; if(/^\d{4}$/.test(d)) return d; var p=d.split("-");
+    try{ return new Intl.DateTimeFormat(AtomI18N.tagOf(AtomI18N.lang)+"-u-ca-gregory-nu-latn",{year:"numeric",month:"long",timeZone:"UTC"}).format(new Date(Date.UTC(+p[0],+p[1]-1,15))); }catch(e){ return d; } }
+  /* a source named by what it is, not by an English title: its arXiv number, or its site */
+  function nextSrc(u){ var m=/arxiv\.org\/(?:abs|pdf|html)\/(\d{4}\.\d{4,5})/.exec(u); if(m) return "arXiv:"+m[1];   /* i18n:skip */
+    return u.replace(/^https?:\/\//,"").split("/")[0].replace(/^www\./,""); }
+  /* the list, its group chips, and its count. host is any element; o.h is the heading level of each item (3 in the labs) and
+     o.g the group to open on. Nothing here asks for anything from the network: the links are links. */
+  function upNext(host, o){ o=o||{}; var h=o.h||3, S={g:o.g&&NEXT_G.some(function(x){ return x[0]===o.g; })?o.g:"all"};
+    var esc2=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); };
+    var count=function(g){ return NEXT.filter(function(x){ return g==="all"||x.g===g; }).length; };
+    var item=function(x){ return "<article class=\"lb-nx\" data-nx=\""+(x.id)+"\" data-g=\""+(x.g)+"\"><h"+(h)+">"+(esc2(x.t))+"</h"+(h)+">"+"<p class=\"lb-nxst\">"+"<span class=\"lb-nxchip\" data-st=\""+(x.st)+"\">"+(esc2(NEXT_ST[x.st]))+"</span> <span>"+(esc2(TT("Newest source: {date}",{date:nextWhen(x.d)})))+"</span>"+"</p>"+"<p>"+(esc2(x.x))+"</p>"+((x.n.length?"<ul class=\"lb-nxnum\">"+x.n.map(function(n){ return "<li><b dir=\"ltr\">"+esc2(nextVal(n[0]))+"</b> <span>"+esc2(n[1])+"</span></li>"; }).join("")+"</ul>":""))+"<p class=\"lb-nxsrc\">"+"<span>"+(esc2(TT("Sources",{})))+"</span> "+(x.s.map(function(s){ var w=nextWhen(s[1]);
+        return "<a href=\""+(esc2(s[0]))+"\" target=\"_blank\" rel=\"noopener\">"+(esc2(nextSrc(s[0])))+"</a>"+((w?" <small>("+esc2(w)+")</small>":"")); }).join(" · "))+"</p>"+"</article>"; };
+    host.innerHTML="<div class=\"lb-next\">"+
+      "<p class=\"lb-note\">"+esc2(TT("{n} results that are new, under way, or still argued about, as of {date}. Each says where it stands and links to where it was reported.",{n:NEXT.length,date:nextWhen("2026-12")}))+"</p>"+
+      "<div class=\"lb-chips lb-nxg\" role=\"group\" aria-label=\""+esc2(TT("Show a group"))+"\">"+[["all",TT("All",{})]].concat(NEXT_G).map(function(g){
+        return "<button type=\"button\" data-nxg=\""+(g[0])+"\" aria-pressed=\""+((g[0]===S.g?"true":"false"))+"\">"+(esc2(g[1]))+" <span>"+(count(g[0]))+"</span>"+"</button>"; }).join("")+"</div>"+
+      "<p class=\"lb-note lb-nxshown\" role=\"status\"></p>"+
+      "<div class=\"lb-nxlist\">"+NEXT.map(item).join("")+"</div></div>";
+    function set(g){ S.g=g; [].forEach.call(host.querySelectorAll("[data-nxg]"),function(b){ b.setAttribute("aria-pressed",b.getAttribute("data-nxg")===g?"true":"false"); });
+      [].forEach.call(host.querySelectorAll(".lb-nx"),function(a){ a.hidden=!(g==="all"||a.getAttribute("data-g")===g); });
+      host.querySelector(".lb-nxshown").textContent=TT("{n} of {m} shown",{n:count(g),m:NEXT.length});
+      if(o.onGroup) o.onGroup(g); }
+    host.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-nxg]"); if(b&&host.contains(b)) set(b.getAttribute("data-nxg")); });
+    set(S.g);
+    return {group:function(g){ if(g==="all"||NEXT_G.some(function(x){ return x[0]===g; })) set(g); return S.g; }};
+  }
+
   /* ------------------------------------------------------------ sharing */
   /* links point at the website when the page itself isn't on the web (the
      desktop apps), so a link someone sends always opens for the person who gets it */
@@ -906,7 +1158,7 @@ function subNum(n){ return String(n).split("").map(function(c){ return "₀₁�
     /* #lab=math&z=79&step=8: any lab, with what to show in it. Numbers are
        bounded, words are matched against a short list, anything else is dropped */
     var m=/^lab=([a-z]+)(?:&(.*))?$/.exec(h);
-    if(m){ var LABS_OK={build:1,boxes:1,molecule:1,compare:1,trends:1,nuclides:1,hear:1,pes:1,sun:1,particles:1,math:1,predict:1,calc:1,bench:1,lessons:1,you:1}, a={}, lab=m[1];
+    if(m){ var LABS_OK={build:1,boxes:1,molecule:1,compare:1,trends:1,nuclides:1,hear:1,pes:1,sun:1,particles:1,next:1,math:1,predict:1,calc:1,bench:1,lessons:1,you:1}, a={}, lab=m[1];
       if(!LABS_OK[lab]) return null;
       if(lab==="boxes"){ lab="build"; a.boxes=true; }
       a.lab=lab;
@@ -951,9 +1203,9 @@ function subNum(n){ return String(n).split("").map(function(c){ return "₀₁�
   /* seven tabs; Explore and Experiment hold more than one lab, on a rail under
      the tabs. A lab is still named by its own id everywhere (show("hear"),
      the "lab:hear" event), whichever tab holds it. */
-  var GROUPS=[["build",TT("Build"),["build"]],["explore",TT("Explore"),["compare","trends","nuclides","hear","pes","sun","particles"]],["math",TT("The math"),["math"]],["predict",TT("Predict"),["predict"]],
+  var GROUPS=[["build",TT("Build"),["build"]],["explore",TT("Explore"),["compare","trends","nuclides","hear","pes","sun","particles","next"]],["math",TT("The math"),["math"]],["predict",TT("Predict"),["predict"]],
     ["experiment",TT("Experiment"),["calc","bench"]],["lessons",TT("Lessons"),["lessons"]],["you",TT("You"),["you"]]];
-  var PANE_NAME={math:TT("The math"),compare:TT("Compare"),trends:TT("Trends"),nuclides:TT("Nuclides"),hear:TT("Hear"),pes:TT("Electron energies"),sun:TT("The Sun"),particles:TT("Particles",{}),calc:TT("Calculate"),bench:TT("Workbench")};
+  var PANE_NAME={math:TT("The math"),compare:TT("Compare"),trends:TT("Trends"),nuclides:TT("Nuclides"),hear:TT("Hear"),pes:TT("Electron energies"),sun:TT("The Sun"),particles:TT("Particles",{}),next:TT("Up and coming"),calc:TT("Calculate"),bench:TT("Workbench")};
   var TABS=[]; GROUPS.forEach(function(g){ g[2].forEach(function(p){ TABS.push([p,PANE_NAME[p]||g[1],g[0]]); }); });
   function groupOf(p){ for(var i=0;i<GROUPS.length;i++) if(GROUPS[i][0]===p||GROUPS[i][2].indexOf(p)>=0) return GROUPS[i]; return null; }
   var GOALS=[
@@ -1069,6 +1321,8 @@ function subNum(n){ return String(n).split("").map(function(c){ return "₀₁�
         else if(cur==="pes"){ if(PE.z&&!PE.guess) a.z=PE.z; }
         else if(cur==="calc"){ a.calc=C.tab; if(C.tab==="light"&&C.cz===1) a.line=C.nu+","+C.nl; if(C.tab==="decay"&&C.hl) a.preset=C.hl; }
         else if(cur==="lessons"){ if(LS.open) a.id=LS.open; }
+        else if(cur==="particles"){ if(SM.view&&SM.view!=="chart") a.view=SM.view; }
+        else if(cur==="next"){ if(NXG!=="all") a.view=NXG; }
         else if(cur==="predict"){ if(Qs.pin) a.q=Qs.pin; }
       }catch(e){}
       return a; }
@@ -2489,12 +2743,18 @@ function subNum(n){ return String(n).split("").map(function(c){ return "₀₁�
       "Ξ⁰":TT("That is the Ξ⁰ (xi): one up quark and two strange quarks."),
       "Ξ⁻":TT("That is the Ξ⁻ (xi): one down quark and two strange quarks."),
       "Ω⁻":TT("That is the Ω⁻ (omega): three strange quarks.")})[s]||TT("Atom has no name for a particle made of these three quarks."); }
-    function smHad(){ var P=pane("particles"); if(!P) return; var H=hadron(SM.q,SM.c), bag=P.querySelector(".lb-smbag"), q=(H.q3>0?"+":(H.q3<0?"−":""))+Math.abs(H.q3/3);
+    function smHad(){ var P=pane("particles"); if(!P) return; if(SM.mode==="m") return smMes(P); var H=hadron(SM.q,SM.c), bag=P.querySelector(".lb-smbag"), q=(H.q3>0?"+":(H.q3<0?"−":""))+Math.abs(H.q3/3);
       bag.setAttribute("data-ok",H.white?"1":"0");
       bag.innerHTML=SM.q.map(function(id,i){ return "<span class=\"lb-smq\" data-col=\""+SM.c[i]+"\"><b>"+id+"</b><small>"+smCharge(smP(id))+"</small></span>"; }).join("<i>+</i>")+"<i>=</i><strong>"+q+"</strong>";
       P.querySelector(".lb-smhsay").textContent=TT("The charges add up to {q}.",{q:q})+" "+(H.white?
         TT("One red, one green, one blue: the colors cancel, so the strong force can hold the three together.")+" "+smHadSay(H.sym):
         TT("Two of these quarks have the same color, so the colors do not cancel, and no particle like that is ever seen. Give each quark a different color.")); }
+    /* a quark and an antiquark: the antiquark is drawn as a ring of the anticolor; the pair is always colorless */
+    function smMes(P){ var M=meson(SM.mq,SM.ma), bag=P.querySelector(".lb-smbag"), q=(M.q3>0?"+":(M.q3<0?"−":""))+Math.abs(M.q3/3), ap=smP(SM.ma);
+      bag.setAttribute("data-ok","1");
+      bag.innerHTML="<span class=\"lb-smq\" data-col=\"0\"><b>"+SM.mq+"</b><small>"+smCharge(smP(SM.mq))+"</small></span><i>+</i>"+
+        "<span class=\"lb-smq\" data-col=\"0\" data-anti=\"1\"><b>"+SM.ma+"̄</b><small>"+smCharge({q3:-ap.q3})+"</small></span><i>=</i><strong>"+q+"</strong>";
+      P.querySelector(".lb-smhsay").textContent=TT("The charges add up to {q}.",{q:q})+" "+TT("A quark and an antiquark always pair a color with its own anticolor, so the colors cancel.")+" "+smMesonSay(M.sym,M.mev); }
     function smWavy(g,x0,y0,x1,y1,amp,waves,ph){ var n=Math.max(12,Math.round(Math.hypot(x1-x0,y1-y0)/3)), dx=x1-x0, dy=y1-y0, L=Math.hypot(dx,dy)||1, nx=-dy/L, ny=dx/L;
       g.beginPath(); for(var i=0;i<=n;i++){ var s=i/n, a=amp*Math.sin(s*waves*6.2832+ph); if(i) g.lineTo(x0+dx*s+nx*a,y0+dy*s+ny*a); else g.moveTo(x0+dx*s+nx*a,y0+dy*s+ny*a); } g.stroke(); }
     function smCurly(g,x0,y0,x1,y1,r,loops){ var n=loops*14, dx=x1-x0, dy=y1-y0, L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L, nx=-uy, ny=ux;
@@ -2542,42 +2802,189 @@ function subNum(n){ return String(n).split("").map(function(c){ return "₀₁�
     BUILD.particles=function(P){
       var tiles=SMP.map(function(p){ return "<button type=\"button\" class=\"lb-smt\" data-smp=\""+(p.id)+"\" data-fam=\""+(p.fam)+"\" aria-pressed=\"false\" data-gr=\""+((p.row+1))+"\" data-gc=\""+((p.col+1))+"\"><b>"+(smSym(p))+"</b><span>"+(esc(smName(p.id)))+"</span>"+"</button>"; }).join("");
       var opts=function(a,v){ return a.map(function(o){ return "<option value=\""+o[0]+"\""+(String(o[0])===String(v)?" selected":"")+">"+esc(AtomI18N.cap(o[1]))+"</option>"; }).join(""); },
-        QS=["u","d","s"].map(function(id){ return [id,smName(id)]; }), CS=[[0,TT("red",{})],[1,TT("green",{})],[2,TT("blue",{})]];
-      P.innerHTML="<div class=\"lb-sm\">"+"<p class=\"lb-note\">"+TT("Everything on the periodic table is made of three of these: the up quark, the down quark, and the electron. The Standard Model is the whole list, seventeen particles, and the rules for how they push, pull, and change one another. It has passed nearly every test since the 1970s, and it leaves out gravity, dark matter, and why neutrinos have mass. Pick a particle, then watch four of the rules at work.")+"</p>"+
-        "<div class=\"lb-smtop\">"+"<div class=\"lb-smchart\">"+"<div class=\"lb-smgrid\" role=\"group\" aria-label=\""+esc(TT("The seventeen particles"))+"\">"+tiles+"</div>"+
-        "<p class=\"lb-smkey\">"+"<span data-fam=\"q\">"+TT("Quarks",{})+"</span>"+"<span data-fam=\"l\">"+TT("Leptons",{})+"</span>"+"<span data-fam=\"b\">"+TT("Force carriers")+"</span>"+"<span data-fam=\"h\">"+TT("Higgs",{})+"</span>"+"</p>"+
-        "<h3 class=\"lb-h\">"+TT("Light the chart by force")+"</h3>"+
-        "<div class=\"lb-chips\" role=\"group\" aria-label=\""+esc(TT("Light the chart by force"))+"\">"+SM_FORCES.map(function(k){ return "<button type=\"button\" data-smf=\""+(k)+"\" aria-pressed=\"false\">"+(esc(smForceName(k)))+"</button>"; }).join("")+"</div>"+
-        "<p class=\"lb-note lb-smfsay\" role=\"status\"></p>"+"</div>"+
-        "<div class=\"lb-smcard\"><div role=\"status\"></div><div></div></div>"+
-        "<div class=\"lb-smrules\">"+"<h3 class=\"lb-h\">"+TT("Four rules at work")+"</h3>"+
-        "<div class=\"lb-subtabs\" role=\"group\" aria-label=\""+esc(TT("A rule to watch"))+"\">"+SM_SCENES.map(function(k){ return "<button type=\"button\" data-sms=\""+(k)+"\" aria-pressed=\"false\">"+(esc(smSceneName(k)))+"</button>"; }).join("")+"</div>"+
-        "<div class=\"lb-stagewrap sm\">"+"<canvas class=\"lb-cv\" data-c=\"sm\" role=\"img\" aria-label=\"\"></canvas>"+"</div>"+
-        "<div class=\"lb-row lb-smctl\">"+"<button type=\"button\" class=\"lb-btn sm\" data-smx aria-pressed=\"false\""+(opt.calm?" hidden":"")+">"+TT("Pause",{})+"</button>"+
-        "<span class=\"lb-chips\" role=\"group\" aria-label=\""+esc(TT("Stop on a step"))+"\">"+[1,2,3].map(function(i){ return "<button type=\"button\" data-smstep=\""+(i)+"\" aria-pressed=\"false\" aria-label=\""+(esc(TT("Step {n} of 3",{n:i})))+"\">"+(i)+"</button>"; }).join("")+"</span>"+
-        "<span class=\"lb-smstep\" role=\"status\"></span>"+"</div>"+
-        "<p class=\"lb-note lb-smsay\" role=\"status\"></p>"+"<p class=\"lb-note lb-smin\"></p>"+"</div>"+
-        "<div class=\"lb-smb\">"+"<h3 class=\"lb-h\">"+TT("Build a particle from three quarks")+"</h3>"+
-        "<p class=\"lb-note\">"+TT("Quarks are never found alone. Three of them, one of each color, make a particle like the proton. Pick three quarks and watch their charges add up.")+"</p>"+
-        "<p class=\"lb-smbag\" aria-hidden=\"true\"></p>"+
-        "<div class=\"lb-smslots\">"+[0,1,2].map(function(i){ return "<div>"+"<span aria-hidden=\"true\">"+((i+1))+"</span><select data-hq=\""+(i)+"\" aria-label=\""+(esc(TT("Quark {n}",{n:i+1})))+"\">"+(opts(QS,SM.q[i]))+"</select>"+"<select data-hc=\""+(i)+"\" aria-label=\""+(esc(TT("Color of quark {n}",{n:i+1})))+"\">"+(opts(CS,SM.c[i]))+"</select>"+"</div>"; }).join("")+"</div>"+
-        "<p class=\"lb-say lb-smhsay\" role=\"status\"></p>"+"</div>"+"</div>"+
-        "<p class=\"lb-note\">"+TT("Masses and charges are the Particle Data Group's 2026 values. Each drawing runs in time from left to right and shows what happens, not how often or how fast.")+" "+
-        TT("The three-quark particles and their quarks are from the same tables. Where two particles are made of the same three quarks, the lighter one is named.")+"</p>"+"</div>";
-      P.addEventListener("click",function(e){ var b=e.target.closest("[data-smp]"), s=e.target.closest("[data-sms],[data-smgo]"), f=e.target.closest("[data-smf]"), st=e.target.closest("[data-smstep]");
+        QS=["u","d","s"].map(function(id){ return [id,smName(id)]; }), CS=[[0,TT("red",{})],[1,TT("green",{})],[2,TT("blue",{})]], AS=[["u",TT("up antiquark")],["d",TT("down antiquark")],["s",TT("strange antiquark")]];
+      P.innerHTML="<div class=\"lb-sm\">"+"<p class=\"lb-note\">"+(TT("Everything on the periodic table is made of three of these: the up quark, the down quark, and the electron. The Standard Model is the whole list, seventeen particles, and the rules for how they push, pull, and change one another. It has passed nearly every test since the 1970s, and it leaves out gravity, dark matter, and why neutrinos have mass. Pick a particle, then watch four of the rules at work."))+"</p>"+"<div class=\"lb-chips lb-smviews\" role=\"group\" aria-label=\""+(esc(TT("Parts of this lab")))+"\">"+(SM_VIEWS.map(function(k){ return "<button type=\"button\" data-smv=\""+(k)+"\" aria-pressed=\""+((k===SM.view?"true":"false"))+"\">"+(esc(smViewName(k)))+"</button>"; }).join(""))+"</div>"+"<div data-smview=\"chart\">"+"<div class=\"lb-smtop\">"+"<div class=\"lb-smchart\">"+"<div class=\"lb-smgrid\" role=\"group\" aria-label=\""+(esc(TT("The seventeen particles")))+"\">"+(tiles)+"</div>"+"<p class=\"lb-smkey\">"+"<span data-fam=\"q\">"+(TT("Quarks",{}))+"</span><span data-fam=\"l\">"+(TT("Leptons",{}))+"</span><span data-fam=\"b\">"+(TT("Force carriers"))+"</span><span data-fam=\"h\">"+(TT("Higgs",{}))+"</span>"+"</p>"+"<h3 class=\"lb-h\">"+(TT("Light the chart by force"))+"</h3>"+"<div class=\"lb-chips\" role=\"group\" aria-label=\""+(esc(TT("Light the chart by force")))+"\">"+(SM_FORCES.map(function(k){ return "<button type=\"button\" data-smf=\""+(k)+"\" aria-pressed=\"false\">"+(esc(smForceName(k)))+"</button>"; }).join(""))+"</div>"+"<p class=\"lb-note lb-smfsay\" role=\"status\">"+"</p>"+"</div>"+"<div class=\"lb-smcard\">"+"<div role=\"status\">"+"</div>"+"<div>"+"</div>"+"</div>"+"<div class=\"lb-smrules\">"+"<h3 class=\"lb-h\">"+(TT("Four rules at work"))+"</h3>"+"<div class=\"lb-subtabs\" role=\"group\" aria-label=\""+(esc(TT("A rule to watch")))+"\">"+(SM_SCENES.map(function(k){ return "<button type=\"button\" data-sms=\""+(k)+"\" aria-pressed=\"false\">"+(esc(smSceneName(k)))+"</button>"; }).join(""))+"</div>"+"<div class=\"lb-stagewrap sm\">"+"<canvas class=\"lb-cv\" data-c=\"sm\" role=\"img\" aria-label=\"\">"+"</canvas>"+"</div>"+"<div class=\"lb-row lb-smctl\">"+"<button type=\"button\" class=\"lb-btn sm\" data-smx aria-pressed=\"false\""+((opt.calm?" hidden":""))+">"+(TT("Pause",{}))+"</button>"+"<span class=\"lb-chips\" role=\"group\" aria-label=\""+(esc(TT("Stop on a step")))+"\">"+([1,2,3].map(function(i){ return "<button type=\"button\" data-smstep=\""+(i)+"\" aria-pressed=\"false\" aria-label=\""+(esc(TT("Step {n} of 3",{n:i})))+"\">"+(i)+"</button>"; }).join(""))+"</span><span class=\"lb-smstep\" role=\"status\"></span>"+"</div>"+"<p class=\"lb-note lb-smsay\" role=\"status\">"+"</p>"+"<p class=\"lb-note lb-smin\">"+"</p>"+"</div>"+"<div class=\"lb-smb\">"+"<h3 class=\"lb-h lb-smbh\">"+(TT("Build a particle from three quarks"))+"</h3>"+"<div class=\"lb-chips\" role=\"group\" aria-label=\""+(esc(TT("What to build")))+"\">"+"<button type=\"button\" data-smhm=\"b\" aria-pressed=\"true\">"+(TT("Three quarks"))+"</button>"+"<button type=\"button\" data-smhm=\"m\" aria-pressed=\"false\">"+(TT("A quark and an antiquark"))+"</button>"+"</div>"+"<p class=\"lb-note lb-smbn\">"+(TT("Quarks are never found alone. Three of them, one of each color, make a particle like the proton. Pick three quarks and watch their charges add up."))+"</p>"+"<p class=\"lb-smbag\" aria-hidden=\"true\">"+"</p>"+"<div class=\"lb-smslots\" data-smslots=\"b\">"+([0,1,2].map(function(i){ return "<div>"+"<span aria-hidden=\"true\">"+((i+1))+"</span><select data-hq=\""+(i)+"\" aria-label=\""+(esc(TT("Quark {n}",{n:i+1})))+"\">"+(opts(QS,SM.q[i]))+"</select>"+"<select data-hc=\""+(i)+"\" aria-label=\""+(esc(TT("Color of quark {n}",{n:i+1})))+"\">"+(opts(CS,SM.c[i]))+"</select>"+"</div>"; }).join(""))+"</div>"+"<div class=\"lb-smslots\" data-smslots=\"m\" hidden>"+"<div>"+"<span aria-hidden=\"true\">1</span><select data-mq aria-label=\""+(esc(TT("The quark")))+"\">"+(opts(QS,SM.mq))+"</select>"+"</div>"+"<div>"+"<span aria-hidden=\"true\">2</span><select data-ma aria-label=\""+(esc(TT("The antiquark")))+"\">"+(opts(AS,SM.ma))+"</select>"+"</div>"+"</div>"+"<p class=\"lb-say lb-smhsay\" role=\"status\">"+"</p>"+"</div>"+"</div>"+"<p class=\"lb-note\">"+(TT("Masses and charges are the Particle Data Group's 2026 values. Each drawing runs in time from left to right and shows what happens, not how often or how fast."))+" "+(TT("The three-quark particles and their quarks are from the same tables. Where two particles are made of the same three quarks, the lighter one is named."))+"</p>"+"</div>"+(SM_VIEWS.slice(1).map(function(k){ return "<div class=\"lb-smv\" data-smview=\""+(k)+"\" hidden>"+"</div>"; }).join(""))+"</div>";
+      P.addEventListener("click",function(e){ var vb=e.target.closest("[data-smv]"), hm=e.target.closest("[data-smhm]"); if(vb){ smView(vb.getAttribute("data-smv")); ev("particles:"+SM.view); return; } if(hm){ smMode(hm.getAttribute("data-smhm")); ev("hadron:mode:"+SM.mode); return; }
+        var b=e.target.closest("[data-smp]"), s=e.target.closest("[data-sms],[data-smgo]"), f=e.target.closest("[data-smf]"), st=e.target.closest("[data-smstep]");
         if(b){ SM.pick=b.getAttribute("data-smp"); smCard(); ev("particle:"+SM.pick); }
         if(s){ smScene(s.getAttribute("data-sms")||s.getAttribute("data-smgo")); ev("rule:"+SM.scene);
           if(s.hasAttribute("data-smgo")) try{ P.querySelector(".lb-stagewrap.sm").scrollIntoView({block:"nearest",behavior:opt.calm?"auto":"smooth"}); }catch(er){} }
         if(f){ smForce(f.getAttribute("data-smf")); ev("force:"+SM.force); }
         if(e.target.closest("[data-smx]")){ if(SM.pause){ SM.pause=false; SM.step=0; SM.t0=0; } else { SM.pause=true; SM.step=smPhase(SM.at); } smCtl(); }
         if(st){ SM.step=+st.getAttribute("data-smstep"); SM.pause=true; SM.at=SM_CLK[SM.scene][SM.step]; smCtl(); ev("rule:step:"+SM.step); } });
-      P.addEventListener("change",function(e){ var q=e.target.closest("[data-hq]"), c=e.target.closest("[data-hc]");
+      P.addEventListener("change",function(e){ var q=e.target.closest("[data-hq]"), c=e.target.closest("[data-hc]"), mq=e.target.closest("[data-mq],[data-ma]");
+        if(mq){ if(mq.hasAttribute("data-mq")) SM.mq=mq.value; else SM.ma=mq.value; smHad(); ev("meson:"+SM.mq+SM.ma); return; }
         if(q) SM.q[+q.getAttribute("data-hq")]=q.value; if(c) SM.c[+c.getAttribute("data-hc")]=+c.value;
         if(q||c){ smHad(); ev("hadron:"+SM.q.join("")); } });
-      smCard(); smScene(SM.scene); smHad();
+      smCard(); smScene(SM.scene); smMode(SM.mode); if(SM.view!=="chart") smView(SM.view);
     };
     /* coming back to the lab, the rule picks up where it was: the next frame stamps the clock again */
     REFRESH.particles=function(){ SM.t0=0; dirty=true; };
+
+    /* ======================================================== Particles, the four new parts (2.4)
+       The Particles lab opens on the seventeen, as before; a row of chips switches to Fermions and bosons, Gluons and color,
+       The Higgs up close, and Reactions and antimatter. Each part is built the first time it is shown. The data and the
+       arithmetic are module-level in labs-smdata.js (the self-test checks them there); this is the drawing and the words.
+       Two canvases move, and only while something happens: the tube between two quarks while it snaps, and the ball in the
+       Higgs field's trough while it rolls. With motion paused each shows its end state at once. Nothing makes a sound. */
+    var SM_VIEWS=["chart","spin","color","higgs","react"], SMV_BUILT={chart:true};
+    SM.view="chart"; SM.mode="b"; SM.mq="u"; SM.ma="d"; SM.lv={n:0, f:true}; SM.tube={s:12, snapAt:0, was:false}; SM.hat={t0:0, roll:false, at:1}; SM.rx="n";
+    function smViewName(k){ return ({chart:TT("The seventeen"),spin:TT("Fermions and bosons"),color:TT("Gluons and color"),higgs:TT("The Higgs up close"),react:TT("Reactions and antimatter")})[k]; }
+    function smView(k){ var P=pane("particles"); if(SM_VIEWS.indexOf(k)<0) k="chart"; SM.view=k; if(!P) return;
+      if(!SMV_BUILT[k]){ SMV_BUILT[k]=true; SMV_BUILD[k](P.querySelector('[data-smview="'+k+'"]')); }
+      [].forEach.call(P.querySelectorAll("[data-smview]"),function(d){ d.hidden=d.getAttribute("data-smview")!==k; });
+      [].forEach.call(P.querySelectorAll("[data-smv]"),function(b){ b.setAttribute("aria-pressed",b.getAttribute("data-smv")===k?"true":"false"); });
+      if(k==="chart") SM.t0=0; dirty=true; addrSoon(); }
+    function n1(x){ return x===0?"0":(x>=100?AtomI18N.N(x,1):(x>=1?AtomI18N.N(x,2):AtomI18N.N(x,3))); }
+    function sgn(n){ return n>0?"+"+n:(n<0?"−"+(-n):"0"); }
+    function chipOf(id){ var p=smP(id); return "<span class=\"lb-smchip\" data-fam=\""+p.fam+"\"><b>"+smSym(p)+"</b> "+esc(smName(id))+"</span>"; }
+    var SMV_BUILD={};
+
+    /* ---- Fermions and bosons: two families read from the spin field, then the ladder */
+    SMV_BUILD.spin=function(V){ var K=smKinds();
+      V.innerHTML="<h3 class=\"lb-h\">"+(TT("Two kinds of particle"))+"</h3>"+"<p class=\"lb-note\">"+(TT("Every particle carries spin, a fixed amount of turning, as if it were a tiny top that can never stop. Spin comes in steps of one half, and that one number sorts all seventeen particles into two families that behave in opposite ways."))+"</p>"+"<div class=\"lb-smkinds\">"+"<div>"+"<h4 class=\"lb-h\">"+(esc(TT("Fermions, spin 1/2: {n} of the seventeen",{n:K.f.length})))+"</h4>"+"<p class=\"lb-note\">"+(TT("No two identical fermions can be in the same state at the same time. This is the exclusion principle, and it is why matter takes up room: the quarks and electrons that make atoms cannot all crowd into one place."))+"</p>"+"<p class=\"lb-smchips\">"+(K.f.map(chipOf).join(""))+"</p>"+"</div>"+"<div>"+"<h4 class=\"lb-h\">"+(esc(TT("Bosons, whole-number spin: {n} of the seventeen",{n:K.b.length})))+"</h4>"+"<p class=\"lb-note\">"+(TT("Any number of identical bosons can share one state, and they tend to. The force carriers and the Higgs are bosons."))+"</p>"+"<p class=\"lb-smchips\">"+(K.b.map(chipOf).join(""))+"</p>"+"</div>"+"</div>"+"<h3 class=\"lb-h\">"+(TT("Fill the levels"))+"</h3>"+"<p class=\"lb-note\">"+(TT("A ladder of energy levels, the lowest at the bottom. Add identical particles one at a time and see where each one has to go."))+"</p>"+"<div class=\"lb-row lb-lvctl\">"+"<span class=\"lb-chips\" role=\"group\" aria-label=\""+(esc(TT("What the particles are")))+"\">"+"<button type=\"button\" data-lvf=\"1\" aria-pressed=\"true\">"+(TT("Fermions",{}))+"</button>"+"<button type=\"button\" data-lvf=\"0\" aria-pressed=\"false\">"+(TT("Bosons",{}))+"</button>"+"</span>"+"<button type=\"button\" class=\"lb-btn sm\" data-lv=\"add\">"+(TT("Add one"))+"</button>"+"<button type=\"button\" class=\"lb-btn sm\" data-lv=\"take\">"+(TT("Take one away"))+"</button>"+"<button type=\"button\" class=\"lb-btn sm ghost\" data-lv=\"empty\">"+(TT("Empty the ladder"))+"</button>"+"</div>"+"<div class=\"lb-ladder"+((opt.calm?"":" anim"))+"\" aria-hidden=\"true\">"+"</div>"+"<p class=\"lb-say lb-lvsay\" role=\"status\">"+"</p>"+"<p class=\"lb-note lb-lvatom\">"+"</p>"+"<h3 class=\"lb-h\">"+(TT("Bosons in step"))+"</h3>"+"<ul class=\"lb-smbos\">"+"<li>"+(TT("<b>Lasers.</b> A laser makes light whose photons share one state: the same color, the same direction, and the same timing. Photons are bosons, so they can."))+"</li>"+"<li>"+(TT("<b>Superconductors.</b> In a cold metal two electrons can pair up (Cooper, 1956; the full theory is Bardeen, Cooper, and Schrieffer, 1957). A pair of fermions acts as a boson, so the pairs can all share one state and carry a current with no resistance."))+"</li>"+"<li>"+(TT("<b>The first Bose-Einstein condensate.</b> In 1995 a team at JILA, in Colorado, cooled a thin gas of atoms below 200 nanokelvins, 200 billionths of a degree above absolute zero, and the atoms piled into the lowest state together (Anderson, Ensher, Matthews, Wieman, and Cornell, Science, 1995). An atom made of an even number of fermions counts as a boson."))+"</li>"+"<li>"+(TT("<b>Superfluid helium.</b> Below 2.1768 kelvins, its lambda point, liquid helium-4 flows with no friction at all. A helium-4 atom is six fermions (two protons, two neutrons, and two electrons), so it is a boson."))+"</li>"+"</ul>";
+      /* the lambda point is the ITS-90 value as the BIPM's Guide to the Realization of the ITS-90 (vapor-pressure scales,
+         section 2.1, 2018) states it: 2.1768 K at 5041.8 Pa. The JILA paper: Science 269, 198-201 (1995); its record at NIST is
+         titled "... below 200 nanokelvins". Cooper: Phys. Rev. 104, 1189 (1956); BCS: Phys. Rev. 108, 1175 (1957). */
+      V.addEventListener("click",function(e){ var b=e.target.closest("[data-lv],[data-lvf]"); if(!b) return;
+        if(b.hasAttribute("data-lvf")){ SM.lv.f=b.getAttribute("data-lvf")==="1"; ev("levels:"+(SM.lv.f?"fermions":"bosons")); }
+        else { var k=b.getAttribute("data-lv"); SM.lv.n=k==="add"?Math.min(LADDER*2,SM.lv.n+1):(k==="take"?Math.max(0,SM.lv.n-1):0); ev("levels:"+SM.lv.n); }
+        smLevels(V); });
+      smLevels(V); };
+    function smLevels(V){ var n=SM.lv.n, f=SM.lv.f, L=fillLevels(n,f), top=0, i, h="";
+      for(i=0;i<L.length;i++) if(L[i]) top=i+1;
+      for(i=L.length-1;i>=0;i--){ var dots=""; for(var j=0;j<L[i];j++) dots+="<i data-s=\""+(f?(j%2?"d":"u"):"b")+"\">"+(f?(j%2?"↓":"↑"):"")+"</i>";
+        h+="<div class=\"lb-lv\""+(L[i]?" data-on=\"1\"":"")+"><span>"+esc(TT("Level {n}",{n:i+1}))+"</span><span class=\"lb-lvs\">"+dots+"</span></div>"; }
+      V.querySelector(".lb-ladder").innerHTML=h;
+      [].forEach.call(V.querySelectorAll("[data-lvf]"),function(b){ b.setAttribute("aria-pressed",(b.getAttribute("data-lvf")==="1")===f?"true":"false"); });
+      V.querySelector('[data-lv="add"]').disabled=n>=LADDER*2; V.querySelector('[data-lv="take"]').disabled=n<=0;
+      V.querySelector(".lb-lvsay").textContent=!n?TT("The ladder is empty. Add a particle."):(f?
+        TT("{n, plural, one {One fermion: it sits on level 1.} other {{n} fermions: they fill the levels up to level {top}, two to a level, one spinning up and one spinning down.}}",{n:n,top:top}):
+        TT("{n, plural, one {One boson: it sits on level 1.} other {{n} bosons: all of them share level 1, the lowest.}}",{n:n}));
+      V.querySelector(".lb-lvatom").textContent=!n?"":(f?TT("Electrons are fermions, so atoms fill their levels the same way. {The_el} has this many electrons, and they sit as {cfg}. Real atoms have more room on most levels than this ladder (an s level holds 2 electrons, a p level 6, a d level 10), because those levels have several states of the same energy; each state still holds two electrons at most, one up and one down.",{z:n,cfg:cfgText(configOf(n))}):
+        TT("If electrons were bosons, every electron in every atom would sit in the lowest level. There would be no shells, no periodic table, and no chemistry.")); }
+
+    /* ---- Gluons and color: the count, the tube that snaps, asymptotic freedom, and the proton's mass */
+    var TUBE_SNAP=82;     /* where the cartoon snaps, in the slider's own units: a drawing's choice, not a distance */
+    SMV_BUILD.color=function(V){ var g=gluonCount(), cells="", i, j, hs=higgsShare()*100, u=smP("u").mev, d=smP("d").mev;
+      for(i=0;i<3;i++) for(j=0;j<3;j++) cells+="<span data-c=\""+(i)+"\" data-a=\""+(j)+"\""+((i===j?" data-mix=\"1\"":""))+"><i></i><i></i></span>";
+      V.innerHTML="<h3 class=\"lb-h\">"+(TT("Three colors, eight gluons"))+"</h3>"+"<p class=\"lb-note\">"+(TT("The strong force has three kinds of charge, called red, green, and blue; an antiquark carries an anticolor. A gluon carries one color and one anticolor at once."))+"</p>"+"<div class=\"lb-smglu\">"+"<div class=\"lb-smgrid3\" aria-hidden=\"true\">"+(cells)+"</div>"+"<div>"+"<p class=\"lb-say\">"+(esc(TT("{a} colors × {a} anticolors = {b} pairings, less the one colorless mix: {g} gluons.",{a:SM_COLORS,b:SM_COLORS*SM_COLORS,g:g})))+"</p>"+"<p class=\"lb-note\">"+(TT("In the grid, a filled dot is a color and a ring an anticolor. The six pairings of two different colors are gluons on their own. The three pairings of a color with its own anticolor (dashed) mix into two more gluons and one colorless combination, which is not a gluon."))+"</p>"+"</div>"+"</div>"+"<p class=\"lb-note\">"+(TT("Because gluons carry color themselves, they pull on each other. Photons carry no charge and pass straight through one another; gluons cannot. Between two quarks the gluons gather into a narrow tube."))+"</p>"+"<h3 class=\"lb-h\">"+(TT("Pull a quark out"))+"</h3>"+"<p class=\"lb-note\">"+(TT("A quark and an antiquark held by a tube of gluon field. Stretch the tube: the energy in it keeps growing as it gets longer. When there is enough, the tube snaps, and that energy becomes a new quark and antiquark. You get two particles, never a lone quark."))+"</p>"+"<div class=\"lb-stagewrap smtube\">"+"<canvas class=\"lb-cv\" data-c=\"smtube\" role=\"img\" aria-label=\"\">"+"</canvas>"+"</div>"+"<p class=\"lb-row lb-smtubectl\">"+"<label>"+(TT("Stretch the tube"))+" <input type=\"range\" min=\"0\" max=\"100\" step=\"1\" value=\""+(SM.tube.s)+"\" data-smtube>"+"</label>"+"</p>"+"<p class=\"lb-say lb-smtubesay\" role=\"status\">"+"</p>"+"<p class=\"lb-note\">"+(TT("A cartoon: the drawing is not to scale, and the point where it snaps is not a measured distance."))+"</p>"+"<h3 class=\"lb-h\">"+(TT("Close up, the force lets go"))+"</h3>"+"<p class=\"lb-note\">"+(esc(TT("Quarks pressed close together, or struck very hard, barely feel the strong force; farther apart, it grows strong, which is why the tube above never lets a quark go. This is asymptotic freedom, and David Gross, David Politzer, and Frank Wilczek shared the 2004 Nobel Prize in Physics for discovering it. The force's strength is a number called the strong coupling: at the energy of the Z boson's mass it is {a}.",{a:AtomI18N.N(ALPHA_S.v,4)+" ± "+AtomI18N.N(ALPHA_S.u,4)})))+"</p>"+"<h3 class=\"lb-h\">"+(TT("Where the proton's mass comes from"))+"</h3>"+"<p class=\"lb-note\">"+(TT("A lattice calculation (Yang and others, Physical Review Letters, 2018) splits the proton's mass into four parts:"))+"</p>"+"<div class=\"lb-smbars\">"+(PMASS.map(function(x){ return "<div class=\"lb-smbar\"><span>"+esc(({quark:TT("Energy of the quarks: their motion and their pull on each other"),glue:TT("Energy of the gluon field"),anomaly:TT("Anomaly energy, a purely quantum effect of the gluons"),masses:TT("Quark masses, counted over everything inside the proton")})[x.k])+"</span>"+
+          "<i style=\"--w:"+x.p+"%\"></i><b dir=\"ltr\">"+AtomI18N.N(x.p,0)+"% <small>± "+x.u[0]+" ± "+x.u[1]+"</small></b></div>"; }).join(""))+"<div class=\"lb-smbar hi\">"+"<span>"+(esc(TT("The masses the Higgs field gives the proton's three quarks")))+"</span><i style=\"--w:"+(hs.toFixed(2))+"%\"></i><b dir=\"ltr\">"+(AtomI18N.N(hs,2))+"%</b>"+"</div>"+"</div>"+"<p class=\"lb-note\">"+(esc(TT("Up, up, and down: {u} + {u} + {d} = {s} MeV, out of the proton's {p} MeV, about {n} percent. The {q} percent piece is larger because it counts quark mass over everything inside the proton, including the quark and antiquark pairs that come and go, strange ones among them. Either way, nearly all of your mass is energy: quarks in motion and the gluon field between them.",{u:AtomI18N.N(u,2),d:AtomI18N.N(d,2),s:AtomI18N.N(2*u+d,2),p:AtomI18N.N(MK.mp,3),n:AtomI18N.N(Math.round(hs),0),q:PMASS[3].p})))+"</p>";
+      var r=V.querySelector("[data-smtube]");
+      r.addEventListener("input",function(){ SM.tube.s=+r.value; var snap=SM.tube.s>=TUBE_SNAP; if(snap&&!SM.tube.was){ SM.tube.snapAt=0; ev("tube:snap"); } SM.tube.was=snap; smTubeSay(V); dirty=true; });
+      SM.tube.was=SM.tube.s>=TUBE_SNAP; smTubeSay(V); };
+    function smTubeSay(V){ var s=SM.tube.s, c=V.querySelector('[data-c="smtube"]');
+      V.querySelector(".lb-smtubesay").textContent=s>=TUBE_SNAP?TT("Snap. The energy became a new quark and antiquark, and now there are two pairs, each colorless. No quark came out alone."):
+        (s<30?TT("The tube is short. The quark and the antiquark sit close together."):TT("The tube is stretched. The energy stored in it grows with its length."));
+      c.setAttribute("aria-label",s>=TUBE_SNAP?TT("A cartoon of the tube after it snapped: two pairs of a quark and an antiquark, each joined by a short tube."):TT("A cartoon of a quark, left, and an antiquark, right, joined by a tube of gluon field. The longer the tube, the more energy it holds.")); }
+    function drawTube(now){ var c=host.querySelector('[data-c="smtube"]'); if(!c||!c.offsetParent) return false;
+      var f=fit(c), g=f.g, w=f.w, h=f.h, T=th(), s=SM.tube.s, cy=h*0.58, R=13, QC=[col("qr"),col("qg"),col("qb")], snapped=s>=TUBE_SNAP, x0=w*0.1, span=w*0.8;
+      g.clearRect(0,0,w,h); g.font="600 13px Archivo, sans-serif"; g.lineCap="round";
+      var quark=function(x,ci,anti){ g.lineWidth=3; if(anti){ g.fillStyle=T.plate; g.beginPath(); g.arc(x,cy,R,0,6.2832); g.fill(); g.strokeStyle=QC[ci]; g.beginPath(); g.arc(x,cy,R-1.5,0,6.2832); g.stroke(); }
+          else { g.fillStyle=QC[ci]; g.beginPath(); g.arc(x,cy,R,0,6.2832); g.fill(); }
+          g.fillStyle=anti?T.ink:T.plate; g.textAlign="center"; g.textBaseline="middle"; g.font="700 14px Archivo, sans-serif"; g.fillText(anti?"q̄":"q",x,cy+1); g.textBaseline="alphabetic"; g.font="600 13px Archivo, sans-serif"; },
+        tube=function(a,b,ci){ if(b-a<2) return; g.globalAlpha=0.32; g.fillStyle=QC[ci]; g.beginPath(); g.moveTo(a,cy-8); g.lineTo(b,cy-8); g.arc(b,cy,8,-1.5708,1.5708); g.lineTo(a,cy+8); g.arc(a,cy,8,1.5708,4.7124); g.fill(); g.globalAlpha=1;
+          g.strokeStyle=QC[ci]; g.lineWidth=1.5; smCurly(g,a,cy,b,cy,5,Math.max(1,Math.round((b-a)/14))); };
+      if(!snapped){ var x1=x0+Math.max(2*R+8,span*s/100); tube(x0,x1,0); quark(x0,0,false); quark(x1,0,true);
+        /* the energy the tube holds grows with its length: drawn as a bar, with no scale */
+        var e=(x1-x0)/span; g.fillStyle=T.ink3; g.fillRect(x0,h*0.16,span,6); g.fillStyle=col("bench"); g.fillRect(x0,h*0.16,span*e,6); g.fillStyle=T.ink; label(g,TT("Energy in the tube"),x0,h*0.16-8,T,"left");
+      } else { var xe=x0+span*TUBE_SNAP/100, mid=(x0+xe)/2;
+        if(!SM.tube.snapAt) SM.tube.snapAt=now||1;
+        var age=opt.calm?9:((now||0)-SM.tube.snapAt)/1000, open=Math.min(1,age/0.5), gap=(2*R+10)*open;
+        tube(x0,mid-gap/2,0); tube(mid+gap/2,xe,1); quark(x0,0,false); quark(mid-gap/2,0,true); quark(mid+gap/2,1,false); quark(xe,1,true);
+        if(age<0.9){ g.globalAlpha=1-age/0.9; g.strokeStyle=col("bench"); g.lineWidth=2; g.beginPath(); g.arc(mid,cy,10+age*90,0,6.2832); g.stroke(); g.globalAlpha=1; }
+        g.fillStyle=T.ink; label(g,TT("Two pairs, each colorless"),mid,h*0.16+4,T);
+        return age<0.9; }
+      return false; }
+
+    /* ---- The Higgs up close: the field and the ripple, the hat, the masses, the discovery, and the decays */
+    SMV_BUILD.higgs=function(V){ var ms=SMP.filter(function(p){ return p.mev>0; }).sort(function(a,b){ return a.mev-b.mev; }), lo=Math.log(0.1)/Math.LN10, hi=Math.log(1e6)/Math.LN10,
+        ratio=smP("t").mev/smP("e").mev, found=AtomI18N.date(new Date(Date.UTC(2012,6,4,12)));
+      var pct=function(br){ var p=br*100; return AtomI18N.N(p,p>=1?1:(p>=0.1?3:4)); },
+        stTxt=function(x){ return x.st==="obs"?TT("Observed, {y}",{y:x.y}):(x.st==="ev"?TT("Evidence only, {y}",{y:x.y}):TT("Not yet seen")); };
+      var PDGH="<a href=\"https://pdg.lbl.gov/2026/reviews/rpp2026-rev-higgs-boson.pdf\" target=\"_blank\" rel=\"noopener\">pdg.lbl.gov</a> · <a href=\"https://home.cern/atlas-strengthens-the-case-for-the-origin-of-mass/\" target=\"_blank\" rel=\"noopener\">home.cern</a>";   /* i18n:skip */
+      var PAPERS=[["https://doi.org/10.1016/j.physletb.2012.08.020","ATLAS, Phys. Lett. B 716 (2012) 1"],["https://doi.org/10.1016/j.physletb.2012.08.021","CMS, Phys. Lett. B 716 (2012) 30"],["https://home.cern/cern-experiments-observe-particle-consistent-with-long-sought-higgs-boson/","home.cern"]];   /* i18n:skip */
+      V.innerHTML="<h3 class=\"lb-h\">"+(TT("A field, and a ripple in it"))+"</h3>"+"<p class=\"lb-note\">"+(TT("The Higgs field fills all of space, everywhere and always, and particles that interact with it gain mass. The Higgs boson is something else: a ripple in that field, made when enough energy is packed into one spot. Finding the ripple in 2012 was the proof that the field is there."))+"</p>"+"<h3 class=\"lb-h\">"+(TT("Why the field is never zero"))+"</h3>"+"<div class=\"lb-stagewrap smhat\">"+"<canvas class=\"lb-cv\" data-c=\"smhat\" role=\"img\" aria-label=\""+(esc(TT("The energy of the Higgs field drawn against the field's strength: a hump in the middle, where the field is zero, and a low trough around it. A ball rests in the trough, away from the middle.")))+"\">"+"</canvas>"+"</div>"+"<p class=\"lb-row lb-smrollrow\""+((opt.calm?" hidden":""))+">"+"<button type=\"button\" class=\"lb-btn sm\" data-smroll>"+(TT("Let the ball roll"))+"</button>"+"</p>"+"<p class=\"lb-note\">"+(TT("The drawing is the field's energy, the shape physicists call the Mexican hat. At the middle the field is zero, but that is a hilltop, and nature settles at the bottom. The bottom is a ring where the field is not zero, so even empty space holds some Higgs field."))+"</p>"+"<p class=\"lb-note\">"+(TT("A Higgs boson is the field ringing up and down the wall of the trough. Rolling around the ring costs no energy; in the Standard Model those motions become part of the W and Z bosons."))+"</p>"+"<p class=\"lb-note\">"+(TT("A drawing of the shape only: its axes carry no numbers."))+"</p>"+"<h3 class=\"lb-h\">"+(TT("Heavier particles pull harder"))+"</h3>"+"<p class=\"lb-note\">"+(esc(TT("How strongly a particle interacts with the Higgs field grows with its mass; for the quarks and leptons it is in proportion to the mass. Each step of this scale is ten times the last, because the top quark is about {n} times as heavy as the electron.",{n:AtomI18N.N(Math.round(ratio/10000)*10000,0)})))+"</p>"+"<div class=\"lb-smbars log\">"+(ms.map(function(p){ var x=(Math.log(p.mev)/Math.LN10-lo)/(hi-lo)*100;
+          return "<div class=\"lb-smbar\" data-fam=\""+(p.fam)+"\"><span><b>"+(smSym(p))+"</b> "+(esc(smName(p.id)))+"</span><i style=\"--w:"+(x.toFixed(1))+"%\"></i><b dir=\"ltr\">"+(esc(smMass(p)))+"</b>"+"</div>"; }).join(""))+"</div>"+"<p class=\"lb-note\">"+(TT("Left off: the photon and the gluon, which have no mass, and the neutrinos, whose masses are too small to have been measured; whether the Higgs field gives them theirs is not known."))+"</p>"+"<h3 class=\"lb-h\">"+(esc(TT("Found: {date}",{date:found})))+"</h3>"+"<p class=\"lb-note\">"+(TT("At a seminar at CERN on July 4, 2012, the ATLAS and CMS experiments each reported a new particle near 125 GeV, at about five standard deviations, the level physicists require before they claim a discovery. Their papers followed in Physics Letters B that year."))+"</p>"+"<p class=\"lb-nxsrc\">"+"<span>"+(TT("Sources",{}))+"</span> "+(PAPERS.map(function(x){ return "<a href=\""+(x[0])+"\" target=\"_blank\" rel=\"noopener\">"+(esc(x[1]))+"</a>"; }).join(" · "))+"</p>"+"<h3 class=\"lb-h\">"+(TT("How the Higgs boson decays"))+"</h3>"+"<p class=\"lb-note\">"+(TT("A Higgs boson lasts far too briefly to see. It decays into lighter particles, and the Standard Model predicts the share of each kind. The bars show those predicted shares; each step of the scale is ten times the last."))+"</p>"+"<div class=\"lb-smbars log dec\">"+(HDEC.map(function(x){ var wv=(Math.log(x.br)/Math.LN10+4)/4*100;
+          return "<div class=\"lb-smbar\" data-st=\""+(x.st)+"\"><span dir=\"ltr\">H → "+(x.c)+"</span><i style=\"--w:"+(wv.toFixed(1))+"%\"></i><b dir=\"ltr\">"+(pct(x.br))+"%</b><em>"+(esc(stTxt(x)))+"</em>"+"</div>"; }).join(""))+"</div>"+"<p class=\"lb-note\">"+(esc(TT("The predicted total width is {w} MeV; the measured one so far is {m} MeV (+{a}, −{b}), which agrees. A particle that lives a short time has a mass that is slightly smeared out, and the width is that spread.",{w:AtomI18N.N(H_WIDTH,1),m:AtomI18N.N(H_WIDTH_MEAS[0],1),a:AtomI18N.N(H_WIDTH_MEAS[1],1),b:AtomI18N.N(H_WIDTH_MEAS[2],1)})))+"</p>"+"<p class=\"lb-note\">"+(TT("Two muons: in December 2026 ATLAS reported this decay at 4.3 standard deviations, its closest yet to the five needed to call it observed; that result is preliminary. Two gluons: nobody searches for this decay directly, because ordinary collisions make the same spray of particles far more often."))+"</p>"+"<p class=\"lb-nxsrc\">"+"<span>"+(TT("Sources",{}))+"</span> "+(PDGH)+"</p>";
+      V.querySelector("[data-smroll]").addEventListener("click",function(){ SM.hat.roll=true; SM.hat.t0=0; SM.hat.at=0; ev("higgs:roll"); dirty=true; }); };
+    function hatV(x){ return (x*x-1)*(x*x-1); }
+    function drawHat(now){ var c=host.querySelector('[data-c="smhat"]'); if(!c||!c.offsetParent) return false;
+      var f=fit(c), g=f.g, w=f.w, h=f.h, T=th(), sx=Math.min(w*0.3,h*0.95), X=function(x){ return w/2+x*sx; }, Y=function(v){ return h*0.84-v*(h*0.66/2.43); }, k;
+      g.clearRect(0,0,w,h); g.lineCap="round"; g.font="600 13px Archivo, sans-serif";
+      var rr=host.querySelector(".lb-smrollrow"); if(rr&&rr.hidden!==!!opt.calm) rr.hidden=!!opt.calm;
+      /* the ring of lowest energy, seen at a slant, behind the curve */
+      g.strokeStyle=T.ink3; g.lineWidth=1; g.setLineDash([4,6]); g.beginPath(); g.ellipse(X(0),Y(0),sx,h*0.07,0,0,6.2832); g.stroke(); g.setLineDash([]);
+      g.strokeStyle=col("sub-s"); g.lineWidth=3; g.beginPath(); for(k=0;k<=120;k++){ var x=-1.56+3.12*k/120; if(k) g.lineTo(X(x),Y(hatV(x))); else g.moveTo(X(x),Y(hatV(x))); } g.stroke();
+      g.strokeStyle=T.ink3; g.lineWidth=1; g.beginPath(); g.moveTo(X(0),Y(0)+6); g.lineTo(X(0),h*0.08); g.stroke();
+      /* where the ball is: on the hilltop when a roll starts, then down into the trough with a little sway that dies away */
+      var xb=1, busy=false;
+      if(SM.hat.roll&&!opt.calm){ if(!SM.hat.t0) SM.hat.t0=now||1; var t=((now||0)-SM.hat.t0)/1000;
+        if(t<0.5) xb=0.04; else { var u=t-0.5; xb=1-0.96*Math.exp(-u*2.2)*Math.cos(u*4.4); busy=u<3.2; } if(!busy){ SM.hat.roll=false; xb=1; } }
+      else SM.hat.roll=false;
+      var yb=Y(hatV(xb)), r=9, sl=4*xb*(xb*xb-1)*(h*0.66/2.43)/sx, nx=sl/Math.sqrt(1+sl*sl), ny=-1/Math.sqrt(1+sl*sl);
+      g.fillStyle=col("bench"); g.beginPath(); g.arc(X(xb)+nx*r,yb+ny*r,r,0,6.2832); g.fill();
+      g.fillStyle=T.ink; label(g,TT("Field zero: a hilltop"),X(0),Y(1)-22,T); label(g,TT("Lowest energy"),X(1),Y(0)+24,T); label(g,TT("Lowest energy"),X(-1),Y(0)+24,T);
+      label(g,TT("Energy",{}),X(0)+8,h*0.08+4,T,"left");
+      return busy; }
+    function drawSM2(now){ return SM.view==="color"?drawTube(now):(SM.view==="higgs"?drawHat(now):false); }
+
+    /* ---- Reactions and antimatter: what an antiparticle is, and the checker */
+    SMV_BUILD.react=function(V){ var fx=function(c){ return c.a.map(function(k){ return RP[k].h; }).join(" + ")+" → "+c.b.map(function(k){ return RP[k].h; }).join(" + "); };
+      V.innerHTML="<h3 class=\"lb-h\">"+TT("Antimatter")+"</h3>"+
+        "<p class=\"lb-note\">"+TT("Every particle has an antiparticle with exactly the same mass and the opposite charges: its electric charge, its color, and the numbers counted below. The positron is the antielectron. A few particles, like the photon, are their own antiparticles. When a particle meets its antiparticle, both can vanish into energy.")+"</p>"+
+        "<p class=\"lb-note\">"+TT("A quark and an antiquark make a meson, such as a pion or a kaon. Three quarks make a baryon, such as the proton.")+" <button type=\"button\" class=\"lb-btn sm\" data-smgomeson>"+TT("Build a meson")+"</button></p>"+
+        "<h3 class=\"lb-h\">"+TT("Can this happen?")+"</h3>"+
+        "<p class=\"lb-note\">"+TT("Nature keeps careful books. In every reaction ever seen, the electric charge, the number of baryons (protons, neutrons, and their cousins), and the number of each kind of lepton are the same before and after, and a particle can only decay into things lighter than itself. One exception is known: a neutrino can change kind as it travels, which shifts the count of each kind of lepton but not their total. Pick a reaction and check its books.")+"</p>"+
+        "<div class=\"lb-chips lb-rxpick\" role=\"group\" aria-label=\""+esc(TT("A reaction to check"))+"\">"+RX.map(function(c){ return "<button type=\"button\" data-rx=\""+(c.id)+"\" aria-pressed=\"false\" dir=\"ltr\">"+(fx(c))+"</button>"; }).join("")+"</div>"+
+        "<p class=\"lb-say lb-rxv\" role=\"status\"></p>"+
+        "<div class=\"lb-rxwrap\"><table class=\"lb-rxt\"><thead><tr><th scope=\"col\">"+TT("Rule",{})+"</th><th scope=\"col\">"+TT("Before",{})+"</th><th scope=\"col\">"+TT("After",{})+"</th><th scope=\"col\">"+TT("Kept?",{})+"</th></tr></thead><tbody></tbody></table></div>"+
+        "<p class=\"lb-note lb-rxsay\"></p>"+
+        "<p class=\"lb-note\">"+esc(TT("Masses are in MeV. A neutrino's mass is under {n} eV and counts as zero here. Spin is kept when the number of fermions changes by an even number, because two half spins make a whole one.",{n:AtomI18N.N(NU_EV,2)}))+"</p>";
+      V.addEventListener("click",function(e){ var b=e.target.closest("[data-rx]"); if(b){ SM.rx=b.getAttribute("data-rx"); smRx(V); ev("react:"+SM.rx); }
+        if(e.target.closest("[data-smgomeson]")){ smView("chart"); smMode("m"); var P=pane("particles"), s=P&&P.querySelector(".lb-smb"); if(s) try{ s.scrollIntoView({block:"nearest",behavior:opt.calm?"auto":"smooth"}); var q=s.querySelector("[data-mq]"); if(q) q.focus({preventScroll:true}); }catch(er){} } });
+      smRx(V); };
+    function smRxSay(id){ var N=AtomI18N.N, X=RX_NUM; return ({
+      n:TT("Beta decay. A free neutron lasts {t} seconds on average, then becomes a proton, an electron, and an antineutrino. Every book balances: the electron's lepton number is cancelled by the antineutrino's.",{t:N(X.n,1)}),
+      mu:TT("A muon lasts {t} millionths of a second on average and becomes an electron and two neutrinos. Its muon number leaves with the muon neutrino, and the electron's lepton number is cancelled by the electron antineutrino.",{t:N(X.mu,5)}),
+      pi:TT("A positive pion lasts {t} billionths of a second on average, and {p} percent of the time it becomes a muon and a muon neutrino.",{t:N(X.pi,3),p:N(X.piBr,4)}),
+      pi0:TT("A neutral pion is its own antiparticle. It lasts {t} seconds on average and {p} percent of the time becomes two photons.",{t:N(X.pi0,2)+" × 10⁻¹⁷",p:N(X.pi0Br,3)}),
+      pet:TT("Positron emission, the first half of a PET scan. A free proton cannot do this: it is lighter than a neutron and a positron together. Inside some nuclei it can, when the nucleus left behind is lighter. Fluorine-18, used in PET scans, does it with a half-life of {t} minutes and becomes oxygen-18.",{t:N(X.f18,2)}),
+      ann:TT("The second half of a PET scan. The positron meets an electron and both vanish. Nearly at rest, each brings {m} MeV of mass, so they leave as two photons of {k} keV each, flying apart in opposite directions. The scanner finds the fluorine-18 by catching both.",{m:N(smP("e").mev,8),k:N(annihilationKeV(),0)}),
+      pdec:TT("A proton turning into a positron and a photon keeps the charge and has mass to spare, yet it would destroy a baryon and make a lepton from nothing. No proton has ever been seen to decay. Super-Kamiokande watched a huge tank of water in Japan from 1996 to 2018 for the decay most often predicted, into a positron and a neutral pion, and saw none: if it happens, it takes longer than {t} years on average.",{t:N(X.pLim,1)+" × 10³⁴"}),
+      nbad:TT("A neutron turning into just a proton and an electron keeps the charge and the baryon number, but it makes an electron's lepton number from nothing, and one fermion cannot become two. The missing piece is the antineutrino; the energy it carries off unseen is how it was first inferred.")})[id]; }
+    function smRx(V){ var c=RX.filter(function(x){ return x.id===SM.rx; })[0]||RX[0], r=rxCheck(c), yes="<span data-ok=\"1\">✓ "+TT("yes",{})+"</span>", no="<span data-ok=\"0\">✗ "+TT("no",{})+"</span>";
+      var row=function(name,a,b,ok){ return "<tr><th scope=\"row\">"+name+"</th><td dir=\"ltr\">"+a+"</td><td dir=\"ltr\">"+b+"</td><td>"+(ok?yes:no)+"</td></tr>"; };
+      var q=function(x){ return sgn(Math.round(x/3)); };
+      V.querySelector(".lb-rxt tbody").innerHTML=row(TT("Electric charge"),q(r.q[0]),q(r.q[1]),r.ok.q)+row(TT("Baryon number"),sgn(r.B[0]),sgn(r.B[1]),r.ok.B)+
+        row(TT("Electron number"),sgn(r.L[0][0]),sgn(r.L[0][1]),r.ok.L[0])+row(TT("Muon number"),sgn(r.L[1][0]),sgn(r.L[1][1]),r.ok.L[1])+row(TT("Tau number"),sgn(r.L[2][0]),sgn(r.L[2][1]),r.ok.L[2])+
+        row(TT("Fermions (spin)"),String(r.f[0]),String(r.f[1]),r.ok.f)+row(TT("Mass, lighter after"),n1(r.m[0]),n1(r.m[1]),r.ok.m);
+      [].forEach.call(V.querySelectorAll("[data-rx]"),function(b){ b.setAttribute("aria-pressed",b.getAttribute("data-rx")===c.id?"true":"false"); });
+      var v=V.querySelector(".lb-rxv"); v.setAttribute("data-v",r.verdict);
+      v.textContent=r.verdict==="yes"?TT("Allowed: every rule is kept, and this is seen in nature."):(r.verdict==="no"?TT("Forbidden: a rule is broken, and this has never been seen."):TT("Every rule is kept but the mass: a free proton cannot do this, but inside some nuclei it can."));
+      V.querySelector(".lb-rxsay").textContent=smRxSay(c.id);
+      /* on a narrow phone, in a language with long words, the table can still scroll sideways: then a keyboard must reach it */
+      var w=V.querySelector(".lb-rxwrap"); requestAnimationFrame(function(){ var over=w.scrollWidth>w.clientWidth+2;
+        if(over){ w.tabIndex=0; w.setAttribute("role","region"); w.setAttribute("aria-label",TT("Can this happen?")); } else { w.removeAttribute("tabindex"); w.removeAttribute("role"); w.removeAttribute("aria-label"); } }); }
+
+    /* ---- the meson builder beside the baryon builder (labs-sm.js draws the bag; smMode switches it) */
+    function smMode(m){ var P=pane("particles"); SM.mode=m==="m"?"m":"b"; if(!P) return;
+      [].forEach.call(P.querySelectorAll("[data-smhm]"),function(b){ b.setAttribute("aria-pressed",b.getAttribute("data-smhm")===SM.mode?"true":"false"); });
+      [].forEach.call(P.querySelectorAll("[data-smslots]"),function(d){ d.hidden=d.getAttribute("data-smslots")!==SM.mode; });
+      P.querySelector(".lb-smbh").textContent=SM.mode==="m"?TT("Build a particle from a quark and an antiquark"):TT("Build a particle from three quarks");
+      P.querySelector(".lb-smbn").textContent=SM.mode==="m"?TT("A quark and an antiquark make a meson. Pick one of each and watch their charges add up."):TT("Quarks are never found alone. Three of them, one of each color, make a particle like the proton. Pick three quarks and watch their charges add up.");
+      smHad(); }
+    function smMesonSay(sym, m){ var M=m==null?"":AtomI18N.N(m,m===134.9768?4:(m===493.677?3:5)); return ({
+      "π⁰":TT("That is the neutral pion (π⁰), {m} MeV: a quantum mix of up with anti-up and down with anti-down. It is its own antiparticle.",{m:M}),
+      "π⁺":TT("That is the positive pion (π⁺), {m} MeV, the lightest meson with a charge.",{m:M}),
+      "π⁻":TT("That is the negative pion (π⁻), {m} MeV, the antiparticle of the π⁺.",{m:M}),
+      "K⁺":TT("That is the positive kaon (K⁺), {m} MeV: an up quark with a strange antiquark.",{m:M}),
+      "K⁻":TT("That is the negative kaon (K⁻), {m} MeV, the antiparticle of the K⁺.",{m:M}),
+      "K⁰":TT("That is a neutral kaon (K⁰): a down quark with a strange antiquark."),
+      "K̄⁰":TT("That is the neutral antikaon (K̄⁰): a strange quark with a down antiquark.")})[sym]||TT("A strange quark and its own antiquark make heavier neutral mesons, such as the φ, which Atom does not list."); }
+
+    BUILD.next=function(P){ NXA=upNext(P,{h:3,g:NXG,onGroup:function(g){ NXG=g; ev("next:"+g); addrSoon(); }}); };
+    var NXA=null, NXG="all";
 
     /* ======================================================== motion in the labs that were already here
        Nuclides: one of the four natural decay series (main branch; half-lives from the IAEA Live
@@ -3750,7 +4157,7 @@ function subNum(n){ return String(n).split("").map(function(c){ return "₀₁�
       if(!dirty&&!anim) return;
       dirty=false;
       anim=cur==="build"?(bmode==="atom"?drawBuild(now):(bmode==="molecule"?molFrame(now):false)):(cur==="calc"?drawCalc(now):(cur==="hear"?drawHear(now):
-        (cur==="trends"?drawTrend(now):(cur==="nuclides"?drawNuc(now):(cur==="math"?drawMath(now):(cur==="pes"?drawPes(now):(cur==="sun"?drawSun(now):(cur==="particles"?drawSM(now):false))))))));
+        (cur==="trends"?drawTrend(now):(cur==="nuclides"?drawNuc(now):(cur==="math"?drawMath(now):(cur==="pes"?drawPes(now):(cur==="sun"?drawSun(now):(cur==="particles"?(SM.view==="chart"?drawSM(now):drawSM2(now)):false))))))));
     };
     /* the page sent the reader into the labs (a card's button, a mission): from here on the address follows them */
     function nav(){ if(!ADDR.quiet){ ADDR.on=true; addrSoon(true); } }
@@ -3816,6 +4223,8 @@ function subNum(n){ return String(n).split("").map(function(c){ return "₀₁�
         /* one named question (a lesson step asks for it), then practice goes on as usual */
         if(a.q&&makeQ(a.q)){ if(a.z) Z=a.z; if(Qs.mode==="challenge") Qs.mode="mix"; show("predict"); Qs.pin=a.q; Qs.q=makeQ(a.q); Qs.answered=false; Qs.recent.push(a.q); renderQ(true); return; }
         if(a.z){ Z=a.z; Qs.mode="this"; show("predict"); nextQuestion(true); } else show("predict"); return; }
+      if(t==="particles"){ show("particles"); smView(a.view||"chart"); return; }
+      if(t==="next"){ if(a.view) NXG=a.view; show("next"); if(NXA) NXG=NXA.group(a.view||"all"); return; }
       if(t==="lessons"){ show("lessons"); if(a.id&&lessonOf(a.id)){ LS.open=a.id; renderLessons(); } return; }
       if(t==="compare"&&a.pair){ CMP.a=a.pair[0]; CMP.b=a.pair[1]; CMP.follow=false; show("compare"); renderCompare(); return; }
       if(t==="trends"&&(a.prop||a.line)){ if(TPROPS[a.prop]) TR.p=a.prop; if(a.line==="period"||a.line==="group") TR.line=a.line; show("trends"); var sel=pane("trends").querySelector("[data-tp]"); if(sel) sel.value=TR.p; renderTrends(); return; }
@@ -4044,6 +4453,29 @@ function selfTest(){
     t("particles: the force buttons light what the cards say (strong 7; electromagnetism 10 and the photon; weak 15; Higgs 12, neutrinos unknown)",
       lit("s",1)==="u c t d s b g"&&lit("e",1)==="u c t d s b e mu tau W"&&lit("e",2)==="ph"&&lit("w",1)==="u c t d s b e mu tau ne nm nt Z W H"&&lit("h",1)==="u c t d s b e mu tau Z W H"&&lit("h",3)==="ne nm nt"&&
       SMP.every(function(p){ return ["s","e","w"].every(function(k){ return (smLit(k,p)===1)===(p.f.indexOf(k)>=0); })&&(smLit("e",p)===1)===(p.q3!==0)&&(smLit("h",p)===1)===(p.mev>0); }), lit("e",1));
+    /* 2.4: the four new parts of Particles and Up and coming. Each line says what it holds, so a broken one says what broke. */
+    var K24=smKinds();
+    t("particles 2.4: the spin field sorts the seventeen into 12 fermions (the six quarks and six leptons) and 5 bosons (the four force carriers and the Higgs)",
+      K24.f.length===12&&K24.b.length===5&&K24.f.every(function(id){ var f=smP(id).fam; return f==="q"||f==="l"; })&&K24.b.join(" ")==="g ph Z W H", K24.f.join(" ")+" | "+K24.b.join(" "));
+    t("particles 2.4: three colors make 3 × 3 − 1 = 8 gluons; on the ladder fermions go two to a level and bosons all share the first",
+      gluonCount()===8&&fillLevels(3,true).join("")==="21000"&&fillLevels(10,true).join("")==="22222"&&fillLevels(7,false).join("")==="70000"&&fillLevels(0,true).join("")==="00000", gluonCount()+" "+fillLevels(3,true).join(""));
+    var hs24=higgsShare();
+    t("particles 2.4: the Higgs gives the proton's three quarks about 1 percent of its mass ((2 × 2.16 + 4.70) / 938.272 = 0.96 percent), and the lattice's four parts add up to 100",
+      hs24>0.0095&&hs24<0.0097&&PMASS.reduce(function(a,x){ return a+x.p; },0)===100, (hs24*100).toFixed(3));
+    var rxBad=RX.filter(function(c){ return rxCheck(c).verdict!==c.v; }).map(function(c){ return c.id; }), pd=rxCheck(RX.filter(function(c){ return c.id==="pdec"; })[0]), nb=rxCheck(RX.filter(function(c){ return c.id==="nbad"; })[0]);
+    t("particles 2.4: every reaction's books give nature's verdict (8 cases); p → e⁺ γ breaks baryon and electron number, n → p e⁻ breaks electron number and spin; an annihilation photon carries 511 keV",
+      !rxBad.length&&!pd.ok.B&&!pd.ok.L[0]&&pd.ok.q&&pd.ok.m&&!nb.ok.L[0]&&!nb.ok.f&&nb.ok.B&&Math.round(annihilationKeV())===511, rxBad.join()+" "+annihilationKeV());
+    var hsum=HDEC.reduce(function(a,x){ return a+x.br; },0);
+    t("particles 2.4: the Higgs decay shares run largest first, add up to just under 1, and every observed or evidence channel has a year",
+      HDEC.every(function(x,i){ return !i||HDEC[i-1].br>=x.br; })&&hsum>0.99&&hsum<1&&HDEC.every(function(x){ return x.st==="no"||x.y>=2012; }), hsum.toFixed(5));
+    var mz=[["u","d",3,"π⁺"],["d","u",-3,"π⁻"],["u","u",0,"π⁰"],["d","d",0,"π⁰"],["u","s",3,"K⁺"],["s","u",-3,"K⁻"],["d","s",0,"K⁰"]].filter(function(x){ var m=meson(x[0],x[1]); return m.q3!==x[2]||m.sym!==x[3]; });
+    t("particles 2.4: a quark and an antiquark: u + anti-d is +1 (π⁺), d + anti-u −1 (π⁻), u + anti-u 0 (π⁰), u + anti-s +1 (K⁺)", !mz.length, mz.map(function(x){ return x[3]; }).join());
+    var nxBad=[], ids={};
+    NEXT.forEach(function(x){ if(ids[x.id]) nxBad.push("twice "+x.id); ids[x.id]=1; if(!NEXT_ST[x.st]) nxBad.push("status "+x.id); if(!NEXT_G.some(function(g){ return g[0]===x.g; })) nxBad.push("group "+x.id);
+      if(!x.t||!x.x||!/^\d{4}(-\d{2})?$/.test(x.d)) nxBad.push("words or date "+x.id); if(!x.s.length||x.s.some(function(s){ return !/^https:\/\//.test(s[0]); })) nxBad.push("sources "+x.id);
+      x.n.forEach(function(n){ if(/[{}]/.test(nextVal(n[0]))) nxBad.push("value "+x.id); }); });
+    NEXT_G.forEach(function(g){ if(!NEXT.some(function(x){ return x.g===g[0]; })) nxBad.push("empty "+g[0]); });
+    t("up and coming: 27 results in six groups, each with a status, a date, words, values that read, and sources over https", NEXT.length===27&&!nxBad.length, NEXT.length+" "+nxBad.join(", "));
     var pbad=[], zz, L;
     for(zz=1;zz<=118;zz++){ L=pesLevels(zz); if(L.reduce(function(s,p){ return s+p.count; },0)!==zz) pbad.push("count "+zz);
       L.forEach(function(p,i){ var old=MK.Ry*Math.pow(slaterParts(zz,p.n,p.l).Zeff/(NSTAR[p.n]||p.n),2), ke=PES_HV-p.eV; if(Math.abs(old-p.eV)>1e-6||(i&&L[i-1].eV<p.eV)||Math.abs(p.eV+ke-PES_HV)>1e-9) pbad.push(zz+":"+p.n+"-"+p.l); });
@@ -4073,7 +4505,7 @@ function selfTest(){
   }
   /* i18n:on */
 
-  return {mount:mount, progress:Progress, search:search, nuclide:nuclide, parseFormula:parseFormula, zOf:zOf, sound:Sound, cardActions:cardActions, selfTest:selfTest,
+  return {mount:mount, progress:Progress, search:search, nuclide:nuclide, parseFormula:parseFormula, zOf:zOf, sound:Sound, cardActions:cardActions, selfTest:selfTest, upnext:upNext,
     fromHash:fromHash, challengeParse:challengeParse, challengeKeys:challengeKeys, makeQ:makeQ,
     /* Slater's estimate of the energy to remove the outer electron beside the measured one, for checks and for anyone curious */
     slaterIE:function(z){ var ie0=IE1[z-1], ob=outerSub(z), sp=slaterParts(z,ob[0],ob[1]); return {l:ob[1], est:MK.Ry*Math.pow(sp.Zeff/(NSTAR[ob[0]]||ob[0]),2), measured:ie0||null}; }, qtypes:QTYPES, newKey:newKey};

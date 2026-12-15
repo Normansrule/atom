@@ -97,6 +97,7 @@ const browser = await launcher.launch(ENGINE === "chromium" ? {
 //   c, the 2.2 visits:  SMOKE_ONLY='^(the families lens|isotope bars|an origin sketch|the molecule builder|the cause of the trends|electron energies|the empty atom|site, pause motion|app, pause motion|the address follows|links into the labs|what 2\.2 added)'
 //   a, everything else:  SMOKE_SKIP='<b's expression>|<c's expression>'
 //   d, the 2.3 visits:  SMOKE_ONLY='^(measured energies|display options|hostile input|site in (fr|ru|zh|ar)|a name in its form)'   (and a skips d's expression too)
+//   e, the 2.4 visits:  SMOKE_ONLY='^(2\.4 )'   (a skips it too)
 // A visit belongs to a part by its name alone, so a new visit that neither expression matches lands in a; when a part nears
 // two and a half minutes, move visits or start a fourth.
 const ONLY = process.env.SMOKE_ONLY ? new RegExp(process.env.SMOKE_ONLY) : null, SKIP = process.env.SMOKE_SKIP ? new RegExp(process.env.SMOKE_SKIP) : null;
@@ -622,7 +623,7 @@ await visit("storage refused, in es", `${BASE}handout.html?lang=es`, async (page
 await visit("teachers", `${BASE}teachers.html`, async (page, n) => {
   const links = await page.$$eval("main a[href^='./#lab=']", (as) => as.map((a) => a.getAttribute("href")));
   links.length >= 9 ? ok(n, `${links.length} lab links`) : fail(n, `${links.length} lab links`);
-  const unknown = links.map((h) => (/#lab=([a-z]+)/.exec(h) || [])[1]).filter((p) => !/^(build|boxes|molecule|compare|trends|nuclides|hear|pes|sun|particles|math|predict|calc|bench|lessons|you)$/.test(p));
+  const unknown = links.map((h) => (/#lab=([a-z]+)/.exec(h) || [])[1]).filter((p) => !/^(build|boxes|molecule|compare|trends|nuclides|hear|pes|sun|particles|next|math|predict|calc|bench|lessons|you)$/.test(p));
   unknown.length ? fail(n, "links to labs that do not exist: " + unknown.join(", ")) : ok(n, "every lab link names a real lab");
   // 2.2: one Build link sets the atom as a goal, so the student builds it (the visit "links into the labs" opens that address)
   const goals = links.filter((h) => /#lab=build&z=\d+&a=\d+&goal=1$/.test(h));
@@ -756,6 +757,113 @@ for (const [code, form] of [["ru", "gen"], ["fr", "du"], ["ar", "def"], ["hi", "
     r.iso && /14/.test(r.iso) ? ok(n, `${code}: carbon-14 is "${r.isoPlain}", in that form "${r.iso}"`) : fail(n, `${code}: no isotope form (${r.iso})`);
   }, { wait: 600, skipAxe: true });
 }
+
+// 2.4: the four new parts of Particles, the meson builder, Up and coming in the labs, in the site's frontier section, and in the
+// app's Frontier lens, and the two corrected sentences of "What nobody knows yet". Each check waits for a state, never a guess.
+await visit("2.4 fermions and bosons", `${BASE}#lab=particles&view=spin`, async (page, n) => {
+  const shown = await until(page, () => { const v = document.querySelector('#labsHost [data-smview="spin"]'); return !!v && !v.hidden && !!v.querySelector(".lb-ladder"); }, null, 30000);
+  shown ? ok(n, "a link with view=spin opens Fermions and bosons") : fail(n, "the spin view did not open from its link");
+  const kinds = await page.evaluate(() => [...document.querySelectorAll('#labsHost [data-smview="spin"] .lb-smkinds > div')].map((d) => d.querySelectorAll(".lb-smchip").length).join(" "));
+  kinds === "12 5" ? ok(n, "12 fermions and 5 bosons, read from the spin field") : fail(n, `fermions and bosons: ${kinds}`);
+  for (let i = 0; i < 3; i++) await press(page, '#labsHost [data-lv="add"]');
+  await until(page, () => /level 2/.test((document.querySelector("#labsHost .lb-lvsay") || {}).textContent || ""), null, 5000);
+  const f = await page.evaluate(() => ({ say: document.querySelector("#labsHost .lb-lvsay").textContent, atom: document.querySelector("#labsHost .lb-lvatom").textContent, dots: [...document.querySelectorAll("#labsHost .lb-lv")].map((l) => l.querySelectorAll("i").length).join("") }));
+  /3 fermions/.test(f.say) && /level 2/.test(f.say) && /Lithium/.test(f.atom) && /2s/.test(f.atom) && f.dots === "00012" ? ok(n, "three fermions take two levels, and lithium's configuration says why atoms have shells") : fail(n, "fermion ladder: " + JSON.stringify(f).slice(0, 240));
+  await press(page, '#labsHost [data-lvf="0"]');
+  await until(page, () => /all of them share level 1/.test((document.querySelector("#labsHost .lb-lvsay") || {}).textContent || ""), null, 5000);
+  const b = await page.evaluate(() => [...document.querySelectorAll("#labsHost .lb-lv")].map((l) => l.querySelectorAll("i").length).join(""));
+  b === "00003" ? ok(n, "as bosons, all three share the lowest level") : fail(n, `boson ladder: ${b}`);
+  (await page.locator('#labsHost [data-smview="spin"] .lb-smbos li').count()) === 4 ? ok(n, "lasers, superconductors, the first condensate, and superfluid helium") : fail(n, "the four boson examples are not all there");
+}, { wait: 6000 });
+
+await visit("2.4 gluons and color", `${BASE}#lab=particles&view=color`, async (page, n) => {
+  await until(page, () => !!document.querySelector('#labsHost [data-smtube]'), null, 30000);
+  const say = await page.evaluate(() => (document.querySelector('#labsHost [data-smview="color"] .lb-smglu .lb-say') || {}).textContent || "");
+  /= 9 pairings/.test(say) && /8 gluons/.test(say) ? ok(n, `the gluon count is worked out: ${say}`) : fail(n, "gluon count: " + say);
+  await page.evaluate(() => { const r = document.querySelector("#labsHost [data-smtube]"); r.value = "95"; r.dispatchEvent(new Event("input", { bubbles: true })); });
+  const snap = await until(page, () => /^Snap/.test((document.querySelector("#labsHost .lb-smtubesay") || {}).textContent || ""), null, 5000);
+  (snap && (await drawn(page, '#labsHost [data-c="smtube"]'))) ? ok(n, "stretched far enough, the tube snaps into two pairs, and the drawing shows it") : fail(n, "the tube did not snap or did not draw");
+  const cartoon = await page.evaluate(() => /cartoon/i.test(document.querySelector('#labsHost [data-smview="color"]').textContent) && !/\bfm\b/.test(document.querySelector('#labsHost [data-smview="color"]').textContent));
+  cartoon ? ok(n, "the tube is labeled a cartoon and gives no break distance") : fail(n, "the tube's cartoon label or a distance");
+  const bars = await page.evaluate(() => [...document.querySelectorAll('#labsHost [data-smview="color"] .lb-smbar b')].map((x) => x.textContent.trim()).join(" | "));
+  /32%/.test(bars) && /36%/.test(bars) && /23%/.test(bars) && /9%/.test(bars) && /0\.96%/.test(bars) ? ok(n, `the proton's mass, by part, beside the Higgs share (${bars.replace(/\s+/g, " ").slice(0, 90)})`) : fail(n, "proton mass bars: " + bars);
+}, { wait: 6000 });
+
+await visit("2.4 the Higgs up close", `${BASE}#lab=particles&view=higgs`, async (page, n) => {
+  await until(page, () => !!document.querySelector('#labsHost [data-c="smhat"]'), null, 30000);
+  (await drawn(page, '#labsHost [data-c="smhat"]')) ? ok(n, "the Mexican hat draws") : fail(n, "the hat did not draw");
+  await press(page, "#labsHost [data-smroll]");
+  const r = await page.evaluate(() => { const v = document.querySelector('#labsHost [data-smview="higgs"]'), dec = [...v.querySelectorAll(".lb-smbars.dec .lb-smbar")];
+    return { masses: v.querySelectorAll(".lb-smbars.log:not(.dec) .lb-smbar").length, rows: dec.length, obs: dec.filter((d) => d.getAttribute("data-st") === "obs").length, ev: dec.filter((d) => d.getAttribute("data-st") === "ev").length, no: dec.filter((d) => d.getAttribute("data-st") === "no").length,
+      links: [...v.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")), text: v.textContent }; });
+  r.masses === 12 ? ok(n, "twelve masses on a log scale (everything with a measured mass)") : fail(n, `${r.masses} mass bars`);
+  r.rows === 9 && r.obs === 5 && r.ev === 2 && r.no === 2 ? ok(n, "nine decays: five observed, two evidence only, two not yet seen") : fail(n, `decays ${r.rows}: ${r.obs}/${r.ev}/${r.no}`);
+  /4\.1 MeV/.test(r.text) && r.links.some((h) => /physletb\.2012\.08\.020/.test(h)) && r.links.some((h) => /physletb\.2012\.08\.021/.test(h)) ? ok(n, "the predicted width, and the ATLAS and CMS papers linked") : fail(n, "width or discovery papers missing");
+}, { wait: 6000 });
+
+await visit("2.4 can this happen", `${BASE}#lab=particles&view=react`, async (page, n) => {
+  await until(page, () => document.querySelectorAll("#labsHost [data-rx]").length === 8, null, 30000);
+  const want = { n: "yes", mu: "yes", pi: "yes", pi0: "yes", pet: "nucleus", ann: "yes", pdec: "no", nbad: "no" }, got = {};
+  for (const id of Object.keys(want)) { await press(page, `#labsHost [data-rx="${id}"]`); await until(page, (id) => document.querySelector(`#labsHost [data-rx="${id}"]`).getAttribute("aria-pressed") === "true", id, 4000);
+    got[id] = await page.evaluate(() => document.querySelector("#labsHost .lb-rxv").getAttribute("data-v")); }
+  JSON.stringify(got) === JSON.stringify(want) ? ok(n, "eight reactions, each with nature's verdict: six seen, two forbidden, positron emission only inside a nucleus") : fail(n, "verdicts: " + JSON.stringify(got));
+  await press(page, '#labsHost [data-rx="ann"]');
+  const ann = await page.evaluate(() => document.querySelector("#labsHost .lb-rxsay").textContent);
+  /511 keV/.test(ann) ? ok(n, "the PET photons: 511 keV each, from the electron's mass") : fail(n, "annihilation: " + ann.slice(0, 120));
+  await press(page, '#labsHost [data-rx="pdec"]');
+  const pd = await page.evaluate(() => ({ say: document.querySelector("#labsHost .lb-rxsay").textContent, rows: [...document.querySelectorAll("#labsHost .lb-rxt tbody tr")].map((r) => r.querySelector("[data-ok]").getAttribute("data-ok")).join("") }));
+  /2\.4 × 10³⁴/.test(pd.say) && pd.rows === "1001111" ? ok(n, "a proton to a positron and a photon breaks baryon and electron number; Super-Kamiokande's limit is quoted") : fail(n, "proton decay: " + JSON.stringify(pd).slice(0, 200));
+  await press(page, "#labsHost [data-smgomeson]");
+  await until(page, () => !document.querySelector('#labsHost [data-smview="chart"]').hidden && document.querySelector('#labsHost [data-smslots="m"]') && !document.querySelector('#labsHost [data-smslots="m"]').hidden, null, 5000);
+  await pick(page, "#labsHost [data-mq]", "u"); await pick(page, "#labsHost [data-ma]", "d");
+  const mes = await until(page, () => /π⁺/.test((document.querySelector("#labsHost .lb-smhsay") || {}).textContent || "") && /\+1$/.test((document.querySelector("#labsHost .lb-smbag") || {}).textContent.replace(/\s+/g, "")), null, 5000);
+  const m2 = await page.evaluate(() => document.querySelector("#labsHost .lb-smhsay").textContent);
+  mes && /139\.57039/.test(m2) ? ok(n, "Build a meson: up and anti-down add to +1, the π⁺ at 139.57039 MeV") : fail(n, "meson builder: " + m2.slice(0, 160));
+}, { wait: 6000 });
+
+await visit("2.4 up and coming", `${BASE}#lab=next&view=nu`, async (page, n) => {
+  await until(page, () => document.querySelectorAll("#labsHost .lb-nx").length === 27, null, 30000);
+  const r = await page.evaluate(() => { const all = [...document.querySelectorAll("#labsHost .lb-nx")], links = [...document.querySelectorAll("#labsHost .lb-nx a")];
+    return { n: all.length, shown: all.filter((a) => !a.hidden).length, groups: document.querySelectorAll("#labsHost [data-nxg]").length,
+      bad: links.filter((a) => !/^https:\/\//.test(a.getAttribute("href")) || a.target !== "_blank" || !/noopener/.test(a.rel)).length, links: links.length,
+      empty: all.filter((a) => !a.querySelector("h3") || !a.querySelector(".lb-nxchip") || !a.querySelector(".lb-nxsrc a")).length, text: document.querySelector("#labsHost [data-lp=next]").textContent }; });
+  r.n === 27 && r.groups === 7 && r.shown === 5 ? ok(n, "27 results in six groups; the address opened the neutrinos (5)") : fail(n, `items ${r.n}, chips ${r.groups}, shown ${r.shown}`);
+  !r.empty && !r.bad ? ok(n, `every result has a title, a status, and sources (${r.links} links, all https, opened in a new tab)`) : fail(n, `${r.empty} results incomplete, ${r.bad} bad links`);
+  !/one second in/.test(r.text) && /before 2040/.test(r.text) ? ok(n, "no clock is sold as 'one second in N years', and the EIC is 'before 2040'") : fail(n, "Up and coming says what the research ruled out");
+  // the 2.4 audit: g-2's own words say "the test goes on", so its chip cannot read Settled; and (38 ± 63) × 10⁻¹¹ keeps its parentheses
+  const g2 = await page.evaluate(() => { const a = document.querySelector('#labsHost [data-nx="g2"]'); return a ? { st: a.querySelector(".lb-nxchip").getAttribute("data-st"), v: [...a.querySelectorAll(".lb-nxnum b")].map((b) => b.textContent).join(" ; ") } : null; });
+  g2 && g2.st !== "settled" && /\(38 ± 63\) × 10⁻¹¹/.test(g2.v) ? ok(n, `g-2 is "${g2.st}", and its gap reads ${g2.v.split(" ; ")[1]}`) : fail(n, "g-2: " + JSON.stringify(g2));
+  await press(page, '#labsHost [data-nxg="all"]');
+  (await until(page, () => [...document.querySelectorAll("#labsHost .lb-nx")].every((a) => !a.hidden), null, 4000)) ? ok(n, "All shows the 27 again") : fail(n, "All did not show every result");
+}, { wait: 6000 });
+
+await visit("2.4 the edge", `${BASE}#edge`, async (page, n) => {
+  const items = await until(page, () => document.querySelectorAll("#upHost .lb-nx").length === 27, null, 40000);
+  items ? ok(n, "What nobody knows yet ends with the 27 results of Up and coming") : fail(n, `the frontier list did not arrive (${await page.locator("#upHost .lb-nx").count()})`);
+  const t = await page.evaluate(() => document.getElementById("edge").textContent.replace(/\s+/g, " "));
+  !/mid-2030s/.test(t) && /before 2040/.test(t) && /888\.1/.test(t) && !/887\.7 in a beam/.test(t) && /4 to 5 standard deviations/.test(t) ? ok(n, "the proton-spin and neutron-lifetime sentences match their sources") : fail(n, "the corrected sentences are not there");
+  // the final 2.4.0 fixes: the muon's agreement rests on lattice QCD while the older estimates still disagree, so its card says
+  // Measured, as Up and coming does; only the proton's radius is Settled
+  const st = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll("#edge .questions li")].map((li) => [li.querySelector("h3").textContent, li.querySelector(".status").textContent.trim()])));
+  st["Does the muon’s magnetism match the theory?"] === "Measured" && st["How big is a proton?"] === "Settled" && !Object.keys(st).some((h) => /anomalies/.test(h)) ? ok(n, "the muon's card says Measured and the proton's Settled, as in Up and coming") : fail(n, "the anomaly cards: " + JSON.stringify(st));
+}, { wait: 6000 });
+
+await visit("2.4 app frontier", `${BASE}app/`, async (page, n) => {
+  await until(page, () => typeof frontSetLens === "function" && document.querySelectorAll("#front .pt-el").length === 118, null, 30000);
+  await page.evaluate(() => frontSetLens("frontier"));
+  const btn = await until(page, () => !!document.querySelector("#frontLegend [data-upnext]"), null, 5000);
+  if (btn) await press(page, "#frontLegend [data-upnext]");
+  const open = await until(page, () => { const p = document.querySelector('#frontBenchHost [data-lp="next"]'); return !!p && !p.hidden && p.querySelectorAll(".lb-nx").length === 27; }, null, 15000);
+  btn && open ? ok(n, "the Frontier lens offers Up and coming, and it opens in the labs with 27 results") : fail(n, `button ${btn}, list ${open}`);
+}, { wait: 9000, viewport: { width: 1440, height: 960 } });
+
+await visit("2.4 particles in es", `${BASE}?lang=es#lab=particles&view=react`, async (page, n) => {
+  await until(page, () => document.querySelectorAll("#labsHost [data-rx]").length === 8, null, 30000);
+  for (const v of ["spin", "color", "higgs", "react"]) { await press(page, `#labsHost [data-smv="${v}"]`); await page.waitForTimeout(200); }
+  await page.evaluate(() => { location.hash = "#lab=next"; }); await until(page, () => document.querySelectorAll("#labsHost .lb-nx").length === 27, null, 15000);
+  const r = await page.evaluate(() => ({ miss: AtomI18N.missing.filter((k) => !/^\d/.test(k)).slice(0, 5), heads: [...document.querySelectorAll('#labsHost [data-smv]')].map((b) => b.textContent).join(" | ") }));
+  !r.miss.length && /Fermiones y bosones/.test(r.heads) ? ok(n, `every new sentence is in the Spanish pack (${r.heads})`) : fail(n, "Spanish: " + JSON.stringify(r).slice(0, 240));
+}, { wait: 6000 });
 
 // the time budgets (scripts/budgets.json): the first screen on a slow machine. Chromium only: it is the one engine that can
 // slow its own CPU. First picture is first contentful paint; "table ready" is all 118 squares in the page; "blocked" is the

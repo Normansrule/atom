@@ -447,13 +447,18 @@ html.atom-drag,html.atom-drag body{-webkit-user-select:none;user-select:none}
 .questions{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);width:min(1180px,100%)}   /* hairlines: 4 px gaps let the moving scene through as streaks */
 .questions li:last-child:nth-child(odd){grid-column:1 / -1}
 .edge-next{margin-top:40px;padding:20px 24px;background:var(--veil);width:min(1180px,100%)}
+/* 2.4: Up and coming, the labs' own list of 27 recent results, on the veil like the questions above it */
+.edge-up{margin-top:40px;padding:20px 24px;background:var(--veil);width:min(1180px,100%)}
+.edge-up > h3{font-size:clamp(22px,1.8vw,28px);font-weight:600;line-height:1.15;margin:0 0 8px}
+.edge-up-wait{margin:0;color:var(--ink2)}
+.edge-up .lb-nx h4{font-size:19px}
 .edge-next p{margin:0;font-size:clamp(19px,1.5vw,22px);color:var(--ink)}
 .edge-next .actions{margin-top:16px}
 .edge-next .btn{display:inline-block;line-height:24px}   /* keeps the space before the element's name */
 /* a phone has no depth gauge: a way back to the table */
 .to-top{display:none;position:fixed;right:8px;bottom:8px;min-height:44px}   /* in the footer, so a mission in progress (above it) keeps that corner */
 /* the depth gauge sits on the right edge: the questions stop short of it */
-@media (min-width:901px) and (max-width:1560px){ .questions,.edge-next{width:min(1180px,calc(100vw - 2 * var(--m) - 176px))} }
+@media (min-width:901px) and (max-width:1560px){ .questions,.edge-next,.edge-up{width:min(1180px,calc(100vw - 2 * var(--m) - 176px))} }
 .questions li{background:var(--bg2);background:color-mix(in srgb,var(--bg2) 98%,transparent);padding:24px 28px}
 .questions h3{font-size:clamp(22px,1.8vw,28px);font-weight:600;font-stretch:96%;line-height:1.15;letter-spacing:-.01em;margin:4px 0 8px}
 .questions p{margin:0;color:var(--ink2);font-size:16px}
@@ -813,7 +818,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none !important}
   .pull-copy > .math{order:6}
   html:not(.at-table):not(.at-bench) .to-top{display:inline-flex}   /* not in the labs, one flick from the table */
   html.card-open .to-top{display:none}
-  .edge-next{padding:16px 20px}
+  .edge-next,.edge-up{padding:16px 20px}
 }
 /* a finger needs 44 px */
 @media (pointer:coarse){

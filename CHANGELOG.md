@@ -2,6 +2,34 @@
 
 Atom follows [semantic versioning](https://semver.org). The newest release is at the top.
 
+## [2.4.0] - 2026-12-14
+
+Four new parts for the Particles lab, a meson builder, and twenty-seven results from the edge of physics, in all eleven languages.
+
+### New in Particles (Explore)
+- **Fermions and bosons.** The seventeen sorted by spin, read from the lab's own data: 12 fermions and 5 bosons. **Fill the levels**: add identical particles to a ladder of energy levels, as fermions (two to a level, one spinning up and one down) or as bosons (all on the lowest), and see the electron configuration of the atom with that many electrons. Lasers, superconductors (Cooper pairs), the first Bose-Einstein condensate (JILA, 1995), and superfluid helium-4 below its lambda point, 2.1768 K.
+- **Gluons and color.** Three colors and 3 × 3 − 1 = 8 gluons, drawn as a grid. Gluons carry color, so they pull on each other: stretch a tube of gluon field until it snaps into a new quark and antiquark (a cartoon, and labeled as one). Asymptotic freedom, the 2004 Nobel Prize, and the strong coupling at the Z mass, 0.1180 ± 0.0009 (PDG 2026). Where the proton's mass comes from, by the four parts of a 2018 lattice calculation (Yang et al.), beside the 0.96 percent the Higgs field gives its three quarks, worked out from the lab's own quark masses.
+- **The Higgs up close.** The field and the particle; the field's "Mexican hat" energy as a drawing with no numbers on it, and a ball that rolls into the trough; every massive particle on a log scale; the July 4, 2012 announcement with links to the ATLAS and CMS papers; and the predicted decay shares with the predicted total width (4.1 MeV), each channel marked observed (with its year), evidence only, or not yet seen.
+- **Reactions and antimatter.** What an antiparticle is, and a **Can this happen?** checker: charge, baryon number, electron, muon, and tau numbers, spin, and whether the products are lighter, on eight reactions. Neutron, muon, and pion decays happen; positron emission happens inside fluorine-18 but not to a free proton; the PET scan's two photons carry 511 keV each, worked out from the electron's mass; a proton decaying to a positron and a photon, and a neutron decaying to a proton and an electron alone, never happen, and each says why (with Super-Kamiokande's lifetime limit for the proton).
+- **A quark and an antiquark.** The particle builder makes mesons too: the pions and the charged kaon with their PDG 2026 masses, and the neutral kaons named.
+- `#lab=particles&view=spin` (or `color`, `higgs`, `react`) opens a part directly; the address follows.
+
+### Up and coming
+- **Twenty-seven results**, as of December 2026, in six groups: neutrinos (KATRIN, JUNO, DUNE, Hyper-Kamiokande, the search for neutrinoless double beta decay), the muon and the W, the Higgs and new colliders (the Higgs self-coupling, the High-Luminosity LHC, the FCC decision, CEPC, the Electron-Ion Collider), clocks and antimatter (the first nuclear clocks, antihydrogen falling and its spectrum, antiprotons by truck), dark matter and new hadrons (LZ and its one strange event, XLZD, ADMX, pentaquarks and tetraquarks, the X(2370) glueball claim), and elements, neutrons, and protons (elements 119 and 120, the island of stability, the neutron lifetime, the proton's radius, proton decay). Each has its status, the date of its newest source, a plain explanation, key numbers, and links to its sources.
+- It is a lab (Explore, `#lab=next`), it ends the website's *What nobody knows yet*, and the app's Frontier lens has a button that opens it.
+
+### Fixed
+- *What nobody knows yet*, on the website: the Electron-Ion Collider is expected to start before 2040 and is designed to measure where the proton's spin comes from (it said "should settle the rest in the mid-2030s"), and the neutron lifetime now gives the bottle and beam averages of a 2026 report, 877.8 and 888.1 seconds, 4 to 5 standard deviations apart (it gave one beam result, 887.7, as "a beam", and "about four"). The app's Frontier cards on the Electron-Ion Collider and on the neutron lifetime were corrected to match.
+- *What nobody knows yet*: "Two famous anomalies, closed" is now two cards. The proton's radius is settled. The muon's magnetism is measured: Fermilab's final value agrees with a Standard Model prediction that uses lattice QCD for the hardest piece, but an older way of computing that piece gives answers that disagree with each other, so the test goes on, as its Up and coming card already said. The app's Frontier card says the same.
+- In Russian, the heading of the weak-force scene was wider than its panel (since 2.3.0), and on a phone 360 pixels wide it let the whole page slide sideways. A section heading whose longest word does not fit its column now uses the column's full width, at the size where that word fits. Only Russian headings change; the other ten languages measured the same from 320 to 1,920 pixels.
+- On a phone 320 pixels wide, the Build lab puts each counter's buttons under its label, in every language. In Russian and Arabic the counters widened the page.
+
+### Languages
+- Every new sentence is in all eleven languages: 4,152 sentences each. Spanish uses Mexican vocabulary. The nine Beta languages were translated by AI and have not been reviewed by a fluent reader.
+
+### Under the hood
+- Seven new self-tests: the spin sort, the gluon count and the ladder, the Higgs share of the proton's mass, the verdict of every reaction and the 511 keV photon, the decay shares, the mesons, and the completeness of all twenty-seven results. The smoke test has a fifth group (`2.4`), eight visits in English and Spanish.
+
 ## [2.3.1] - 2026-11-27
 
 ### Changed
