@@ -574,7 +574,7 @@
 "n": 1,
 "slice": "app"
 },
-"877.8 seconds in a bottle, 887.7 in a beam. Ten seconds apart, about four standard deviations. A beam experiment that counts the electrons instead of the protons (J-PARC, 2024) sides with the bottles, which points the finger at the proton-counting beams.": {
+"877.8 seconds in bottles, 888.1 in beams that count protons: the two averages in a 2026 report. Ten seconds apart, which is 4 to 5 standard deviations, depending on which results are averaged. A beam experiment that counts the electrons instead of the protons (J-PARC, 2024) sides with the bottles, which points the finger at the proton-counting beams.": {
 "in": [
 "site"
 ],
@@ -917,6 +917,13 @@
 "n": 1,
 "slice": "site"
 },
+"<b>Lasers.</b> A laser makes light whose photons share one state: the same color, the same direction, and the same timing. Photons are bosons, so they can.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "<b>Listen</b> buttons read the explanations aloud with the device's own voice, in the page's language. Sound is off until a button is pressed.": {
 "in": [
 "teachers"
@@ -994,12 +1001,33 @@
 "n": 1,
 "slice": "site"
 },
+"<b>Superconductors.</b> In a cold metal two electrons can pair up (Cooper, 1956; the full theory is Bardeen, Cooper, and Schrieffer, 1957). A pair of fermions acts as a boson, so the pairs can all share one state and carry a current with no resistance.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"<b>Superfluid helium.</b> Below 2.1768 kelvins, its lambda point, liquid helium-4 flows with no friction at all. A helium-4 atom is six fermions (two protons, two neutrons, and two electrons), so it is a boson.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "<b>Term help</b> underlines the science words. Tapping one shows a one-line meaning; in every language but English, it shows the English word too, so a bilingual class builds vocabulary in both languages at once. <b>Vocabulary</b> prints the words on the current page in both languages for a word wall or a glossary sheet.": {
 "in": [
 "teachers"
 ],
 "n": 1,
 "slice": "site"
+},
+"<b>The first Bose-Einstein condensate.</b> In 1995 a team at JILA, in Colorado, cooled a thin gas of atoms below 200 nanokelvins, 200 billionths of a degree above absolute zero, and the atoms piled into the lowest state together (Anderson, Ensher, Matthews, Wieman, and Cornell, Science, 1995). An atom made of an even number of fermions counts as a boson.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "<b>The labs.</b> Build an atom or a molecule. Predict, and the questions you miss come back later until you get them right. Work through The math of any atom, ten steps from the outside in. Hear an element's light. Run a fusion reaction or build a battery.": {
 "in": [
@@ -1610,6 +1638,20 @@
 "n": 1,
 "slice": "app"
 },
+"A Higgs boson is the field ringing up and down the wall of the trough. Rolling around the ring costs no energy; in the Standard Model those motions become part of the W and Z bosons.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"A Higgs boson lasts far too briefly to see. It decays into lighter particles, and the Standard Model predicts the share of each kind. The bars show those predicted shares; each step of the scale is ten times the last.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "A Lewis structure is a flat map of the outer electrons: each line is a pair that two atoms share, and each pair of dots is a lone pair that stays on one atom.": {
 "in": [
 "app"
@@ -1653,6 +1695,27 @@
 "slice": "labs"
 },
 "A bracket is never closed.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"A cartoon of a quark, left, and an antiquark, right, joined by a tube of gluon field. The longer the tube, the more energy it holds.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"A cartoon of the tube after it snapped: two pairs of a quark and an antiquark, each joined by a short tube.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"A cartoon: the drawing is not to scale, and the point where it snaps is not a measured distance.": {
 "in": [
 "app"
 ],
@@ -1778,6 +1841,13 @@
 "n": 1,
 "slice": "site"
 },
+"A drawing of the shape only: its axes carry no numbers.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "A drawing of {a} and {b} colliding, beside the barrier they have to tunnel through: {B} high, against a typical collision of {E0} keV.": {
 "in": [
 "app"
@@ -1791,6 +1861,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"A field, and a ripple in it": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "A field, drawn as rows of a rippling sheet. The two bright ripples are electrons. When they come close, a ripple in the electromagnetic field, a photon, passes between them and they turn away. The faint shimmer everywhere is the vacuum. A drawing of the idea, not a simulation.": {
 "in": [
@@ -1821,7 +1898,7 @@
 "n": 1,
 "slice": "labs"
 },
-"A free neutron decays in about fifteen minutes, but the two ways of timing it disagree. Neutrons stored in a bottle live <span class='num'>877.8 s</span> (UCNτ, 2025); counting protons from a beam gives <span class='num'>887.7 s</span> (Yue et al., 2013). A ten-second gap is about 4σ. A new beam experiment at J-PARC that counts electrons instead agrees with the bottles, which points at the beam method, though it is still a preprint. <b>Status: unresolved, narrowing.</b>": {
+"A free neutron decays in about fifteen minutes, but the two ways of timing it disagree. Neutrons stored in a bottle live <span class='num'>877.8 s</span> (UCNτ, 2025); counting protons from a beam gives <span class='num'>887.7 s</span> (Yue et al., 2013). The ten-second gap is 4 to 5σ, depending on which results are compared. A new beam experiment at J-PARC that counts electrons instead agrees with the bottles, which points at the beam method, though it is still a preprint. <b>Status: unresolved, narrowing.</b>": {
 "in": [
 "app"
 ],
@@ -1877,12 +1954,33 @@
 "n": 1,
 "slice": "labs"
 },
+"A hint": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"A ladder of energy levels, the lowest at the bottom. Add identical particles one at a time and see where each one has to go.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "A ladder of sizes running downward from an atom at 10⁻¹⁰ meters. A solid line reaches past a nucleus and a proton to 4 × 10⁻¹⁹ meters, the smallest size any experiment has tested. A dotted line continues for sixteen powers of ten to the Planck length, 1.6 × 10⁻³⁵ meters, where a small loop wobbles.": {
 "in": [
 "site"
 ],
 "n": 1,
 "slice": "site"
+},
+"A lattice calculation (Yang and others, Physical Review Letters, 2018) splits the proton's mass into four parts:": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "A link that opens this element at this step": {
 "in": [
@@ -1989,6 +2087,13 @@
 "n": 1,
 "slice": "labs"
 },
+"A muon lasts {t} millionths of a second on average and becomes an electron and two neutrinos. Its muon number leaves with the muon neutrino, and the electron's lepton number is cancelled by the electron antineutrino.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "A mystery element: listen, then guess": {
 "in": [
 "app"
@@ -2009,6 +2114,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"A neutral pion is its own antiparticle. It lasts {t} seconds on average and {p} percent of the time becomes two photons.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "A neutron as three quarks joined by gluons, and the electric and strong forces between two protons {nf} femtometers apart.": {
 "in": [
@@ -2037,6 +2149,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"A neutron turning into just a proton and an electron keeps the charge and the baryon number, but it makes an electron's lepton number from nothing, and one fermion cannot become two. The missing piece is the antineutrino; the energy it carries off unseen is how it was first inferred.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "A neutron: one up quark and two down quarks.": {
 "in": [
@@ -2087,6 +2206,13 @@
 "n": 1,
 "slice": "labs"
 },
+"A particle made of glue?": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "A photon's energy is E = hc/λ, so the shorter the wavelength, the more energy: {eb} eV at {b} against {ea} eV at {a}. Brightness is how many photons arrive, not how much each one carries.": {
 "in": [
 "app"
@@ -2095,6 +2221,13 @@
 "slice": "labs"
 },
 "A positive ion gives up its outermost electrons first, so a transition metal loses its 4s electrons before any 3d ones.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"A positive pion lasts {t} billionths of a second on average, and {p} percent of the time it becomes a muon and a muon neutrino.": {
 "in": [
 "app"
 ],
@@ -2150,6 +2283,13 @@
 "n": 1,
 "slice": "labs"
 },
+"A proton turning into a positron and a photon keeps the charge and has mass to spare, yet it would destroy a baryon and make a lepton from nothing. No proton has ever been seen to decay. Super-Kamiokande watched a huge tank of water in Japan from 1996 to 2018 for the decay most often predicted, into a positron and a neutral pion, and saw none: if it happens, it takes longer than {t} years on average.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "A puzzle: two clocks for one neutron": {
 "in": [
 "app"
@@ -2157,7 +2297,49 @@
 "n": 1,
 "slice": "app"
 },
+"A quark and an antiquark": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"A quark and an antiquark always pair a color with its own anticolor, so the colors cancel.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"A quark and an antiquark held by a tube of gluon field. Stretch the tube: the energy in it keeps growing as it gets longer. When there is enough, the tube snaps, and that energy becomes a new quark and antiquark. You get two particles, never a lone quark.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"A quark and an antiquark make a meson, such as a pion or a kaon. Three quarks make a baryon, such as the proton.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"A quark and an antiquark make a meson. Pick one of each and watch their charges add up.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "A raisin": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"A reaction to check": {
 "in": [
 "app"
 ],
@@ -2220,6 +2402,13 @@
 "n": 1,
 "slice": "labs"
 },
+"A strange quark and its own antiquark make heavier neutral mesons, such as the φ, which Atom does not list.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "A tone 40 octaves below this light: {fmt} Hz.": {
 "in": [
 "app"
@@ -2263,6 +2452,13 @@
 "slice": "labs"
 },
 "A {sub} electron in {E} feels about {nf} of the nucleus's {z} charges.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"ADMX: tuning a radio for axions": {
 "in": [
 "app"
 ],
@@ -2389,6 +2585,13 @@
 "n": 1,
 "slice": "site"
 },
+"Achieved": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Across a period each step adds a proton that pulls the same shell in tighter, so atoms shrink from left to right.": {
 "in": [
 "app"
@@ -2508,6 +2711,13 @@
 "n": 1,
 "slice": "site"
 },
+"Add one": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Add one neutron to {iso}. How many down quarks does the nucleus hold now?": {
 "in": [
 "app"
@@ -2549,6 +2759,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"After": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "After the hand-over: Na⁺ is {c} pm in radius, smaller than the atom it was ({a} pm). Cl⁻ is {d} pm, larger than the atom it was ({b} pm). The {d} pm is what is left of the {s} pm measured between neighbors in a salt crystal once Na⁺ has its share. Opposite charges now hold them together. Drawn to scale.": {
 "in": [
@@ -2621,6 +2838,13 @@
 "n": 1,
 "slice": "site"
 },
+"All": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "All 118 clouds computed live on your graphics card": {
 "in": [
 "app",
@@ -2685,6 +2909,13 @@
 "n": 1,
 "slice": "site"
 },
+"Allowed: every rule is kept, and this is seen in nature.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Allred, A. L. (1961). Electronegativity values from thermochemical data. <i>Journal of Inorganic and Nuclear Chemistry, 17</i>(3–4), 215–221. https://doi.org/10.1016/0022-1902(61)80142-5": {
 "in": [
 "app",
@@ -2734,6 +2965,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Almost every nucleus needs X-rays or gamma rays to jump to a higher energy, but thorium-229 has a state so low that an ultraviolet laser near 148 nanometers can reach it. It was excited with a laser for the first time in 2024. In October 2026 two groups, one in Vienna and Braunschweig and one at Tsinghua University in Beijing, ran thorium nuclei held in small crystals as clocks. They are still less stable than the best atomic clocks, but they could become compact, rugged timekeepers and sensitive tests of whether nature's constants drift.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Almost never free on Earth — it is locked into water and into every hydrocarbon and organic molecule. Free H2 leaks straight out of the atmosphere. Deep-crustal 'natural hydrogen' seeps (Mali, Australia, France) are a live exploration frontier.": {
 "in": [
@@ -2995,6 +3233,13 @@
 "n": 1,
 "slice": "app"
 },
+"Anomaly energy, a purely quantum effect of the gluons": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Another aufbau exception: [Ar] 3d10 4s1. Copper's usefulness is why the Bronze Age has a name. Electrifying transport and the grid is projected to require more copper in the next thirty years than has been mined in all of history.": {
 "in": [
 "app"
@@ -3044,6 +3289,34 @@
 "n": 1,
 "slice": "labs"
 },
+"Antihydrogen's light matches hydrogen's": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Antimatter": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Antimatter falls down": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Antimatter goes for a drive": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Antimony hardens lead in batteries and goes into flame retardants; China, the top producer, banned exports to the US in December 2024, then announced in November 2025 that the ban would be suspended until November 27, 2026.": {
 "in": [
 "app"
@@ -3064,6 +3337,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Any number of identical bosons can share one state, and they tend to. The force carriers and the Higgs are bosons.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Anyone who opens this link gets this same atom in the Build lab: {summary}": {
 "in": [
@@ -3143,6 +3423,13 @@
 "slice": "site"
 },
 "Asymmetry": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"At a seminar at CERN on July 4, 2012, the ATLAS and CMS experiments each reported a new particle near 125 GeV, at about five standard deviations, the level physicists require before they claim a discovery. Their papers followed in Physics Letters B that year.": {
 "in": [
 "app"
 ],
@@ -3513,6 +3800,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Axions are proposed particles, extremely light, that could be the dark matter and also explain why the strong force respects mirror symmetry. ADMX, at the University of Washington, uses a strong magnet and a tunable microwave cavity cooled close to absolute zero, hoping axions turn into faint radio waves at one exact frequency. Its 2025 results ruled out the hardest-to-see standard kind of axion in a narrow range of masses, if axions are all of the dark matter. No axion has been seen.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "B (semi-empirical)": {
 "in": [
 "app"
@@ -3713,6 +4007,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Baryon number": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Bastnäsite and monazite, and the ion-adsorption clays of Jiangxi in southern China. Nd is the rare earth in shortest supply relative to demand.": {
 "in": [
 "app"
@@ -3762,7 +4063,28 @@
 "n": 1,
 "slice": "app"
 },
+"Because gluons carry color themselves, they pull on each other. Photons carry no charge and pass straight through one another; gluons cannot. Between two quarks the gluons gather into a narrow tube.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Before": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Before the hand-over: a sodium atom, about {a} pm in radius, with one outer electron, and a chlorine atom, about {b} pm, with seven. Drawn to scale.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Being built": {
 "in": [
 "app"
 ],
@@ -3887,6 +4209,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Beta decay. A free neutron lasts {t} seconds on average, then becomes a proton, an electron, and an antineutrino. Every book balances: the electron's lepton number is cancelled by the antineutrino's.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Beta decay: a neutron becomes a proton, a step one square up and one to the left.": {
 "in": [
@@ -4148,6 +4477,27 @@
 "n": 1,
 "slice": "site"
 },
+"Bosons": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Bosons in step": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Bosons, whole-number spin: {n} of the seventeen": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Both are metals, yet gold is electronegative enough to take cesium's electron: together they make a salt, cesium auride, CsAu.": {
 "in": [
 "app"
@@ -4267,6 +4617,13 @@
 "n": 1,
 "slice": "site"
 },
+"Brookhaven's Relativistic Heavy Ion Collider made its final collisions on February 6, 2026, after 25 years, and work to turn it into the Electron-Ion Collider began that April. The new machine will collide spinning electrons with spinning protons and nuclei, mapping how quarks and gluons are arranged inside and how they give the proton its mass and spin. The project expects to start operating before 2040.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Build": {
 "in": [
 "app"
@@ -4295,11 +4652,25 @@
 "n": 1,
 "slice": "site"
 },
-"Build a particle from three quarks": {
+"Build a meson": {
 "in": [
 "app"
 ],
 "n": 1,
+"slice": "labs"
+},
+"Build a particle from a quark and an antiquark": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Build a particle from three quarks": {
+"in": [
+"app"
+],
+"n": 2,
 "slice": "labs"
 },
 "Build a qubit": {
@@ -4556,6 +4927,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"CERN's Antimatter Factory is the only place that makes slow antiprotons, and its magnets are too noisy for the finest measurements. The BASE collaboration built a portable superconducting trap, BASE-STEP, and on March 24, 2026, carried 92 antiprotons on a truck around CERN's site and back, the first controlled transport of antimatter. The goal is a trip of about 10 hours to a quieter lab in Düsseldorf, Germany.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "CMS Collaboration. (2012). Observation of a new boson at a mass of 125 GeV with the CMS experiment at the LHC. <i>Physics Letters B, 716</i>(1), 30–61. https://doi.org/10.1016/j.physletb.2012.08.021": {
 "in": [
@@ -4885,6 +5263,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Can this happen?": {
+"in": [
+"app"
+],
+"n": 2,
+"slice": "labs"
 },
 "Can thulium's shielded inner-shell transition make an optical clock nearly immune to errors from surrounding heat radiation?": {
 "in": [
@@ -5300,6 +5685,20 @@
 "n": 1,
 "slice": "site"
 },
+"China's CEPC collider is on hold": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"China's Institute of High Energy Physics designed the Circular Electron Positron Collider as its own factory for Higgs bosons. It is not in China's five-year plan for 2026 to 2030, so it will not be built in that time. The institute will keep refining the design, aims to be a major partner in CERN's planned collider, and will propose CEPC again if that collider is not approved before 2030.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "China, Australia, Russia, Canada, USA, Ghana, Peru.": {
 "in": [
 "app"
@@ -5608,6 +6007,13 @@
 "n": 1,
 "slice": "site"
 },
+"Clocks and antimatter": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Clocks that tick on a nucleus (²²⁹Th)": {
 "in": [
 "app"
@@ -5651,6 +6057,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"Close up, the force lets go": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Close: within 12 percent. Carry more digits through, or reread which value the step uses.": {
 "in": [
@@ -6144,6 +6557,20 @@
 "n": 1,
 "slice": "site"
 },
+"DUNE: a neutrino beam through the Earth": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Dark matter and new hadrons": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Darmstadtium, first made at GSI in Germany in 1994, has isotopes with half-lives of seconds or less, so none of its chemistry has been studied.": {
 "in": [
 "app"
@@ -6194,6 +6621,13 @@
 "slice": "app"
 },
 "Decay curve: after {t}, {pct} percent is left. That is {k} half-lives.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Decision due": {
 "in": [
 "app"
 ],
@@ -6334,6 +6768,13 @@
 "n": 2,
 "slice": "site"
 },
+"Disputed": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Distance": {
 "in": [
 "app"
@@ -6356,6 +6797,13 @@
 "slice": "labs"
 },
 "Distance from the nucleus": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Do protons last forever?": {
 "in": [
 "app"
 ],
@@ -6386,6 +6834,20 @@
 "Does terbium-161's shower of short-range electrons kill tiny tumor clusters better than lutetium-177, as lab studies suggest?": {
 "in": [
 "app"
+],
+"n": 1,
+"slice": "site"
+},
+"Does the Higgs boson pull on itself?": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Does the muon’s magnetism match the theory?": {
+"in": [
+"site"
 ],
 "n": 1,
 "slice": "site"
@@ -6785,6 +7247,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Electric charge": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Electrical wiring and motors — copper has the best conductivity of any affordable metal — plumbing, roofing, heat exchangers, brass and bronze, and antimicrobial touch surfaces.": {
 "in": [
 "app"
@@ -6834,6 +7303,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Electron number": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Electron's momentum": {
 "in": [
 "app"
@@ -6868,6 +7344,13 @@
 ],
 "n": 3,
 "slice": "site"
+},
+"Electrons are fermions, so atoms fill their levels the same way. {The_el} has this many electrons, and they sit as {cfg}. Real atoms have more room on most levels than this ladder (an s level holds 2 electrons, a p level 6, a d level 10), because those levels have several states of the same energy; each state still holds two electrons at most, one up and one down.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Electrons by shell": {
 "in": [
@@ -6996,6 +7479,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Elements, neutrons, and protons": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Emit {line} ({a}→{b})": {
 "in": [
 "app"
@@ -7024,11 +7514,18 @@
 "n": 1,
 "slice": "labs"
 },
+"Empty the ladder": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Energy": {
 "in": [
 "app"
 ],
-"n": 2,
+"n": 3,
 "slice": "labs"
 },
 "Energy gap": {
@@ -7045,12 +7542,33 @@
 "n": 1,
 "slice": "site"
 },
+"Energy in the tube": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Energy of the bond": {
 "in": [
 "app"
 ],
 "n": 1,
 "slice": "site"
+},
+"Energy of the gluon field": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Energy of the quarks: their motion and their pull on each other": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Energy released, Q": {
 "in": [
@@ -7213,6 +7731,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Europe picks its next big collider": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Europium ions in a crystal held a quantum state for about six hours in a 2015 experiment, making europium a candidate for quantum memories; it also makes the red light in many screens.": {
 "in": [
 "app"
@@ -7254,6 +7779,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"Every element from 114 to 118 was made by firing calcium-48 at a heavy target, but no target is heavy enough to reach element 120 that way. In 2024 Berkeley Lab showed that a titanium-50 beam can build superheavy atoms too, making two atoms of livermorium, element 116, in 22 days. The next step is to aim that beam at californium-249, adding 22 protons to 98. In September 2026 the target was still being made at Oak Ridge, and no atom of element 120 had been reported.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Every element glows in its own set of colors. Atom doesn&rsquo;t carry {el}&rsquo;s measured lines yet, so here is hydrogen, the one atom whose spectrum is exact arithmetic.": {
 "in": [
@@ -7311,7 +7843,28 @@
 "n": 1,
 "slice": "app"
 },
+"Every particle carries spin, a fixed amount of turning, as if it were a tiny top that can never stop. Spin comes in steps of one half, and that one number sorts all seventeen particles into two families that behave in opposite ways.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Every particle has an antiparticle with exactly the same mass and the opposite charges: its electric charge, its color, and the numbers counted below. The positron is the antielectron. A few particles, like the photon, are their own antiparticles. When a particle meets its antiparticle, both can vanish into energy.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Every radio antenna works because accelerated charges radiate. An orbiting electron would radiate too, lose energy, and spiral into the nucleus. Work out how fast, and atoms would not last the blink of an eye. They last billions of years, so something in classical physics has to give.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Every rule is kept but the mass: a free proton cannot do this, but inside some nuclei it can.": {
 "in": [
 "app"
 ],
@@ -7394,6 +7947,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Evidence only, {y}": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Exact for one electron. For more than one, the electrons repel each other and no exact solution exists; step 7 shows the standard estimate.": {
 "in": [
@@ -7718,6 +8278,34 @@
 "n": 1,
 "slice": "labs"
 },
+"Fermions": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Fermions (spin)": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Fermions and bosons": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Fermions, spin 1/2: {n} of the seventeen": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Fermium-257 is the heaviest nuclide that can be made by neutron capture in a reactor: at fermium the chain terminates because Fm-258 fissions in 370 microseconds. Everything heavier has to be made by fusing two nuclei together.": {
 "in": [
 "app"
@@ -7753,6 +8341,13 @@
 "n": 1,
 "slice": "site"
 },
+"Field zero: a hilltop": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Fields": {
 "in": [
 "site"
@@ -7782,6 +8377,13 @@
 "slice": "labs"
 },
 "Fill the boxes for {esc}": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Fill the levels": {
 "in": [
 "app"
 ],
@@ -7993,6 +8595,13 @@
 "n": 1,
 "slice": "labs"
 },
+"For decades every known hadron was three quarks, like the proton, or a quark and an antiquark. In 2015 CERN's LHCb experiment reported two particles that fit five quarks, called pentaquarks, and in 2021 it found a tetraquark with two charm quarks that lives unusually long. Physicists still argue whether these are tight lumps of quarks or looser molecules of two hadrons. Next on LHCb's list is a tetraquark with two bottom quarks, predicted to be stable against the strong force.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "For each size there is an ideal proton-to-neutron balance &mdash; the <b>valley of stability</b>. Stray from it and the nucleus decays (beta, alpha) to climb back down. The N&ndash;Z map and the decay chains on the Nucleus tab show this.": {
 "in": [
 "app"
@@ -8077,6 +8686,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Forbidden: a rule is broken, and this has never been seen.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Force carriers": {
 "in": [
 "app"
@@ -8148,6 +8764,13 @@
 "slice": "labs"
 },
 "Found in the Sun so far: {names} ({n} of {total}).": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Found: {date}": {
 "in": [
 "app"
 ],
@@ -8548,6 +9171,13 @@
 "n": 1,
 "slice": "app"
 },
+"Gluons and color": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Gluons carry color <i>and</i> anticolor, which is why there are <b>8</b> of them and not 9: the nine color-anticolor combinations decompose into an octet and a color-neutral singlet, and the singlet would be a long-range force that manifestly does not exist. Because gluons carry the charge they mediate, they interact with each other — which is exactly what electromagnetism does not do, and the source of everything strange about QCD.": {
 "in": [
 "app"
@@ -8922,6 +9552,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Heavier particles pull harder": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Heavy nuclei above lead cannot reach stability in one step. They cascade down a fixed <b>series</b>, set by A mod 4 (α changes A by 4, β does not). Three of the four end at lead (lead-208, where the thorium series ends, is doubly magic); the neptunium series runs through nearly stable bismuth-209 to thallium-205.": {
 "in": [
 "app"
@@ -9140,6 +9777,20 @@
 "n": 1,
 "slice": "site"
 },
+"How big is a proton?": {
+"in": [
+"site"
+],
+"n": 1,
+"slice": "site"
+},
+"How big is a proton? A puzzle closes": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "How big is {iso}'s nucleus, and what holds it together?": {
 "in": [
 "app"
@@ -9254,9 +9905,10 @@
 },
 "How long does a free neutron live?": {
 "in": [
+"app",
 "site"
 ],
-"n": 1,
+"n": 2,
 "slice": "site"
 },
 "How long real atoms last": {
@@ -9322,12 +9974,26 @@
 "n": 1,
 "slice": "site"
 },
+"How strongly a particle interacts with the Higgs field grows with its mass; for the quarks and leptons it is in proportion to the mass. Each step of this scale is ten times the last, because the top quark is about {n} times as heavy as the electron.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "How strongly do relativistic effects shift dubnium's chemistry away from niobium and tantalum, its group 5 neighbors?": {
 "in": [
 "app"
 ],
 "n": 1,
 "slice": "site"
+},
+"How the Higgs boson decays": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "How the Sun begins. The weak force has to turn a proton into a neutron mid-collision, so a proton in the Sun's core waits billions of years on average.": {
 "in": [
@@ -9379,6 +10045,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Hunting element 120": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Hybrid orbitals — where bonds point": {
 "in": [
 "app"
@@ -9413,6 +10086,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Hydrogen settled the proton’s radius at 0.84 fm (2026), closing a famous anomaly.": {
+"in": [
+"site"
+],
+"n": 1,
+"slice": "site"
 },
 "Hydrogen sits at the top of group 1 because it has one outer electron, like {el}, but it is a nonmetal and behaves very differently from the alkali metals.": {
 "in": [
@@ -9463,6 +10143,20 @@
 "n": 1,
 "slice": "app"
 },
+"Hyper-Kamiokande is a tank of ultra-pure water being built 600 meters under a mountain in Hida, Japan, with a usable volume 8.4 times that of Super-Kamiokande. It will catch neutrinos sent 295 kilometers from the J-PARC accelerator, and neutrinos from the Sun, the air, and exploding stars, and it will watch for protons decaying. Its main cavern was finished on July 31, 2025, and it is scheduled to start in 2028.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Hyper-Kamiokande: a giant new tank of water": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Hα from the Rydberg formula within 0.01 nm of NIST (656.4632)": {
 "in": [
 "app"
@@ -9505,6 +10199,20 @@
 "n": 1,
 "slice": "site"
 },
+"If electrons were bosons, every electron in every atom would sit in the lowest level. There would be no shells, no periodic table, and no chemistry.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"If matter and antimatter obey mirror-image laws, antihydrogen should absorb exactly the same frequencies as hydrogen. In 2026 ALPHA measured a tiny split in antihydrogen's lowest energy level with microwaves and found that it matches hydrogen's to 4 parts per million, 100 times more precisely than its first try in 2017. Cooling positrons with laser-cooled beryllium ions let the team trap about 1,500 antiatoms a run.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "If the electron orbited like a planet": {
 "in": [
 "app"
@@ -9513,6 +10221,13 @@
 "slice": "labs"
 },
 "If the electron were a tiny charged ball and nothing else, how strong is the pull?": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"If the neutrino is its own antiparticle, some nuclei should be able to give off two electrons and no neutrinos at all, a decay that would make matter without making antimatter. KamLAND-Zen in Japan watched 745 kilograms of xenon enriched in xenon-136 and saw none, so that decay must take longer than 3.8 × 10²⁶ years. Planned experiments with a ton or more of material, LEGEND-1000 and nEXO, aim to reach about 10²⁸ years.": {
 "in": [
 "app"
 ],
@@ -9561,6 +10276,13 @@
 "n": 1,
 "slice": "site"
 },
+"In 2010 physicists measured the proton with muonic hydrogen, in which a heavy cousin of the electron circles a proton, and found it about 4 percent smaller than older measurements with electrons had said. For more than a decade the gap hinted at new physics. Newer electron measurements, and two very precise hydrogen laser experiments published in 2026 in Germany and in Colorado, now agree with the smaller value, about 0.84 femtometers.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "In 2014 an international team made seaborgium hexacarbonyl, Sg(CO)6, the first compound linking a superheavy element to carbon monoxide.": {
 "in": [
 "app"
@@ -9588,6 +10310,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"In 2023 CERN's ALPHA-g experiment trapped groups of about 100 antihydrogen atoms in a tall magnetic bottle, slowly opened the top and the bottom, and counted where they escaped. Most left through the bottom, as ordinary hydrogen would: antimatter is pulled toward the Earth. The measurement is rough, and experiments at CERN now aim to pin it down to about 1 percent.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "In 2024 Berkeley Lab fired a titanium-50 beam at plutonium for 22 days and made two atoms of livermorium, a test of the route it plans to use to create element 120.": {
 "in": [
@@ -9728,6 +10457,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"In the grid, a filled dot is a color and a ring an anticolor. The six pairings of two different colors are gluons on their own. The three pairings of a color with its own anticolor (dashed) mix into two more gluons and one colorless combination, which is not a gluon.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "In the labs, open Calculate and find hydrogen's red line: an electron falling from level 3 to level 2.": {
 "in": [
@@ -10023,6 +10759,13 @@
 "n": 1,
 "slice": "site"
 },
+"Is the neutrino its own antiparticle?": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Is there a particle made only of glue?": {
 "in": [
 "site"
@@ -10268,6 +11011,20 @@
 "n": 1,
 "slice": "site"
 },
+"JUNO is a 20,000-ton ball of liquid, 700 meters underground in southern China, that flashes when an antineutrino hits it; the antineutrinos come from nuclear reactors about 52 kilometers away. Running since August 2025, it has already measured two of the numbers that govern how neutrinos change kind more precisely than all earlier experiments together. Together with accelerator data it slightly favors the ordering in which the third neutrino is the heaviest, at about 2 standard deviations: a hint, not a discovery.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"JUNO: a first hint of which neutrino is heaviest": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Jaffe, A., &amp; Witten, E. (n.d.). <i>Quantum Yang–Mills theory</i> [Millennium Prize problem description]. Clay Mathematics Institute. https://www.claymath.org/millennium/yang-mills-the-maths-gap/": {
 "in": [
 "app",
@@ -10282,6 +11039,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Japan's RIKEN, which discovered nihonium, element 113, has been firing vanadium-51 at curium-248, hoping their 23 and 96 protons fuse into element 119. The run lasted years, because the odds of fusion are tiny. In 2026 the team said it had reached its planned sensitivity and paused the run without announcing a new element, and that it is planning what to try next.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Jarlskog, G., &amp; Jarlskog, C. (1990). <i>The Nobel Prize in Physics 1990: Illustrated presentation</i>. The Royal Swedish Academy of Sciences. https://www.nobelprize.org/prizes/physics/1990/9592-the-nobel-prize-in-physics-1990/": {
 "in": [
@@ -10440,6 +11204,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Kept?": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Kind of light": {
 "in": [
 "app"
@@ -10490,12 +11261,26 @@
 "n": 1,
 "slice": "site"
 },
+"LUX-ZEPLIN watches 10 tonnes of liquid xenon a mile underground in South Dakota for the faint flash of a dark matter particle bumping a xenon nucleus. In December 2025 it reported no sign of light dark matter, and for the first time it saw neutrinos from the Sun bumping xenon nuclei, a fog every later search must see through. In September 2026 it reported one event at an unusually high energy that known backgrounds struggle to explain. With one event at 2.6 standard deviations, the team says plainly that it is not a discovery.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "LZ has already reached the neutrino fog for light dark matter; can bigger xenon detectors like XLZD find heavier dark matter before neutrinos cloud that search too?": {
 "in": [
 "app"
 ],
 "n": 1,
 "slice": "site"
+},
+"LZ: the most sensitive dark matter search, and one strange event": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Lab": {
 "in": [
@@ -10662,6 +11447,13 @@
 "n": 1,
 "slice": "site"
 },
+"Left off: the photon and the gluon, which have no mass, and the neutrinos, whose masses are too small to have been measured; whether the Higgs field gives them theirs is not known.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Leptons": {
 "in": [
 "app"
@@ -10734,6 +11526,20 @@
 ],
 "n": 3,
 "slice": "site"
+},
+"Let the ball roll": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Level {n}": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Lewis structure": {
 "in": [
@@ -10856,6 +11662,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Limit only": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Line": {
 "in": [
@@ -11081,6 +11894,13 @@
 ],
 "n": 2,
 "slice": "site"
+},
+"Lowest energy": {
+"in": [
+"app"
+],
+"n": 2,
+"slice": "labs"
 },
 "Lowest energy first": {
 "in": [
@@ -11561,7 +12381,21 @@
 "n": 1,
 "slice": "labs"
 },
+"Mass, lighter after": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Masses and charges are the Particle Data Group's 2026 values. Each drawing runs in time from left to right and shows what happens, not how often or how fast.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Masses are in MeV. A neutrino's mass is under {n} eV and counts as zero here. Spin is kept when the number of fermions changes by an even number, because two half spins make a whole one.": {
 "in": [
 "app"
 ],
@@ -11633,10 +12467,11 @@
 },
 "Measured": {
 "in": [
-"app"
+"app",
+"site"
 ],
-"n": 1,
-"slice": "labs"
+"n": 3,
+"slice": "site"
 },
 "Measured (AME2020): {nf} MeV.": {
 "in": [
@@ -12159,6 +12994,13 @@
 "n": 1,
 "slice": "site"
 },
+"Most of the scientists behind LZ, XENONnT, and DARWIN have joined forces on XLZD, a planned detector with about 60 tonnes of liquid xenon. It would push the dark matter search down to where neutrinos from the Sun and the air become an unavoidable background, and it would also look for a rare decay that could show whether neutrinos are their own antiparticles. Four underground labs, in the United Kingdom, Italy, Canada, and the United States, are candidates; none had been chosen by mid-2026.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Move the electron to twice this distance. What is the pull now, in nanonewtons?": {
 "in": [
 "app"
@@ -12180,6 +13022,13 @@
 ],
 "n": 2,
 "slice": "site"
+},
+"Muon number": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Mystery element": {
 "in": [
@@ -12307,6 +13156,13 @@
 "n": 1,
 "slice": "site"
 },
+"Nature keeps careful books. In every reaction ever seen, the electric charge, the number of baryons (protons, neutrons, and their cousins), and the number of each kind of lepton are the same before and after, and a particle can only decay into things lighter than itself. One exception is known: a neutrino can change kind as it travels, which shifts the count of each kind of lepton but not their total. Pick a reaction and check its books.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Nd2Fe14B permanent magnets — the strongest known — in EV traction motors, wind turbine generators, hard drives, headphones, and MRI machines. Also Nd:YAG lasers and glass coloring.": {
 "in": [
 "app"
@@ -12356,12 +13212,26 @@
 "n": 1,
 "slice": "labs"
 },
+"Neutrinos": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Neutrinos feel only this force and gravity. About 60 billion of them from the Sun pass through each square centimeter of you every second, and nearly all go on through the whole Earth. They come in three kinds and change from one kind to another as they fly, which can happen only if they have mass: less than 0.45 eV, under a millionth of an electron’s. Nobody knows why so little.": {
 "in": [
 "site"
 ],
 "n": 1,
 "slice": "site"
+},
+"Neutrinos have mass, but nobody knows how much. KATRIN, in Karlsruhe, Germany, weighs them indirectly: it measures, very precisely, the energies of electrons from the beta decay of tritium near the highest energy they can have. Its best result, from 259 days of data, puts the neutrino's mass below 0.45 electron volts, and with all its data it expects to reach about 0.3.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Neutron cross section": {
 "in": [
@@ -12460,6 +13330,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"Newest source: {date}": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Next": {
 "in": [
@@ -12671,6 +13548,13 @@
 "n": 1,
 "slice": "labs"
 },
+"No two identical fermions can be in the same state at the same time. This is the exclusion principle, and it is why matter takes up room: the quarks and electrons that make atoms cannot all crowd into one place.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "No value": {
 "in": [
 "app"
@@ -12833,6 +13717,13 @@
 "slice": "labs"
 },
 "Not whole: the ends don't meet, and it cancels itself out": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Not yet seen": {
 "in": [
 "app"
 ],
@@ -13127,6 +14018,13 @@
 "n": 1,
 "slice": "site"
 },
+"Observed, {y}": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Off by a factor of 1,000: check the unit the question asks for ({unit}).": {
 "in": [
 "app"
@@ -13169,7 +14067,21 @@
 "n": 1,
 "slice": "site"
 },
+"On May 22, 2026, the CERN Council named the Future Circular Collider, in its electron-positron form, as the preferred next flagship at CERN. The 2025 feasibility study describes a 90.7-kilometer ring about 200 meters under the Geneva area that would first study the Higgs boson with extreme precision, and could later collide protons. Nothing is approved yet: the money has to be found, and the Council aims to decide by 2028.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "On a shared computer, save your progress before you leave and bring it back next time. A turn-in code is a one-line summary, with no name, that a teacher can read in this same tab.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"On hold": {
 "in": [
 "app"
 ],
@@ -13596,6 +14508,13 @@
 "n": 1,
 "slice": "site"
 },
+"Open puzzle": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Open the battery bench. It starts with graphite and lithium cobalt oxide, the cell in most phones.": {
 "in": [
 "app"
@@ -13822,6 +14741,13 @@
 "n": 1,
 "slice": "app"
 },
+"Outside a nucleus a neutron lasts about 15 minutes before it decays, but two ways of timing it disagree. Bottle experiments trap very cold neutrons and count how many are left; beam experiments count the protons made as neutrons fly past, and they get about 9 to 10 seconds longer. A beam experiment in Japan that counts electrons instead agrees with the bottles, which hints at a hidden error in the proton-counting beams, but the puzzle is not settled.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Overall": {
 "in": [
 "app"
@@ -13964,6 +14890,20 @@
 "n": 2,
 "slice": "labs"
 },
+"Particles of four and five quarks": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Particles, four more parts: fermions and bosons (fill the levels), gluons and color, the Higgs up close, and reactions and antimatter (can this happen?).": {
+"in": [
+"teachers"
+],
+"n": 1,
+"slice": "site"
+},
 "Particles: press one to add it, or drag it onto the atom": {
 "in": [
 "app"
@@ -13977,6 +14917,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Parts of this lab": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Paschen": {
 "in": [
@@ -14076,6 +15023,13 @@
 ],
 "n": 4,
 "slice": "site"
+},
+"Paused": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Pb-208 is doubly magic, 82 protons and 126 neutrons, which makes it the heaviest truly stable nuclide and the end point of the thorium decay chain. Tetraethyl lead in gasoline raised blood lead worldwide for fifty years; its removal is measurable in ice cores and in children's IQ scores.": {
 "in": [
@@ -14385,6 +15339,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Planned": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Plasma temperature": {
 "in": [
 "app"
@@ -14554,6 +15515,13 @@
 "n": 1,
 "slice": "site"
 },
+"Positron emission, the first half of a PET scan. A free proton cannot do this: it is lighter than a neutron and a positron together. Inside some nuclei it can, when the nucleus left behind is lighter. Fluorine-18, used in PET scans, does it with a half-life of {t} minutes and becomes oxygen-18.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Post-transition": {
 "in": [
 "app"
@@ -14630,6 +15598,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Prediction": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Press Listen like a Geiger counter and hear the clicks thin out as the atoms run out.": {
 "in": [
@@ -14867,7 +15842,7 @@
 "in": [
 "app"
 ],
-"n": 1,
+"n": 2,
 "slice": "site"
 },
 "Pull a quark out of the {isP}": {
@@ -15032,6 +16007,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Quark masses, counted over everything inside the proton": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Quark rest mass": {
 "in": [
 "app"
@@ -15039,14 +16021,14 @@
 "n": 1,
 "slice": "labs"
 },
-"Quark spins carry only about <span class='num'>30%</span> of the proton's spin. Gluon spin contributes too: RHIC data give about 0.2 units of ħ, against the proton's total of ½, but only over the range of gluon momenta it can see. The rest must be orbital motion that has never been measured directly (Ji, Yuan &amp; Zhao, 2021). The <b>Electron-Ion Collider</b>, being built at Brookhaven in the old RHIC tunnel, is designed to settle it; RHIC ran its last collisions in February 2026, and first EIC experiments are planned for about the mid-2030s. <b>Status: open.</b>": {
+"Quark spins carry only about <span class='num'>30%</span> of the proton's spin. Gluon spin contributes too: RHIC data give about 0.2 units of ħ, against the proton's total of ½, but only over the range of gluon momenta it can see. The rest must be orbital motion that has never been measured directly (Ji, Yuan &amp; Zhao, 2021). The <b>Electron-Ion Collider</b>, being built at Brookhaven in the old RHIC tunnel, is designed to measure it; RHIC ran its last collisions in February 2026, and the EIC is expected to start operating before 2040. <b>Status: open.</b>": {
 "in": [
 "app"
 ],
 "n": 1,
 "slice": "app"
 },
-"Quark spins supply only about 30%. The Electron-Ion Collider, now being built in Brookhaven’s old collider tunnel, should settle the rest in the mid-2030s.": {
+"Quark spins supply only about 30%. The Electron-Ion Collider, being built in Brookhaven’s old collider tunnel and expected to start before 2040, is designed to measure where the rest comes from.": {
 "in": [
 "site"
 ],
@@ -15072,7 +16054,7 @@
 "in": [
 "app"
 ],
-"n": 1,
+"n": 2,
 "slice": "labs"
 },
 "Quarks carry a charge called <b>color</b> (red, green, blue &mdash; nothing to do with light). Only color-neutral bundles exist free: three quarks, one of each color, make 'white'. The carriers are <b>gluons</b>, and there are eight of them.": {
@@ -15083,6 +16065,13 @@
 "slice": "app"
 },
 "Quarks carry a kind of charge called color, drawn here as red, green, and blue. They hold together by trading gluons, and each trade swaps the colors of the two quarks. The three colors always add up to none.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Quarks pressed close together, or struck very hard, barely feel the strong force; farther apart, it grows strong, which is why the tube above never lets a quark go. This is asymptotic freedom, and David Gross, David Politzer, and Frank Wilczek shared the 2004 Nobel Prize in Physics for discovering it. The force's strength is a number called the strong coupling: at the energy of the Z boson's mass it is {a}.": {
 "in": [
 "app"
 ],
@@ -15165,6 +16154,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"RIKEN's search for element 119": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Radial nodes (n−l−1)": {
 "in": [
@@ -15298,6 +16294,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Reactions and antimatter": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Reactive nonmetal": {
 "in": [
@@ -15650,6 +16653,13 @@
 ],
 "n": 2,
 "slice": "site"
+},
+"Rule": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Rumble, J. R. (Ed.). (2024). <i>CRC handbook of chemistry and physics</i> (105th ed.). CRC Press.": {
 "in": [
@@ -16027,17 +17037,11 @@
 },
 "Settled": {
 "in": [
+"app",
 "site"
 ],
-"n": 1,
+"n": 2,
 "slice": "site"
-},
-"Settled lately: two famous anomalies closed": {
-"in": [
-"app"
-],
-"n": 1,
-"slice": "app"
 },
 "Shape": {
 "in": [
@@ -16130,6 +17134,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"Show a group": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Show hydrogen shining (2p + 1s)": {
 "in": [
@@ -16430,6 +17441,20 @@
 "n": 1,
 "slice": "labs"
 },
+"Snap. The energy became a new quark and antiquark, and now there are two pairs, each colorless. No quark came out alone.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"So far, yes: Fermilab’s final measurement (2025) agrees with a Standard Model prediction that uses lattice QCD for the hardest piece. That prediction is about four times less precise than the measurement, and an older way of computing the same piece, from electron-positron collisions, gives answers that disagree with each other, so the test goes on.": {
+"in": [
+"site"
+],
+"n": 1,
+"slice": "site"
+},
 "So on a normal day it is a solid.": {
 "in": [
 "app"
@@ -16528,6 +17553,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Some theories that unite the forces of nature predict that protons eventually decay, for example into a positron and a neutral pion. Super-Kamiokande watched a huge tank of water in Japan from 1996 to 2018 and never saw it happen, so that decay must take longer than 2.4 × 10³⁴ years on average. Hyper-Kamiokande, with a much bigger tank, is expected to push the search toward 10³⁵ years.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Soon it is too cool and thin for fusion, which leaves hydrogen, helium, and a trace of lithium.": {
 "in": [
 "app"
@@ -16575,7 +17607,7 @@
 "app",
 "site"
 ],
-"n": 2,
+"n": 5,
 "slice": "site"
 },
 "South Africa (about 40%), Kazakhstan, Turkey, India, Finland.": {
@@ -16949,6 +17981,13 @@
 "n": 1,
 "slice": "site"
 },
+"Still searching": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Stop": {
 "in": [
 "app"
@@ -16978,6 +18017,13 @@
 "slice": "labs"
 },
 "Streak {streak} · {right} right so far": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Stretch the tube": {
 "in": [
 "app"
 ],
@@ -17257,7 +18303,7 @@
 "in": [
 "app"
 ],
-"n": 1,
+"n": 2,
 "slice": "labs"
 },
 "Take one away, or pick one of the {n} below.": {
@@ -17294,6 +18340,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Tau number": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Tc-99m, its 6.0 h isomer, is the workhorse of nuclear medicine": {
 "in": [
@@ -17478,6 +18531,13 @@
 "n": 1,
 "slice": "labs"
 },
+"That is a neutral kaon (K⁰): a down quark with a strange antiquark.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "That is a neutron (n): one up quark and two down quarks. Every nucleus but ordinary hydrogen's holds them.": {
 "in": [
 "app"
@@ -17518,6 +18578,48 @@
 "app"
 ],
 "n": 2,
+"slice": "labs"
+},
+"That is the negative kaon (K⁻), {m} MeV, the antiparticle of the K⁺.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"That is the negative pion (π⁻), {m} MeV, the antiparticle of the π⁺.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"That is the neutral antikaon (K̄⁰): a strange quark with a down antiquark.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"That is the neutral pion (π⁰), {m} MeV: a quantum mix of up with anti-up and down with anti-down. It is its own antiparticle.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"That is the positive kaon (K⁺), {m} MeV: an up quark with a strange antiquark.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"That is the positive pion (π⁺), {m} MeV, the lightest meson with a charge.": {
+"in": [
+"app"
+],
+"n": 1,
 "slice": "labs"
 },
 "That is the same element twice. Pick a different second element.": {
@@ -17716,12 +18818,40 @@
 "n": 1,
 "slice": "app"
 },
+"The Deep Underground Neutrino Experiment will send the world's most intense neutrino beam 1,300 kilometers through the Earth, from Fermilab near Chicago to giant tanks of liquid argon in South Dakota. Comparing how neutrinos and antineutrinos change kind on the way could show whether nature treats matter and antimatter differently. First beam physics is planned for 2031; an April 2026 review found construction bids well above estimates, so that date could slip.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "The Earth's core is mostly iron, and its convection generates the magnetic field that shields the atmosphere. Iron sits near the top of the nuclear binding-energy curve alongside nickel, which is why stellar fusion stops there and why supernovae happen.": {
 "in": [
 "app"
 ],
 "n": 1,
 "slice": "site"
+},
+"The Electron-Ion Collider rises from RHIC": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"The Higgs and new colliders": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"The Higgs field fills all of space, everywhere and always, and particles that interact with it gain mass. The Higgs boson is something else: a ripple in that field, made when enough energy is packed into one spot. Finding the ripple in 2012 was the proof that the field is there.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "The Higgs field gives mass to the six quarks, the electron, the muon, the tau, the W, the Z, and the Higgs boson itself; whether it gives the neutrinos (dashed) their tiny mass is not known.": {
 "in": [
@@ -17737,12 +18867,33 @@
 "n": 1,
 "slice": "app"
 },
+"The Higgs up close": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "The James Webb Space Telescope's 18 mirror segments are beryllium, which stays stiff in deep-space cold; some fusion blanket designs use beryllium to multiply neutrons for breeding tritium.": {
 "in": [
 "app"
 ],
 "n": 1,
 "slice": "site"
+},
+"The LHC shuts down to come back stronger": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"The Large Hadron Collider made its last collisions of this era on June 27, 2026, and Long Shutdown 3 began two days later. Over up to four years, more than 1.2 kilometers of the collider are being replaced, and ATLAS and CMS are getting new inner trackers, to build the High-Luminosity LHC, which will make many more collisions. The upgraded collider is due back in mid-2030.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "The Merensky Reef and UG2 chromitite of the Bushveld Complex, Norilsk sulfides, and alluvial platinum in Colombia and Russia.": {
 "in": [
@@ -17778,6 +18929,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"The Standard Model predicts the W boson's mass from other measurements. In 2022 Fermilab's CDF experiment reported a W noticeably heavier than predicted, which could have pointed to unknown particles. ATLAS (2024) and CMS (2026) have since measured values that match the prediction, and the 2026 world average, which leaves CDF out, agrees with it. Nobody has found what makes the CDF result different.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "The Sun": {
 "in": [
@@ -17821,6 +18979,13 @@
 "n": 2,
 "slice": "labs"
 },
+"The W boson's mass: one stubborn outlier": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "The W weighs as much as 86 protons, so the weak force reaches only about 10⁻¹⁸ m and almost never acts. That slowness is why the Sun lasts ten billion years: its first step, two protons becoming deuterium, has to wait for the weak force.": {
 "in": [
 "site"
@@ -17850,6 +19015,13 @@
 "slice": "labs"
 },
 "The answer: {r}": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"The antiquark": {
 "in": [
 "app"
 ],
@@ -17966,7 +19138,7 @@
 "in": [
 "app"
 ],
-"n": 1,
+"n": 2,
 "slice": "labs"
 },
 "The charges of the quarks add up to the proton's and neutron's.": {
@@ -18102,6 +19274,13 @@
 "n": 1,
 "slice": "site"
 },
+"The drawing is the field's energy, the shape physicists call the Mexican hat. At the middle the field is zero, but that is a hilltop, and nature settles at the bottom. The bottom is a ring where the field is not zero, so even empty space holds some Higgs field.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "The easiest fusion reaction to light, and the fuel of ITER, the National Ignition Facility, and nearly every power-plant design.": {
 "in": [
 "app"
@@ -18179,6 +19358,13 @@
 "n": 1,
 "slice": "labs"
 },
+"The energy of the Higgs field drawn against the field's strength: a hump in the middle, where the field is zero, and a low trough around it. A ball rests in the trough, away from the middle.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "The estimate is not far above the photon's energy, and Slater's rule runs high for inner shells, so a real instrument may still free them.": {
 "in": [
 "app"
@@ -18227,6 +19413,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"The first nuclear clocks": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "The first transistor, at Bell Labs in 1947, was germanium, not silicon. Germanium lost out because its oxide is water-soluble and useless as a gate insulator, while SiO2 is nearly perfect.": {
 "in": [
@@ -18354,6 +19547,13 @@
 "n": 1,
 "slice": "labs"
 },
+"The island of stability": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "The labs could not be loaded. Check your connection and reload the page.": {
 "in": [
 "site.js"
@@ -18374,6 +19574,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"The ladder is empty. Add a particle.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "The last element to be discovered in nature rather than made, by Marguerite Perey at the Curie Institute in 1939. Its longest-lived isotope, Fr-223, lasts 22 minutes.": {
 "in": [
@@ -18432,6 +19639,13 @@
 "slice": "labs"
 },
 "The mass number, {a}, counts protons and neutrons together. Every {el} atom has {z, plural, one {# proton} other {# protons}}, so {a} − {z} = {n, plural, one {# neutron} other {# neutrons}}.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"The masses the Higgs field gives the proton's three quarks": {
 "in": [
 "app"
 ],
@@ -18509,19 +19723,33 @@
 "n": 1,
 "slice": "site"
 },
-"The muon's magnetic moment was measured to <span class='num'>127 parts per billion</span> by Fermilab (2025), and the Standard Model prediction now agrees with it once lattice QCD is used for the hardest piece (Aliberti et al., 2025). And the <b>proton radius puzzle</b> has largely closed: in 2026 ordinary hydrogen gave 0.8406 (15) fm and 0.8433 (31) fm, matching the muonic value. Small disagreements between methods remain, and are being chased. <b>Status: resolved, with loose ends.</b>": {
+"The muon and the W": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"The muon's magnetic moment was measured to <span class='num'>127 parts per billion</span> by Fermilab (2025), and the Standard Model prediction now agrees with it once lattice QCD is used for the hardest piece (Aliberti et al., 2025). That prediction is about four times less precise than the measurement, and an older way of computing the same piece, from electron-positron collisions, gives answers that disagree with each other, so the test goes on. And the <b>proton radius puzzle</b> has largely closed: in 2026 ordinary hydrogen gave 0.8406 (15) fm and 0.8433 (31) fm, matching the muonic value. Small disagreements between methods remain, and are being chased. <b>Status: the muon, measured and still being tested; the proton's radius, resolved with loose ends.</b>": {
 "in": [
 "app"
 ],
 "n": 1,
 "slice": "app"
 },
-"The muon’s magnetism now agrees with theory once lattice QCD is used for the hardest piece (2025), and hydrogen settled the proton’s radius at 0.84 fm (2026).": {
+"The muon's magnetism: experiment and theory agree": {
 "in": [
-"site"
+"app"
 ],
 "n": 1,
-"slice": "site"
+"slice": "labs"
+},
+"The muon, a heavy cousin of the electron, behaves like a tiny magnet whose strength can be both measured and calculated. In June 2025 Fermilab's Muon g-2 experiment gave its final value, to 127 parts per billion, and a new Standard Model prediction that uses lattice QCD for the hardest piece agrees with it. The prediction is about four times less precise than the measurement, and an older way of computing that piece gives answers that disagree with each other, so the test goes on.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "The mystery element's peaks, from the left, hold {peaks}.": {
 "in": [
@@ -18699,6 +19927,13 @@
 "n": 1,
 "slice": "site"
 },
+"The predicted total width is {w} MeV; the measured one so far is {m} MeV (+{a}, −{b}), which agrees. A particle that lives a short time has a mass that is slightly smeared out, and the width is that spread.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "The protons all repel each other electrically, hard. They do not fly apart because a much stronger, very short-range <b>nuclear force</b> glues neighboring nucleons together. It only reaches across about one ball, which is why big nuclei get shaky.": {
 "in": [
 "app"
@@ -18735,6 +19970,13 @@
 "slice": "labs"
 },
 "The pulls cancel: no net pull": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"The quark": {
 "in": [
 "app"
 ],
@@ -18797,6 +20039,13 @@
 "n": 1,
 "slice": "labs"
 },
+"The second half of a PET scan. The positron meets an electron and both vanish. Nearly at rest, each brings {m} MeV of mass, so they leave as two photons of {k} keV each, flying apart in opposite directions. The scanner finds the fluorine-18 by catching both.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "The second is defined by cesium-133, which ticks 9,192,631,770 times a second, and in 2025 Caltech trapped 6,100 cesium atoms as qubits in one array, among the largest ever built.": {
 "in": [
 "app"
@@ -18825,6 +20074,13 @@
 "n": 1,
 "slice": "app"
 },
+"The seventeen": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "The seventeen particles": {
 "in": [
 "app"
@@ -18838,6 +20094,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"The shape of the Higgs field depends partly on how strongly Higgs bosons interact with each other. That shows up when one collision makes two Higgs bosons, which is extremely rare. Combining their data in 2026, ATLAS and CMS still could not see such pairs, so the self-coupling is only boxed in. The High-Luminosity LHC is expected to observe the pairs and measure it to better than 30 percent.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "The shape of the table is the orbitals. The tall left+right towers are the <b>s-block</b>; the big right rectangle is the <b>p-block</b>; the middle transition metals are the <b>d-block</b>; the two detached rows are the <b>f-block</b>. Color = category.": {
 "in": [
@@ -18923,12 +20186,26 @@
 "n": 1,
 "slice": "app"
 },
+"The strong force has three kinds of charge, called red, green, and blue; an antiquark carries an anticolor. A gluon carries one color and one anticolor at once.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "The strong red line is the crimson of a lithium flame.": {
 "in": [
 "site.js"
 ],
 "n": 1,
 "slice": "site"
+},
+"The superheavy elements made so far fall apart in seconds or less. Nuclear theory predicts that some combinations of protons and neutrons could last noticeably longer, a region nicknamed the island of stability, and Berkeley Lab describes element 120 as lying on its shores. Nobody has yet made nuclei with enough neutrons to land on it, so whether it exists, and how long its nuclei would last, is still open.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "The table": {
 "in": [
@@ -18966,6 +20243,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"The theory of the strong force predicts glueballs: particles made only of gluons, with no quarks inside. In 2024 China's BESIII experiment, using 10 billion J/ψ decays, found that a particle called X(2370) has the spin and parity predicted for the lightest such glueball, and in August 2026 it announced that X(2370) is mostly a glueball. Some theorists dispute that reading, and no other experiment has confirmed it.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "The thin oxide that forms on niobium in air drains energy from superconducting qubits and cavities; can it be blocked or removed by methods that suit large-scale chip production?": {
 "in": [
@@ -19022,6 +20306,20 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"The tube is short. The quark and the antiquark sit close together.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"The tube is stretched. The energy stored in it grows with its length.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "The two quarks have swapped colors. The three still add up to none.": {
 "in": [
@@ -19296,6 +20594,13 @@
 "n": 1,
 "slice": "labs"
 },
+"This list arrives with the labs. You can also <a href=\"#lab=next\">open it in the labs</a>.": {
+"in": [
+"site"
+],
+"n": 1,
+"slice": "site"
+},
 "This pair differs in l by one, an allowed transition: the center of charge swings, which is the oscillating dipole that radiates.": {
 "in": [
 "app"
@@ -19373,6 +20678,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Three colors, eight gluons": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Three elements, three ways to hold a quantum bit.": {
 "in": [
 "app"
@@ -19400,6 +20712,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Three quarks": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Three quarks, one of each color.": {
 "in": [
@@ -19823,12 +21142,12 @@
 "n": 1,
 "slice": "labs"
 },
-"Two famous anomalies, closed": {
+"Two famous anomalies: one closed, one still being tested": {
 "in": [
-"site"
+"app"
 ],
 "n": 1,
-"slice": "site"
+"slice": "app"
 },
 "Two hydrogen atoms share their two electrons in one bond. Two identical atoms pull equally, so the bond isn't polar at all.": {
 "in": [
@@ -19844,12 +21163,26 @@
 "n": 1,
 "slice": "app"
 },
+"Two kinds of particle": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Two more things that are not obvious": {
 "in": [
 "app"
 ],
 "n": 1,
 "slice": "app"
+},
+"Two muons: in December 2026 ATLAS reported this decay at 4.3 standard deviations, its closest yet to the five needed to call it observed; that result is preliminary. Two gluons: nobody searches for this decay directly, because ordinary collisions make the same spray of particles far more often.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Two neutron stars circle each other and spiral inward.": {
 "in": [
@@ -19873,6 +21206,13 @@
 "slice": "labs"
 },
 "Two of {el}'s spectral lines are at {a} and {b}. Which photon carries more energy?": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Two pairs, each colorless": {
 "in": [
 "app"
 ],
@@ -20133,6 +21473,21 @@
 "n": 1,
 "slice": "app"
 },
+"Up and coming": {
+"in": [
+"app",
+"site"
+],
+"n": 3,
+"slice": "site"
+},
+"Up and coming: 27 recent results in particle and nuclear physics, each with where it stands and its sources.": {
+"in": [
+"teachers"
+],
+"n": 1,
+"slice": "site"
+},
 "Up and down, in two recipes": {
 "in": [
 "app"
@@ -20141,6 +21496,13 @@
 "slice": "app"
 },
 "Up quarks": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"Up, up, and down: {u} + {u} + {d} = {s} MeV, out of the proton's {p} MeV, about {n} percent. The {q} percent piece is larger because it counts quark mass over everything inside the proton, including the quark and antiquark pairs that come and go, strange ones among them. Either way, nearly all of your mass is energy: quarks in motion and the gluon field between them.": {
 "in": [
 "app"
 ],
@@ -20422,6 +21784,13 @@
 "n": 1,
 "slice": "site"
 },
+"Weighing the neutrino": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Welding shield gas, the fill in incandescent and double-glazed windows, argon lasers, growing silicon and titanium crystals, and blanketing molten metal.": {
 "in": [
 "app"
@@ -20556,11 +21925,18 @@
 "n": 1,
 "slice": "labs"
 },
-"What to build": {
+"What the particles are": {
 "in": [
 "app"
 ],
 "n": 1,
+"slice": "labs"
+},
+"What to build": {
+"in": [
+"app"
+],
+"n": 2,
 "slice": "labs"
 },
 "What wavelength comes out when the electron falls from {nu2} to {nl2}, in nanometers?": {
@@ -20718,6 +22094,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"Where the proton's mass comes from": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Where the proton’s mass comes from, in percent: quark motion, gluon field energy, a quantum effect called the trace anomaly, and the quark-mass term (Yang et al., 2018). That last share is bigger than the three quarks’ 1% because it also counts the short-lived quark pairs, strange ones included, inside the proton.": {
 "in": [
@@ -20914,6 +22297,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"Why the field is never zero": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "Why the heaviest nuclei give up energy when they break.": {
 "in": [
@@ -21148,6 +22538,13 @@
 "slice": "site"
 },
 "X-rays": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"XLZD: the next giant xenon detector": {
 "in": [
 "app"
 ],
@@ -21728,6 +23125,13 @@
 "n": 1,
 "slice": "labs"
 },
+"agreement with hydrogen, 2026": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "alkaline batteries": {
 "in": [
 "app"
@@ -21847,12 +23251,33 @@
 "n": 1,
 "slice": "site"
 },
+"antihydrogen atoms per run": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"antihydrogen's measured fall, in units of ordinary gravity": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "antimony trioxide": {
 "in": [
 "app"
 ],
 "n": 1,
 "slice": "site"
+},
+"antiprotons on the test drive": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "any energy": {
 "in": [
@@ -21867,6 +23292,20 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"around the ring": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"as long as element 116 took, Berkeley Lab expects": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "associated Laguerre polynomial &mdash; the source of the radial nodes": {
 "in": [
@@ -21890,6 +23329,13 @@
 "slice": "site"
 },
 "atomic mass units": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"atoms of livermorium made with a titanium-50 beam": {
 "in": [
 "app"
 ],
@@ -21965,6 +23411,20 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"beam power in the first phase": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"beams that count protons, the most precise average": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "because 11 (gluon self-coupling) beats 2n<sub>f</sub>/3 (quark screening)": {
 "in": [
@@ -22091,6 +23551,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"bottles, the most precise average": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "bottom quark": {
 "in": [
@@ -22387,6 +23854,13 @@
 "n": 1,
 "slice": "site"
 },
+"collision energy": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "color": {
 "in": [
 "app"
@@ -22458,6 +23932,20 @@
 "slice": "labs"
 },
 "days": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"days of data in the December 2025 result": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"days of data in the September 2026 result": {
 "in": [
 "app"
 ],
@@ -22563,6 +24051,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"down antiquark": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "down group {e}": {
 "in": [
@@ -22781,6 +24276,13 @@
 "n": 1,
 "slice": "site"
 },
+"estimated cost of the first stage, in Swiss francs": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "ethane": {
 "in": [
 "app"
@@ -22824,6 +24326,13 @@
 "slice": "app"
 },
 "exactly what {z} protons and {N} neutrons weigh apart": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"experiment minus theory: no gap at today's precision": {
 "in": [
 "app"
 ],
@@ -22948,6 +24457,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"from Fermilab to the far detectors": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "from {trVal} to {trVal2}": {
 "in": [
@@ -23174,12 +24690,40 @@
 "n": 1,
 "slice": "labs"
 },
+"how clearly the particle stands out": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"how long the Vienna clock ran on its own": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"how long the trap runs without outside power": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "how many have this energy": {
 "in": [
 "app"
 ],
 "n": 2,
 "slice": "site"
+},
+"how unusual the September 2026 event is, overall": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "hydride": {
 "in": [
@@ -23385,6 +24929,20 @@
 "slice": "labs"
 },
 "its electrons can only jump between its own fixed energy levels": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"its energy": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"its magnet must stay colder than this": {
 "in": [
 "app"
 ],
@@ -23785,6 +25343,13 @@
 "n": 1,
 "slice": "labs"
 },
+"muonic hydrogen, 2013": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "n*  (Slater effective n)": {
 "in": [
 "app"
@@ -23877,6 +25442,13 @@
 "n": 1,
 "slice": "site"
 },
+"new light sensors": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "new nuclei forming inside": {
 "in": [
 "app"
@@ -23920,6 +25492,13 @@
 "slice": "labs"
 },
 "nitrogen dioxide": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"no": {
 "in": [
 "app"
 ],
@@ -24073,6 +25652,55 @@
 "n": 1,
 "slice": "app"
 },
+"of californium-249 needed for the target": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"of each beam's spins lined up": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"of enriched xenon watched by KamLAND-Zen": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"of liquid xenon": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"of liquid xenon in the design": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"of the collider being replaced": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"of ultra-pure water": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "off the chart": {
 "in": [
 "app"
@@ -24171,12 +25799,26 @@
 "n": 1,
 "slice": "app"
 },
+"operations are expected to start before this year": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "optical atomic clocks": {
 "in": [
 "app"
 ],
 "n": 1,
 "slice": "site"
+},
+"ordinary hydrogen, Max Planck Institute of Quantum Optics, 2026": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "osmium tetroxide": {
 "in": [
@@ -24297,6 +25939,27 @@
 "n": 1,
 "slice": "labs"
 },
+"planned end of the LHC's run": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"planned restart, in the middle of the year": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"planned start of beam physics": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "plutonium dioxide": {
 "in": [
 "app"
@@ -24402,6 +26065,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"protons in the beam, the target, and the nucleus hoped for": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "pull on the quark": {
 "in": [
@@ -24697,6 +26367,20 @@
 "n": 1,
 "slice": "site"
 },
+"scheduled start": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"scientists in the collaboration": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "screened charge used for the shape, Z<sub>radial</sub> = <span class=\"hl\">{num}</span>": {
 "in": [
 "app"
@@ -24914,6 +26598,13 @@
 "n": 1,
 "slice": "site"
 },
+"strange antiquark": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "strange quark": {
 "in": [
 "app"
@@ -25068,6 +26759,20 @@
 "n": 1,
 "slice": "app"
 },
+"the 2021 tetraquark with two charm quarks": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"the 2026 world average, without CDF": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "the 5d level drops below 4f at the start of the lanthanides": {
 "in": [
 "app"
@@ -25104,6 +26809,13 @@
 "n": 1,
 "slice": "site"
 },
+"the Standard Model's prediction": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "the Sun contains no {el}": {
 "in": [
 "app"
@@ -25131,6 +26843,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"the axion masses ruled out in 2025": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "the barrier, {bstr}": {
 "in": [
@@ -25174,6 +26893,27 @@
 "n": 1,
 "slice": "site"
 },
+"the first such measurement, 2017": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"the five-year plan that leaves CEPC out": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"the frequencies of its latest search": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "the gluons, which are heavy": {
 "in": [
 "app"
@@ -25188,6 +26928,13 @@
 "n": 1,
 "slice": "site"
 },
+"the measured mass of X(2370)": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "the measurement is wrong": {
 "in": [
 "app"
@@ -25201,6 +26948,20 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"the narrower of the two 2015 pentaquarks": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"the neutrino's mass at most (90 percent confidence)": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "the nucleus": {
 "in": [
@@ -25222,6 +26983,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"the older value, before 2010": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "the one at {w}": {
 "in": [
@@ -25258,6 +27026,27 @@
 "n": 1,
 "slice": "labs"
 },
+"the precision expected from the High-Luminosity LHC": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"the precision now being aimed for": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"the precision of Fermilab's final measurement": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "the quark and the electron are still points. Experiment bounds the electron radius below about 10⁻¹⁸ m and finds no structure at all.": {
 "in": [
 "app"
@@ -25265,12 +27054,47 @@
 "n": 1,
 "slice": "app"
 },
+"the range still allowed, in units of the Standard Model's value (95 percent confidence)": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"the sensitivity KATRIN aims for with all its data": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"the size of the gap in a 2026 workshop report; other ways of averaging give 4.0 to 4.6": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"the smaller difference between the neutrino masses squared": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "the smoke-detector isotope": {
 "in": [
 "app"
 ],
 "n": 1,
 "slice": "site"
+},
+"the strength of the hint for the normal ordering": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "the strong force": {
 "in": [
@@ -25300,11 +27124,25 @@
 "n": 1,
 "slice": "labs"
 },
+"the wavelength of the nuclear transition": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "the weak force": {
 "in": [
 "app"
 ],
 "n": 2,
+"slice": "labs"
+},
+"the year a decision is aimed for": {
+"in": [
+"app"
+],
+"n": 1,
 "slice": "labs"
 },
 "there is too little helium in the Sun to notice": {
@@ -25552,6 +27390,13 @@
 "n": 1,
 "slice": "app"
 },
+"up antiquark": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "up quark": {
 "in": [
 "app"
@@ -25797,12 +27642,47 @@
 "n": 1,
 "slice": "labs"
 },
+"years: Super-Kamiokande's limit for a positron and a neutral pion": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"years: the reach expected of the next detectors": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"years: the shortest half-life still allowed for xenon-136 (90 percent confidence)": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"years: what LEGEND-1000 and nEXO aim to reach": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "yellow paint": {
 "in": [
 "app"
 ],
 "n": 1,
 "slice": "site"
+},
+"yes": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
 },
 "ytterbia": {
 "in": [
@@ -26245,6 +28125,13 @@
 "n": 1,
 "slice": "labs"
 },
+"{a} colors × {a} anticolors = {b} pairings, less the one colorless mix: {g} gluons.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "{a} of {b}": {
 "in": [
 "app"
@@ -26632,6 +28519,20 @@
 "n": 1,
 "slice": "labs"
 },
+"{n, plural, one {One boson: it sits on level 1.} other {{n} bosons: all of them share level 1, the lowest.}}": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"{n, plural, one {One fermion: it sits on level 1.} other {{n} fermions: they fill the levels up to level {top}, two to a level, one spinning up and one spinning down.}}": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "{n, plural, one {Show me did # step for you.} other {Show me did # steps for you.}} Run the mission again on your own and it counts as done.": {
 "in": [
 "app"
@@ -26900,6 +28801,13 @@
 "n": 4,
 "slice": "site"
 },
+"{n} of {m} shown": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "{n} of {tot} steps done": {
 "in": [
 "app"
@@ -26922,6 +28830,13 @@
 "slice": "app"
 },
 "{n} picoseconds": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
+"{n} results that are new, under way, or still argued about, as of {date}. Each says where it stands and links to where it was reported.": {
 "in": [
 "app"
 ],

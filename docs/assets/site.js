@@ -1516,6 +1516,22 @@ function boot(){
     for(var k=1;k<=5&&barEl.scrollWidth>barEl.clientWidth+1;k++) barEl.setAttribute("data-fit",k); }
   fitBar(); window.addEventListener("resize",fitBar);
   if(D.fonts&&D.fonts.ready) D.fonts.ready.then(fitBar);
+  /* a heading whose longest word is wider than its column (Russian on a 360 px phone) widened the page:
+     it gets the column's width at the size where that word fits, again whenever its words change */
+  var heads=[].slice.call(D.querySelectorAll("section h2[id^='t-']")), headRaf=0;
+  function fitHeads(){ headRaf=0;
+    heads.forEach(function(h){ h.style.maxWidth=""; h.style.fontSize=""; });
+    heads.map(function(h){ var p=h.parentNode, cs=getComputedStyle(p), hs=getComputedStyle(h);
+      return [h, p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-parseFloat(hs.marginLeft)-parseFloat(hs.marginRight)]; })
+    .filter(function(a){ return a[0].offsetWidth&&a[0].scrollWidth>a[1]+1; }).forEach(function(a){ var h=a[0], w=a[1];
+      h.style.maxWidth=w+"px";
+      for(var k=0;k<8&&h.scrollWidth>w+1;k++)
+        h.style.fontSize=Math.floor(parseFloat(getComputedStyle(h).fontSize)*Math.min(.96,w/h.scrollWidth)*10)/10+"px"; }); }
+  function fitHeadsSoon(){ if(!headRaf) headRaf=requestAnimationFrame(fitHeads); }
+  fitHeads(); window.addEventListener("resize",fitHeadsSoon);
+  if(D.fonts&&D.fonts.ready) D.fonts.ready.then(fitHeads);
+  if(window.MutationObserver){ var headMo=new MutationObserver(fitHeadsSoon);
+    heads.forEach(function(h){ headMo.observe(h,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["hidden"]}); }); }
   /* missions */
   var md=D.getElementById("missions");
   /* a saved mission that no longer fits must not take the links below down with it */
@@ -1563,6 +1579,14 @@ AtomI18N.ready.then(boot);   /* the language pack, if one is chosen, arrives fir
   if(/^#(empty|nucleus|proton|pull|fields|mass|weak|edge)$/.test(location.hash)||!window.IntersectionObserver){ go(); return; }
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ go(); io.disconnect(); } }); },{rootMargin:"1400px 0px"});
   io.observe(first); if(last) io.observe(last); if(fig) io.observe(fig.parentNode);   /* "the empty atom, to scale" is drawn from the same file */
+})();
+/* 2.4: Up and coming, at the bottom of "What nobody knows yet": the labs' own list (AtomLabs.upnext), drawn here once the
+   labs have arrived, open on its first group so the page stays short, which by this far down the page they almost always have. Until then the box says where else to find it. */
+(function(){ var h=D.getElementById("upHost"), done=false; if(!h) return;
+  function go(){ if(done) return; done=true; withLabs(function(){ if(window.AtomLabs&&AtomLabs.upnext) AtomLabs.upnext(h,{h:4,g:"nu"}); }); }
+  if(/^#(edge|edgeUp)$/.test(location.hash)||!window.IntersectionObserver){ go(); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ go(); io.disconnect(); } }); },{rootMargin:"1200px 0px"});
+  io.observe(h);
 })();
 /* the site keeps itself for offline use (a classroom cart, a plane); the
    worker is registered after the first screen is up so it never competes
