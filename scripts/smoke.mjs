@@ -914,6 +914,8 @@ await visit("2.5 derivation", `${BASE}#lab=math`, async (page, n) => {
   (await page.evaluate(() => !document.querySelector("#labsHost .lb-math").hidden && document.querySelector("#labsHost .lb-dhost").hidden)) ? ok(n, "the ten steps are where they were") : fail(n, "the ten steps did not come back");
   await press(page, "#labsHost [data-mview=derive]");
   // no connection: the worker has the player, its style, and the font
+  // the address follows a moment (90 ms) after the press; reloaded sooner, the page rightly comes back to the ten steps
+  await until(page, () => /derive=/.test(location.hash), null, 5000);
   if (ENGINE === "chromium" && (await until(page, () => !!navigator.serviceWorker.controller, null, 20000))) {
     await page.context().setOffline(true); await page.reload({ waitUntil: "load" }).catch(() => {}); const off = await board(page), f2 = off && await until(page, () => [...document.fonts].some((f) => /Atom Math/.test(f.family) && f.status === "loaded"), null, 8000); await page.context().setOffline(false);
     off && f2 ? ok(n, "opens with no connection, font and all") : fail(n, `offline: player ${off}, font ${f2}`);
