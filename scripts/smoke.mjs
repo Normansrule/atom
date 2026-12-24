@@ -87,7 +87,8 @@ const pick = (page, sel, value) => page.selectOption(sel, value, { timeout: 8000
 console.log(`browser: ${ENGINE}`);
 const browser = await launcher.launch(ENGINE === "chromium" ? {
   executablePath: process.env.CHROME_PATH || undefined,
-  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", ...(process.env.ATOM_CHROME_ARGS || "").split(" ").filter(Boolean)],
+  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", ...(process.env.ATOM_CHROME_ARGS || "").split(" ").filter(Boolean),
+    "--font-render-hinting=none"],   // last, so it wins: headless Chromium otherwise snaps letters to whole pixels on some machines and not on others, and the pictures in scripts/shots would only match on the machine that took them
 } : {});
 
 // SMOKE_ONLY=<regex> runs only the visits whose name matches (a slow sandbox cannot finish them all in one go);
