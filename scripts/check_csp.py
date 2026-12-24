@@ -43,7 +43,7 @@ def check(rel):
         for x in v:
             if re.match(r"(https?:)?//|\*", x) or (re.match(r"[a-z0-9.-]+\.[a-z]{2,}", x) and not x.startswith("'")): bad.append("%s names another site: %s" % (name, x))
     body = re.sub(r"<!--.*?-->", "", html, flags=re.S)
-    inline = re.findall(r"<script(?![^>]*\ssrc=)[^>]*>(.*?)</script>", body, re.S)
+    inline = re.findall(r"<script(?![^>]*\ssrc=)[^>]*>(.*?)</script>", body, re.S | re.I)
     for i, text in enumerate(inline):
         h = "'sha256-%s'" % base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode()
         if h not in ss: bad.append("inline script %d (%d bytes) is not named in script-src by its hash %s" % (i + 1, len(text), h))
@@ -64,7 +64,7 @@ def check(rel):
 def stamp(rel):
     """name the page's inline scripts, as they now are, in its policy: the hashes only, nothing else in it"""
     p = os.path.join(HERE, rel); html = open(p, encoding="utf-8").read()
-    hs = ["'sha256-%s'" % base64.b64encode(hashlib.sha256(t.encode("utf-8")).digest()).decode() for t in re.findall(r"<script(?![^>]*\ssrc=)[^>]*>(.*?)</script>", re.sub(r"<!--.*?-->", "", html, flags=re.S), re.S)]
+    hs = ["'sha256-%s'" % base64.b64encode(hashlib.sha256(t.encode("utf-8")).digest()).decode() for t in re.findall(r"<script(?![^>]*\ssrc=)[^>]*>(.*?)</script>", re.sub(r"<!--.*?-->", "", html, flags=re.S), re.S | re.I)]
     new = re.sub(r"(script-src 'self')(?: 'sha256-[^']+')*", lambda m: m.group(1) + "".join(" " + h for h in hs), html, count=1)
     if new != html: open(p, "w", encoding="utf-8").write(new)
     print("%s: %d inline scripts named%s" % (rel, len(hs), "" if new != html else ", as before"))
