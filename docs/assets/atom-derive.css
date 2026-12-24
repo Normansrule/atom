@@ -1,0 +1,61 @@
+@font-face{font-family:"Atom Math";src:url(fonts/stix-math.woff2) format("woff2");font-display:swap}
+/* ATOM-DERIVE-CSS BEGIN */
+/* ---------------------------------------------------------------- derivations: the board, its reason beside it */
+.dv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start;container-type:inline-size}
+.dv math,.dv-paper math{font-family:"Atom Math","STIX Two Math","Cambria Math",math;font-size:1.3em}
+.dv h4{font-size:var(--fs-body,15.5px);font-weight:600;margin:0 0 8px}
+.dv p{max-width:68ch}
+.dv-head{grid-column:1/-1}
+.dv-head h3{font-size:var(--fs-h1,26px);line-height:1.2;font-weight:600;margin:0}
+.dv-head p{color:var(--ink2);margin:4px 0 0}
+/* every line keeps its place from the start, unseen until its turn, so nothing on the page moves as they arrive */
+.dv-board{grid-row:2/4;overflow-x:auto;padding:12px 0;border-radius:var(--lb-r2,12px);background:var(--lb-panel);border:1px solid var(--lb-line)}
+.dv-board:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+.dv-board ol{list-style:none;margin:0;padding:0;min-width:max-content}
+.dv-board li{display:flex;align-items:center;gap:16px;min-height:72px;padding:6px 24px 6px 16px;color:var(--ink2)}
+.dv-board math{margin:0;width:auto;text-align:left}
+.dv-board .next{visibility:hidden}
+.dv-board .now{color:var(--ink);background:var(--lb-raise)}
+.dv-n{flex:none;min-width:2ch;text-align:right;font-size:var(--fs-micro,13px);font-variant-numeric:tabular-nums;color:var(--ink3)}
+.dv-board .now .dv-n{color:var(--ink);font-weight:700}
+.dv-board .dk{will-change:transform}
+.dv-side{display:grid;gap:12px;position:sticky;top:16px}
+.dv-count{font-size:var(--fs-ui,14px);color:var(--ink2);font-variant-numeric:tabular-nums;margin:0}
+.dv-why{font-size:var(--fs-h2,19px);line-height:1.5;margin:0;min-height:9em}
+.dv-ctl{display:flex;flex-wrap:wrap;gap:8px}
+.dv-ctl [data-dv="play"]{min-width:6.5em}
+.dv-key{display:grid;gap:4px;margin:8px 0 0;font-size:var(--fs-ui,14px)}
+.dv-key div{display:grid;grid-template-columns:2.6em minmax(0,1fr);column-gap:8px;align-items:baseline}
+.dv-key math{direction:ltr}
+.dv-side input{margin:0}
+.dv-key dd{margin:0;color:var(--ink2)}
+.dv-check,.dv-limit{padding-top:16px;border-top:1px solid var(--lb-line)}
+.dv-tw{overflow-x:auto;margin-bottom:12px}
+.dv-tw table{border-collapse:collapse;width:100%;font-size:var(--fs-ui,14px);font-variant-numeric:tabular-nums}
+.dv-tw th,.dv-tw td{padding:6px 12px 6px 0;text-align:start;font-weight:400;border-bottom:1px solid var(--lb-line);white-space:nowrap}
+.dv-tw thead th{color:var(--ink2);white-space:normal;vertical-align:bottom}
+.dv-tw tbody th span{color:var(--ink2)}
+.dv-sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:8px;vertical-align:-1px;border:1px solid var(--lb-line2)}
+.dv-ok{color:var(--lb-ok)} .dv-bad{color:var(--lb-bad);font-weight:600}
+.dv-fine{font-size:var(--fs-ui,14px);color:var(--ink2)}
+.dv-limit summary{cursor:pointer;min-height:32px;padding:4px 0}
+.dv-limit ul{padding-inline-start:18px;font-size:var(--fs-ui,14px);overflow-wrap:anywhere}
+.dv-limit .dv-ctl{margin-top:12px}
+/* on a narrow screen the board shows the line and the one it came from, so the reason stays in sight */
+@media (max-width:820px){
+  .dv{grid-template-columns:minmax(0,1fr);gap:16px}
+  .dv-board{grid-row:auto;min-height:190px}
+  .dv-board li{min-height:82px;padding:6px 12px}
+  .dv-board li:not(.now):not(.last){display:none}
+  .dv-side{position:static}
+  .dv-why{font-size:var(--fs-body,15.5px);min-height:10.5em}
+}
+@media print{
+  .dv-paper ol{padding-left:20pt} .dv-paper li{break-inside:avoid;margin:0 0 8pt}
+  .dv-paper li math{margin:0;width:auto;text-align:left}
+  .dv-paper li p{margin:3pt 0 0}
+  .dv-paper .dk{color:inherit}
+  .dv-paper table{border-collapse:collapse} .dv-paper th,.dv-paper td{padding:2pt 12pt 2pt 0;text-align:start;border-bottom:1px solid #999}
+  .dv-paper .dv-sw{display:none}
+}
+/* ATOM-DERIVE-CSS END */

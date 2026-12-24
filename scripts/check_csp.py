@@ -61,7 +61,16 @@ def check(rel):
     if not re.search(r'<meta\s+name="referrer"\s+content="no-referrer"', html): bad.append("no <meta name=\"referrer\" content=\"no-referrer\">")
     return bad
 
+def stamp(rel):
+    """name the page's inline scripts, as they now are, in its policy: the hashes only, nothing else in it"""
+    p = os.path.join(HERE, rel); html = open(p, encoding="utf-8").read()
+    hs = ["'sha256-%s'" % base64.b64encode(hashlib.sha256(t.encode("utf-8")).digest()).decode() for t in re.findall(r"<script(?![^>]*\ssrc=)[^>]*>(.*?)</script>", re.sub(r"<!--.*?-->", "", html, flags=re.S), re.S)]
+    new = re.sub(r"(script-src 'self')(?: 'sha256-[^']+')*", lambda m: m.group(1) + "".join(" " + h for h in hs), html, count=1)
+    if new != html: open(p, "w", encoding="utf-8").write(new)
+    print("%s: %d inline scripts named%s" % (rel, len(hs), "" if new != html else ", as before"))
+
 if __name__ == "__main__":
+    if "--stamp" in sys.argv: stamp("app/atom.html"); sys.exit(0)
     fails = 0
     for rel in PAGES:
         if not os.path.exists(os.path.join(HERE, rel)): print("FAIL %s: the page is missing" % rel); fails += 1; continue

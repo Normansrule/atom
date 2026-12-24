@@ -192,7 +192,7 @@ atom/
 │   ├── build-mac-app.sh
 │   └── icon.png
 ├── scripts/
-│   ├── sync-from-lab.sh         copies the app in and regenerates the site's generated files
+│   ├── build.sh                 brings every generated file up to date after a change to the app, a derivation, or a language
 │   ├── extract-site.sh          cuts the generated files out of the app (CI runs it too, and compares)
 │   ├── extract-site-data.js
 │   ├── i18n/                    the catalog extractor, the pack checker, the builder of the served files, and the engine's own tests (CI runs all four)

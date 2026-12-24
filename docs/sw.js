@@ -6,14 +6,14 @@
    file always reaches a returning reader. The language files are not in the
    list: the page says which language it is in and only those are kept. */
 var VERSION = "2.4.0";
-var BUILD = "6126011b";
+var BUILD = "c8b5679c";
 var CACHE = "atom-site-" + VERSION + "-" + BUILD;
 var CORE = [
   "./", "index.html", "404.html", "teachers.html", "handout.html", "manifest.webmanifest",
-  "assets/site.css", "assets/atom-labs.css",
+  "assets/site.css", "assets/atom-labs.css", "assets/atom-derive.css",
   "assets/atom-i18n.js",
-  "assets/atom-data.js", "assets/atom-engines.js", "assets/atom-ptable.js", "assets/atom-labs.js", "assets/site.js", "assets/deep.js",
-  "assets/fonts/archivo-var.woff2",
+  "assets/atom-data.js", "assets/atom-engines.js", "assets/atom-ptable.js", "assets/atom-labs.js", "assets/atom-derive.js", "assets/site.js", "assets/deep.js",
+  "assets/fonts/archivo-var.woff2", "assets/fonts/stix-math.woff2",
   "assets/favicon-64.png", "assets/apple-touch-icon.png", "assets/icon-192.png", "assets/icon-512.png"
 ];
 /* The two screenshots of the app (485 KB, shown only beside the downloads at the foot of the page) are not in
