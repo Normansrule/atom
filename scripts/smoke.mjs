@@ -87,7 +87,8 @@ const pick = (page, sel, value) => page.selectOption(sel, value, { timeout: 8000
 console.log(`browser: ${ENGINE}`);
 const browser = await launcher.launch(ENGINE === "chromium" ? {
   executablePath: process.env.CHROME_PATH || undefined,
-  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", ...(process.env.ATOM_CHROME_ARGS || "").split(" ").filter(Boolean)],
+  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", ...(process.env.ATOM_CHROME_ARGS || "").split(" ").filter(Boolean),
+    "--font-render-hinting=none"],   // last, so it wins: headless Chromium otherwise snaps letters to whole pixels on some machines and not on others, and the pictures in scripts/shots would only match on the machine that took them
 } : {});
 
 // SMOKE_ONLY=<regex> runs only the visits whose name matches (a slow sandbox cannot finish them all in one go);
@@ -98,13 +99,23 @@ const browser = await launcher.launch(ENGINE === "chromium" ? {
 //   a, everything else:  SMOKE_SKIP='<b's expression>|<c's expression>'
 //   d, the 2.3 visits:  SMOKE_ONLY='^(measured energies|display options|hostile input|site in (fr|ru|zh|ar)|a name in its form)'   (and a skips d's expression too)
 //   e, the 2.4 visits:  SMOKE_ONLY='^(2\.4 )'   (a skips it too)
+//   f, the derivations:  SMOKE_ONLY='^(2\.5 )'   (a skips it too)
 // A visit belongs to a part by its name alone, so a new visit that neither expression matches lands in a; when a part nears
 // two and a half minutes, move visits or start a fourth.
 const ONLY = process.env.SMOKE_ONLY ? new RegExp(process.env.SMOKE_ONLY) : null, SKIP = process.env.SMOKE_SKIP ? new RegExp(process.env.SMOKE_SKIP) : null;
+// Text i18n/draft.json lets wait for its translation is not counted as missing here either. That is for a branch only: on
+// main, i18n_tool.py check --release refuses every draft.
+const DRAFTS = (() => {
+  const at = (f) => path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "i18n", f);
+  if (!fs.existsSync(at("draft.json"))) return [];
+  const d = JSON.parse(fs.readFileSync(at("draft.json"), "utf8")), cat = JSON.parse(fs.readFileSync(at("en.catalog.json"), "utf8")).keys;
+  return [...(d.keys || []), ...Object.keys(cat).filter((k) => (d.slices || []).includes(cat[k].slice))];
+})();
 async function visit(name, url, check, opts = {}) {
   if ((ONLY && !ONLY.test(name)) || (SKIP && SKIP.test(name))) return;
   console.log(`\n${name}  ${url}`);
   const page = await browser.newPage({ viewport: opts.viewport || { width: 1440, height: 900 }, ...(opts.context || {}) });
+  await page.addInitScript((d) => { const waits = new Set(d); window.__left = () => AtomI18N.missing.filter((k) => !waits.has(k)); }, DRAFTS);
   if (opts.init) await page.addInitScript(opts.init);
   const errors = [], outside = [], broken = [];
   page.on("pageerror", (e) => errors.push(String(e).slice(0, 200)));
@@ -220,16 +231,16 @@ for (const code of ["es"]) {
     lang === code ? ok(n, `html lang="${code}"`) : fail(n, `html lang="${lang}"`);
     const badge = await page.evaluate(() => ((document.querySelector(".lang-menu .lang-sum") || {}).textContent || "").trim());
     badge === code.toUpperCase() ? ok(n, "the language badge shows it") : fail(n, `badge ${badge}`);
-    const left = await page.evaluate(() => AtomI18N.missing.length);
-    left === 0 ? ok(n, "every string the page asked for is in the pack") : fail(n, `${left} strings missing from the pack: ${await page.evaluate(() => AtomI18N.missing.slice(0, 5).join(" | "))}`);
+    const left = await page.evaluate(() => __left().length);
+    left === 0 ? ok(n, "every string the page asked for is in the pack") : fail(n, `${left} strings missing from the pack: ${await page.evaluate(() => __left().slice(0, 5).join(" | "))}`);
     const fe = await page.evaluate(() => ELEMENTS[25][2]);
     fe !== "Iron" ? ok(n, `element names localized (${fe})`) : fail(n, "element names still English");
     await page.evaluate(() => document.getElementById("labs").scrollIntoView());
     await page.waitForFunction(() => window.AtomLabs && document.querySelectorAll("#labsHost [role=tab]").length === 7, null, { timeout: 30000 }).catch(() => {});
     const tabs = await page.locator("#labsHost [role=tab]").count();
     tabs === 7 ? ok(n, "the labs load, seven tabs") : fail(n, `the labs did not load (${tabs} tabs)`);
-    const left2 = await page.evaluate(() => AtomI18N.missing.length);
-    left2 === 0 ? ok(n, "the labs' strings are all in the pack") : fail(n, `${left2} lab strings missing: ${await page.evaluate(() => AtomI18N.missing.slice(0, 5).join(" | "))}`);
+    const left2 = await page.evaluate(() => __left().length);
+    left2 === 0 ? ok(n, "the labs' strings are all in the pack") : fail(n, `${left2} lab strings missing: ${await page.evaluate(() => __left().slice(0, 5).join(" | "))}`);
     // sentences are whole: an article meets its preposition by the language's rule, and no other word is touched
     if (code === "es") {
       const said = await page.evaluate(() => [AtomI18N.T("About {el}", { z: 26 }), AtomI18N.T("About {el}", { z: 47 }),
@@ -275,8 +286,8 @@ for (const code of ["es"]) {
   await visit(`app in ${code}`, `${BASE}app/?lang=${code}`, async (page, n) => {
     const lang = await page.evaluate(() => document.documentElement.lang);
     lang === code ? ok(n, `html lang="${code}"`) : fail(n, `html lang="${lang}"`);
-    const left = await page.evaluate(async () => { const wait = (ms) => new Promise((r) => setTimeout(r, ms)); frontLabs("build", 26); await wait(400); frontLabs("math", 26); await wait(400); frontLabs("lessons"); await wait(400); return AtomI18N.missing.length; });
-    left === 0 ? ok(n, "build, The math and the lessons ask for nothing the pack lacks") : fail(n, `${left} strings missing: ${await page.evaluate(() => AtomI18N.missing.slice(0, 5).join(" | "))}`);
+    const left = await page.evaluate(async () => { const wait = (ms) => new Promise((r) => setTimeout(r, ms)); frontLabs("build", 26); await wait(400); frontLabs("math", 26); await wait(400); frontLabs("lessons"); await wait(400); return __left().length; });
+    left === 0 ? ok(n, "build, The math and the lessons ask for nothing the pack lacks") : fail(n, `${left} strings missing: ${await page.evaluate(() => __left().slice(0, 5).join(" | "))}`);
   }, { wait: 7000, viewport: { width: 1440, height: 960 } });
 }
 
@@ -367,8 +378,8 @@ for (const code of ["en", "es"]) {
     !early && said.length > 40 && (code === "en" ? /proton/.test(said) : /prot[oó]n/.test(said) && !/became/.test(said)) ? ok(n, "the decay button says what happened, once the decay has played") : fail(n, early ? "decay caption came before the decay had played: " + early.slice(0, 80) : "decay caption: " + said.slice(0, 120));
     const again = await page.evaluate(() => ({ now: document.getElementById("deepDecay").textContent.trim(), want: AtomI18N.T("Play it again") }));
     again.now === again.want && (code === "en") === (again.now === "Play it again") ? ok(n, `the button then reads "${again.now}"`) : fail(n, `after the decay the button reads "${again.now}"; the page's own words for "Play it again" are "${again.want}"`);
-    const left = await page.evaluate(() => AtomI18N.missing.length);
-    left === 0 ? ok(n, "nothing the scenes ask for is missing from the pack") : fail(n, `${left} strings missing: ${await page.evaluate(() => AtomI18N.missing.slice(0, 5).join(" | "))}`);
+    const left = await page.evaluate(() => __left().length);
+    left === 0 ? ok(n, "nothing the scenes ask for is missing from the pack") : fail(n, `${left} strings missing: ${await page.evaluate(() => __left().slice(0, 5).join(" | "))}`);
     await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(400);
   }, { wait: 3000 });
 }
@@ -378,8 +389,8 @@ await visit("particles in es", `${BASE}?lang=es#lab=particles`, async (page, n) 
   for (const k of ["repel", "decay", "color", "annihilate"]) await page.click(`#labsHost [data-sms="${k}"]`);
   for (const f of ["s", "e", "w", "h"]) await press(page, `#labsHost [data-smf="${f}"]`);
   for (const [quarks, colors] of [["uud", "012"], ["udd", "012"], ["uuu", "012"], ["uds", "012"], ["sss", "001"]]) for (let i = 0; i < 3; i++) { await pick(page, `#labsHost [data-hq="${i}"]`, quarks[i]); await pick(page, `#labsHost [data-hc="${i}"]`, colors[i]); }
-  const left = await page.evaluate(() => AtomI18N.missing.length);
-  left === 0 ? ok(n, "the particles, their cards, the four rules, the four forces, and the quark builder are all in the pack") : fail(n, `${left} strings missing: ${await page.evaluate(() => AtomI18N.missing.slice(0, 6).join(" | "))}`);
+  const left = await page.evaluate(() => __left().length);
+  left === 0 ? ok(n, "the particles, their cards, the four rules, the four forces, and the quark builder are all in the pack") : fail(n, `${left} strings missing: ${await page.evaluate(() => __left().slice(0, 6).join(" | "))}`);
 }, { wait: 7000, skipAxe: true });
 
 // 2.2: a fifth lens on the table, isotope bars and an origin sketch on the card, Lewis structures and bond electrons,
@@ -599,7 +610,7 @@ await visit("what 2.2 added, in es", `${BASE}?lang=es&el=Cl`, async (page, n) =>
   // the empty atom: the drawing's three descriptions, and the sentence on arrival at the marble
   await go("#empty"); await reach("the empty atom's drawing", until(page, () => !!window.AtomDeep && ((document.getElementById("scaleCanvas") || {}).getAttribute?.("aria-label") || "").length > 10, null, 30000));
   await press(page, "#scaleBtn"); await reach("the fall to the marble", reads("#scaleSay", 15000));
-  const st = await page.evaluate(() => ({ lang: document.documentElement.lang, left: AtomI18N.missing.length, first: AtomI18N.missing.slice(0, 6).join(" | ") }));
+  const st = await page.evaluate(() => ({ lang: document.documentElement.lang, left: __left().length, first: __left().slice(0, 6).join(" | ") }));
   !lost.length ? ok(n, "every step was reached: the card's isotopes and origin sketch, the lens, the molecule builder, the trends, the electron energies, the chain's close-up, the empty atom") : fail(n, "could not reach: " + lost.join("; "));
   st.lang === "es" && lens && lens !== "Families" && st.left === 0 ? ok(n, `none of it asks for a string the pack lacks (the lens is called ${lens})`) : fail(n, st.left ? `${st.left} strings missing: ${st.first}` : `the page is not in Spanish: html lang="${st.lang}", and the lens reads "${lens}"`);
   await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(400);
@@ -641,13 +652,13 @@ await visit("handout", `${BASE}handout.html`, async (page, n) => {
 await visit("handout in es", `${BASE}handout.html?lang=es`, async (page, n) => {
   const h1 = await page.evaluate(() => document.querySelector("h1").textContent);
   /periódica/.test(h1) ? ok(n, `Spanish title: ${h1}`) : fail(n, `title still English: ${h1}`);
-  const left = await page.evaluate(() => AtomI18N.missing.length);
-  left === 0 ? ok(n, "every string on the page is in the pack") : fail(n, `${left} missing: ${await page.evaluate(() => AtomI18N.missing.slice(0, 5).join(" | "))}`);
+  const left = await page.evaluate(() => __left().length);
+  left === 0 ? ok(n, "every string on the page is in the pack") : fail(n, `${left} missing: ${await page.evaluate(() => __left().slice(0, 5).join(" | "))}`);
 }, { wait: 1500 });
 
 await visit("teachers in es", `${BASE}teachers.html?lang=es`, async (page, n) => {
-  const left = await page.evaluate(() => AtomI18N.missing.length);
-  left === 0 ? ok(n, "every string on the page is in the pack") : fail(n, `${left} missing: ${await page.evaluate(() => AtomI18N.missing.slice(0, 5).join(" | "))}`);
+  const left = await page.evaluate(() => __left().length);
+  left === 0 ? ok(n, "every string on the page is in the pack") : fail(n, `${left} missing: ${await page.evaluate(() => __left().slice(0, 5).join(" | "))}`);
   const badge = await page.evaluate(() => ((document.querySelector(".lang-menu .lang-sum") || {}).textContent || "").trim());
   badge === "ES" ? ok(n, "the language menu shows ES") : fail(n, `language badge: ${badge}`);
 }, { wait: 1500 });
@@ -726,7 +737,7 @@ for (const [where, at] of [["site", ""], ["app", "app/"]]) {
 for (const code of ["fr", "ru", "zh", "ar"]) {
   await visit(`site in ${code}`, `${BASE}?lang=${code}#lab=build&z=26`, async (page, n) => {
     await until(page, () => !!document.querySelector("#labsHost .lb-pane:not([hidden]) .lb-cfg"), null, 30000); await page.waitForTimeout(600);
-    const r = await page.evaluate(() => { const t = document.body.innerText, h = document.documentElement; return { lang: AtomI18N.lang, failed: AtomI18N.failed, html: h.lang, dir: h.dir, miss: AtomI18N.missing.slice(0, 3),
+    const r = await page.evaluate(() => { const t = document.body.innerText, h = document.documentElement; return { lang: AtomI18N.lang, failed: AtomI18N.failed, html: h.lang, dir: h.dir, miss: __left().slice(0, 3),
       raw: (t.match(/\{[A-Za-z_][\w:]*\}|\[\[[^\]]*\]\]/g) || []).slice(0, 3), over: h.scrollWidth - innerWidth, beta: !!document.querySelector('.lang-list a[aria-current="true"] .lang-beta'), note: !!document.querySelector(".lang-list .lang-note, .lang-list small, .lang-list p") }; });
     r.lang === code && !r.failed ? ok(n, `the page is in ${code} (html lang "${r.html}", ${r.dir})`) : fail(n, `the page is in ${r.lang}; the pack for ${r.failed} did not load`);
     !r.miss.length && !r.raw.length ? ok(n, "the pack has every sentence on this screen, and no placeholder is left unfilled") : fail(n, `missing: ${JSON.stringify(r.miss)}; unfilled: ${r.raw.join(" ")}`);
@@ -861,9 +872,106 @@ await visit("2.4 particles in es", `${BASE}?lang=es#lab=particles&view=react`, a
   await until(page, () => document.querySelectorAll("#labsHost [data-rx]").length === 8, null, 30000);
   for (const v of ["spin", "color", "higgs", "react"]) { await press(page, `#labsHost [data-smv="${v}"]`); await page.waitForTimeout(200); }
   await page.evaluate(() => { location.hash = "#lab=next"; }); await until(page, () => document.querySelectorAll("#labsHost .lb-nx").length === 27, null, 15000);
-  const r = await page.evaluate(() => ({ miss: AtomI18N.missing.filter((k) => !/^\d/.test(k)).slice(0, 5), heads: [...document.querySelectorAll('#labsHost [data-smv]')].map((b) => b.textContent).join(" | ") }));
+  const r = await page.evaluate(() => ({ miss: __left().filter((k) => !/^\d/.test(k)).slice(0, 5), heads: [...document.querySelectorAll('#labsHost [data-smv]')].map((b) => b.textContent).join(" | ") }));
   !r.miss.length && /Fermiones y bosones/.test(r.heads) ? ok(n, `every new sentence is in the Spanish pack (${r.heads})`) : fail(n, "Spanish: " + JSON.stringify(r).slice(0, 240));
 }, { wait: 6000 });
+
+// 2.5, P1: a derivation, on the site (where its files arrive on demand) and in the app
+const board = (page) => page.waitForSelector(".dv-board .now", { timeout: 40000 }).then(() => true, () => false);
+const dvLine = (page) => page.evaluate(() => { const r = [...document.querySelectorAll(".dv-board li")]; return r.findIndex((x) => x.classList.contains("now")) + 1; });
+await visit("2.5 derivation", `${BASE}#lab=math`, async (page, n) => {
+  await until(page, () => !!document.querySelector("#labsHost [data-mview=derive]"), null, 40000);
+  const early = await page.evaluate(() => performance.getEntriesByType("resource").filter((r) => /atom-derive|stix-math/.test(r.name) && r.initiatorType !== "other").map((r) => r.name));
+  !(await page.evaluate(() => !!window.AtomDerive)) && !early.length ? ok(n, "nothing of the derivations is loaded until one is opened") : fail(n, "loaded early: " + early.join(", "));
+  await press(page, "#labsHost [data-mview=derive]");
+  (await board(page)) ? ok(n, "the player opens from The math") : fail(n, "the player did not open");
+  const font = await until(page, () => document.fonts.check('20px "Atom Math"') && [...document.fonts].some((f) => /Atom Math/.test(f.family) && f.status === "loaded"), null, 10000);
+  font ? ok(n, "the equations are in the math font that ships") : fail(n, "the math font did not load");
+  await page.focus(".dv-board"); const seen = [];
+  for (const k of ["ArrowRight", "ArrowDown", "End", "ArrowRight", "ArrowLeft", "Home", "ArrowUp"]) { await page.keyboard.press(k); seen.push(await dvLine(page)); }
+  seen.join() === "2,3,8,8,7,1,1" ? ok(n, "arrows step, Home and End jump, and the ends hold") : fail(n, "keys went to lines " + seen.join());
+  await page.keyboard.press("Space"); const playing = await page.evaluate(() => document.querySelector("[data-dv=play]").textContent), moved = await until(page, () => document.querySelectorAll(".dv-board li")[1].className === "now", null, 20000);
+  await page.keyboard.press("Space"); const paused = await page.evaluate(() => document.querySelector("[data-dv=play]").textContent);
+  playing === "Pause" && moved && paused === "Play" ? ok(n, "Space plays and pauses, and playing reaches the next line by itself") : fail(n, `Space: ${playing}, moved ${moved}, ${paused}`);
+  await page.keyboard.press("Home");
+  const fly = await page.evaluate(async () => { document.querySelector("[data-dv=next]").click(); document.querySelector("[data-dv=next]").click(); const y = () => [...document.querySelectorAll(".dv-board .now .dk")].map((x) => x.getBoundingClientRect().top);
+    const a = y(); await new Promise((r) => setTimeout(r, 900)); const b = y(); return { a, b, left: document.getAnimations().filter((x) => x.effect.target && x.effect.target.classList.contains("dk")).length }; });
+  fly.a.some((v, i) => v < fly.b[i] - 20) && !fly.left ? ok(n, "a followed symbol leaves from the line above and lands in the new one") : fail(n, "no travel: " + JSON.stringify(fly));
+  await page.locator(".dv-side input").fill("6"); const w = await page.evaluate(() => [document.querySelector(".dv-why").textContent, location.hash]);
+  (await dvLine(page)) === 6 && /Rydberg formula/.test(w[0]) ? ok(n, "the scrubber goes to line 6 and its reason follows") : fail(n, "scrubber: " + w[0]);
+  (await until(page, () => /lab=math&derive=balmer&line=6$/.test(location.hash), null, 3000)) ? ok(n, "the address names the derivation and its line") : fail(n, "address: " + (await page.evaluate(() => location.hash)));
+  const chk = await page.evaluate(() => ({ rows: [...document.querySelectorAll(".dv-tw tbody tr")].map((r) => r.textContent.replace(/\s+/g, " ")), ok: !!document.querySelector(".dv-check .dv-ok") }));
+  chk.ok && chk.rows.length === 4 && /656\.470656\.470656\.463/.test(chk.rows[0]) ? ok(n, "the live check shows four lines, derived, calculated, and measured") : fail(n, "live check: " + JSON.stringify(chk));
+  // the check has teeth: with a constant wrong by one part in a thousand it fails, and it is put back
+  const teeth = await page.evaluate(() => { const env = { constants: QM.C, line: (a, b) => AtomLabs.hydrogenLine(a, b) }, good = AtomDerive.selfTest(env).every((r) => r[1]); const bad = AtomDerive.selfTest({ constants: { ...QM.C, Rinf: QM.C.Rinf * 1.001 }, line: env.line }).every((r) => r[1]); return [good, bad]; });
+  teeth.join() === "true,false" ? ok(n, "the self-test passes, and fails when a constant is wrong") : fail(n, "self-test right and wrong: " + teeth.join());
+  await page.evaluate(() => { window.print = () => { window.__printed = true; }; }); await press(page, "[data-dv=print]"); await until(page, () => window.__printed, null, 4000);
+  await page.emulateMedia({ media: "print" });
+  const paper = await page.evaluate(() => { const p = document.querySelector(".lb-print .dv-paper"); if (!p || !p.getBoundingClientRect().height) return null; return { li: p.querySelectorAll("ol > li").length, math: p.querySelectorAll("ol math").length, whys: [...p.querySelectorAll("ol > li p")].filter((x) => x.textContent.length > 40 && x.getBoundingClientRect().height > 0).length, tables: p.querySelectorAll("table").length }; });
+  await page.emulateMedia({ media: "screen" }); await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  paper && paper.li === 8 && paper.math === 8 && paper.whys === 8 && paper.tables === 1 ? ok(n, "on paper: eight lines, eight reasons, and the check") : fail(n, "paper: " + JSON.stringify(paper));
+  await press(page, "#labsHost [data-mview=steps]");
+  (await page.evaluate(() => !document.querySelector("#labsHost .lb-math").hidden && document.querySelector("#labsHost .lb-dhost").hidden)) ? ok(n, "the ten steps are where they were") : fail(n, "the ten steps did not come back");
+  await press(page, "#labsHost [data-mview=derive]");
+  // no connection: the worker has the player, its style, and the font
+  // the address follows a moment (90 ms) after the press; reloaded sooner, the page rightly comes back to the ten steps
+  await until(page, () => /derive=/.test(location.hash), null, 5000);
+  if (ENGINE === "chromium" && (await until(page, () => !!navigator.serviceWorker.controller, null, 20000))) {
+    await page.context().setOffline(true); await page.reload({ waitUntil: "load" }).catch(() => {}); const off = await board(page), f2 = off && await until(page, () => [...document.fonts].some((f) => /Atom Math/.test(f.family) && f.status === "loaded"), null, 8000); await page.context().setOffline(false);
+    off && f2 ? ok(n, "opens with no connection, font and all") : fail(n, `offline: player ${off}, font ${f2}`);
+  }
+}, { wait: 4000 });
+
+await visit("2.5 derivation, still", `${BASE}#lab=math&derive=balmer&line=3`, async (page, n) => {
+  (await board(page)) && (await dvLine(page)) === 3 ? ok(n, "a link opens the derivation at line 3") : fail(n, "opened at line " + (await dvLine(page)));
+  const moving = await page.evaluate(() => { document.querySelector("[data-dv=next]").click(); return document.querySelector(".dv-board").getAnimations({ subtree: true }).length; });
+  moving === 0 && (await dvLine(page)) === 4 ? ok(n, "with reduced motion a line simply appears") : fail(n, `${moving} animations with reduced motion`);
+}, { wait: 4000, context: { reducedMotion: "reduce" } });
+
+await visit("2.5 derivation in ar", `${BASE}?lang=ar#lab=math&derive=balmer&line=3`, async (page, n) => {
+  await board(page);
+  const d = await page.evaluate(() => ({ page: document.documentElement.dir, board: getComputedStyle(document.querySelector(".dv-board math")).direction, over: document.documentElement.scrollWidth - innerWidth }));
+  d.page === "rtl" && d.board === "ltr" && d.over <= 0 ? ok(n, "the page runs from the right and its equations from the left") : fail(n, JSON.stringify(d));
+  await page.focus(".dv-board"); await page.keyboard.press("ArrowRight"); const a = await dvLine(page);
+  await page.focus("[data-dv=next]"); await page.keyboard.press("ArrowLeft"); const b = await dvLine(page);
+  a === 4 && b === 5 ? ok(n, "on the equations right goes on; on the buttons, which run from the right, left does") : fail(n, `lines ${a}, ${b}`);
+}, { wait: 4000 });
+
+await visit("2.5 derivation on a phone", `${BASE}#lab=math&derive=balmer&line=4`, async (page, n) => {
+  await board(page);
+  const m = await page.evaluate(() => { const b = document.querySelector(".dv-board"); return { over: document.documentElement.scrollWidth - innerWidth, cut: b.scrollWidth - b.clientWidth, lines: [...b.querySelectorAll("li")].filter((x) => x.getBoundingClientRect().height && getComputedStyle(x).visibility === "visible").length, small: [...document.querySelectorAll(".dv-side button")].filter((x) => x.getBoundingClientRect().height < 40).length }; });
+  m.over <= 0 && m.cut <= 0 && m.lines === 2 && !m.small ? ok(n, "the line and the one before it fit at 360 pixels, and nothing runs off the side") : fail(n, JSON.stringify(m));
+}, { wait: 4000, viewport: { width: 360, height: 740 } });
+
+await visit("2.5 app derivation", `${BASE}app/#lab=math&derive=balmer&line=8`, async (page, n) => {
+  (await board(page)) && (await dvLine(page)) === 8 ? ok(n, "the app opens the same derivation from the same link") : fail(n, "line " + (await dvLine(page)));
+  await page.focus(".dv-board"); await page.keyboard.press("Space"); (await dvLine(page)) === 1 ? ok(n, "play from the last line starts again") : fail(n, "Space on the last line went to " + (await dvLine(page)));
+}, { wait: 6000 });
+
+// what a derivation looks like, in both themes, against the pictures in scripts/shots. Chromium only: each engine smooths
+// letters its own way. SMOKE_SHOTS=write takes new ones; look at them before they are committed.
+if (ENGINE === "chromium" && !(ONLY && !ONLY.test("2.5 shots")) && !(SKIP && SKIP.test("2.5 shots"))) {
+  const n = "2.5 shots", dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "shots"); console.log(`\n${n}`);
+  for (const theme of ["dark", "light"]) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 1000 }, reducedMotion: "reduce", colorScheme: theme });
+    await page.goto(`${ORIGIN}${BASE}app/#lab=math&derive=balmer&line=8`, { waitUntil: "load" }); await board(page);
+    await page.evaluate((t) => { document.documentElement.setAttribute("data-theme", t); return document.fonts.ready; }, theme);
+    await page.addStyleTag({ content: "[role=status]{visibility:hidden!important}" }); await page.waitForTimeout(600);
+    const got = await page.locator(".dv-board").screenshot({ animations: "disabled" }), f = path.join(dir, `derive-${theme}.png`); await page.close();
+    if (process.env.SMOKE_SHOTS === "write") { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(f, got); console.log(`  wrote ${f}`); continue; }
+    if (!fs.existsSync(f)) { fail(n, `no picture for ${theme}`); continue; }
+    const blank = await browser.newPage(), r = await blank.evaluate(async ([a, b]) => { const px = async (s) => { const i = new Image(); i.src = "data:image/png;base64," + s; await i.decode(); const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const g = c.getContext("2d"); g.drawImage(i, 0, 0); return { w: i.width, h: i.height, d: g.getImageData(0, 0, i.width, i.height).data }; };
+      const x = await px(a), y = await px(b); if (x.w !== y.w || x.h !== y.h) return { size: `${x.w}×${x.h}, not ${y.w}×${y.h}` }; const hard = new Uint8Array(x.w * x.h);
+      for (let i = 0; i < hard.length; i++) { const q = i * 4; hard[i] = Math.max(Math.abs(x.d[q] - y.d[q]), Math.abs(x.d[q + 1] - y.d[q + 1]), Math.abs(x.d[q + 2] - y.d[q + 2])) > 128; }
+      let worst = 0, at = ""; for (let v = 0; v + 20 <= x.h; v += 5) for (let u = 0; u + 20 <= x.w; u += 5) { let k = 0; for (let r = v; r < v + 20; r++) for (let c = u; c < u + 20; c++) k += hard[r * x.w + c]; if (k > worst) { worst = k; at = u + "," + v; } }
+      return { worst, at }; }, [got.toString("base64"), fs.readFileSync(f).toString("base64")]);
+    await blank.close();
+    // Another version of the browser smooths every edge a little differently, and thinly; a wrong digit is many strong
+    // differences in one place. So the measure is the worst 20-pixel square: changing one 4 to a 7 gives 44 there,
+    // and moving the whole picture by a third of a pixel gives 2.
+    r.size ? fail(n, `${theme}: the board is ${r.size}`) : r.worst <= 15 ? ok(n, `${theme}: matches its picture (${r.worst} strong differences in the worst square, limit 15)`) : fail(n, `${theme}: ${r.worst} strong differences near ${r.at}, against scripts/shots/derive-${theme}.png`);
+  }
+}
 
 // the time budgets (scripts/budgets.json): the first screen on a slow machine. Chromium only: it is the one engine that can
 // slow its own CPU. First picture is first contentful paint; "table ready" is all 118 squares in the page; "blocked" is the

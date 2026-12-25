@@ -1,0 +1,5 @@
+{
+"about": "English text that may wait for its translations while a release is being written. The checker lists it and passes; with --release (what CI uses for main) it does not. Empty both lists before a release.",
+"slices": ["derive"],
+"keys": ["Ten steps", "Derivations", "The derivation could not be loaded. Check your connection and try again."]
+}

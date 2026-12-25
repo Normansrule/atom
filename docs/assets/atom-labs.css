@@ -516,6 +516,7 @@
 
 /* ---- The math: ten steps through one element, equations in MathML */
 .lb-math{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.lb-math[hidden]{display:none}
 .lb-mtop{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;min-width:0}
 .lb-mpick{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
 .lb-mpick .lb-btn{white-space:nowrap}

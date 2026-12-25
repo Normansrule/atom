@@ -11,7 +11,8 @@ Thank you for helping. The most valuable contribution to Atom is a **correction*
 
 ## How the project is put together
 
-- `app/atom.html` is the whole app in one file, and the single source of truth. The website's physics, data, renderer, and table (`docs/assets/atom-*.js`) are generated from it by `scripts/extract-site.sh` (which `scripts/sync-from-lab.sh` runs after copying the app in from the private workspace it is developed in, so a change made only to `app/atom.html` here is overwritten by the next sync), so please propose changes to the app's content as issues rather than editing the generated files.
+- `app/atom.html` is the whole app in one file, and the single source of truth. The website's physics, data, renderer, and table (`docs/assets/atom-*.js`) are generated from it by `scripts/extract-site.sh`. Change the app, run `scripts/build.sh`, and never edit the generated files.
+- `derivations/` holds the derivations in The math lab, one JSON file each: every line in TeX with its reason. `scripts/build-derivations.mjs` turns them into MathML inside the app (KaTeX runs only there; the app ships no math library), and `scripts/build-math-font.py` cuts the math font.
 - `docs/` is the website, served by GitHub Pages. `docs/assets/site.js` and `site.css` are written by hand.
 - `mac/` is a small Swift window around the app, built by `mac/build-mac-app.sh`.
 - `desktop/` is the Windows and Linux app, an Electron window around the same file. `cd desktop && npm ci && npm start` runs it; `node build.mjs win` or `node build.mjs linux` packages it.
@@ -25,6 +26,7 @@ cd docs && python3 -m http.server 8000          # then open http://localhost:800
 npm install --no-save playwright axe-core html-validate
 npx playwright install chromium
 npx html-validate docs/index.html docs/404.html docs/teachers.html docs/handout.html app/atom.html
+node --test scripts/test-derivations.mjs         # the equation builder and the player (npm install --no-save katex@0.19.1)
 node scripts/smoke.mjs                           # every page loads, in English, Spanish, and four newer languages, the self-test passes, no accessibility errors
 node scripts/i18n/test_engine.js docs/assets/atom-i18n.js   # the language engine alone: forms, plurals, numbers, right-to-left
 python3 scripts/i18n/i18n_tool.py extract .      # the catalog must come out unchanged

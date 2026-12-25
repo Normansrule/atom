@@ -13,6 +13,7 @@ copy(path.join(ROOT, "app", "atom.html"), path.join(HERE, "app", "index.html"));
 const packs = path.join(ROOT, "app", "i18n");
 if (fs.existsSync(packs)) for (const f of fs.readdirSync(packs)) if (f.endsWith(".js")) copy(path.join(packs, f), path.join(HERE, "app", "i18n", f));
 copy(path.join(ROOT, "docs", "assets", "fonts", "OFL.txt"), path.join(HERE, "app", "Archivo-OFL.txt"));
+copy(path.join(ROOT, "docs", "assets", "fonts", "STIX-OFL.txt"), path.join(HERE, "app", "STIX-OFL.txt"));
 copy(path.join(ROOT, "LICENSE"), path.join(HERE, "LICENSE.txt"));
 copy(path.join(ROOT, "mac", "icon.png"), path.join(HERE, "icon.png"));            // the window icon
 copy(path.join(ROOT, "mac", "icon.png"), path.join(HERE, "build", "icon.png"));   // the installer and file icons
