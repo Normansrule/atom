@@ -6,7 +6,7 @@
    file always reaches a returning reader. The language files are not in the
    list: the page says which language it is in and only those are kept. */
 var VERSION = "2.4.0";
-var BUILD = "c8b5679c";
+var BUILD = "9b722c01";
 var CACHE = "atom-site-" + VERSION + "-" + BUILD;
 var CORE = [
   "./", "index.html", "404.html", "teachers.html", "handout.html", "manifest.webmanifest",

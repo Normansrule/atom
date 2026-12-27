@@ -926,6 +926,11 @@ await visit("2.5 derivation, still", `${BASE}#lab=math&derive=balmer&line=3`, as
   (await board(page)) && (await dvLine(page)) === 3 ? ok(n, "a link opens the derivation at line 3") : fail(n, "opened at line " + (await dvLine(page)));
   const moving = await page.evaluate(() => { document.querySelector("[data-dv=next]").click(); return document.querySelector(".dv-board").getAnimations({ subtree: true }).length; });
   moving === 0 && (await dvLine(page)) === 4 ? ok(n, "with reduced motion a line simply appears") : fail(n, `${moving} animations with reduced motion`);
+  // on a short window, scrolled to the end, the reason once slid over the live check below it
+  await page.setViewportSize({ width: 1280, height: 720 });
+  const under = await page.evaluate(async () => { document.querySelector(".dv-limit").scrollIntoView(); await new Promise((r) => setTimeout(r, 200)); const box = (e) => e.getBoundingClientRect(), a = box(document.querySelector(".dv-side"));
+    return [...document.querySelectorAll(".dv-try,.dv-check,.dv-limit")].filter((e) => { const b = box(e); return a.right > b.left + 1 && a.left < b.right - 1 && a.bottom > b.top + 1 && a.top < b.bottom - 1; }).map((e) => e.className); });
+  !under.length ? ok(n, "scrolled to the end, the reason covers nothing below it") : fail(n, "the reason covers " + under.join(", "));
 }, { wait: 4000, context: { reducedMotion: "reduce" } });
 
 await visit("2.5 derivation in ar", `${BASE}?lang=ar#lab=math&derive=balmer&line=3`, async (page, n) => {
