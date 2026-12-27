@@ -1171,9 +1171,12 @@ function subNum(n){ return String(n).split("").map(function(c){ return "₀₁�
         else if(k==="prop"||k==="mol"||k==="calc"||k==="id"||k==="view"){ if(/^[a-z0-9_-]{1,24}$/i.test(v)) a[k]=v; }
         else if(k==="goal"){ if(v==="1") a.goal=1; }                                              /* Build: an empty stage and this atom as the goal */
         else if(k==="q"){ if(/^[a-z]:\d{1,3}:\d{1,9}$/.test(v)) a.q=v; }                           /* Predict: one question, by its key */
-        else if(k==="line"){ if(/^(\d{1,2},\d{1,2}|period|group)$/.test(v)) a.line=v; }
+        else if(k==="line"){ if(/^(\d{1,2},\d{1,2}|\d{1,2}|period|group)$/.test(v)) a.line=v; }
+        else if(k==="derive"){ if(/^[a-z0-9-]{1,24}$/.test(v)) a.derive=v; }                       /* The math: a derivation, opened at line=3 */
         else if(k==="chain"){ if(/^[1-4]$/.test(v)) a.chain=+v; } });
       if(a.lab==="build"&&a.z&&a.e==null) a.e=a.z;
+      if(a.lab!=="math") delete a.derive;
+      if(/^\d+$/.test(a.line||"")&&!a.derive) delete a.line;      /* a bare line number means a line of a derivation */
       return {act:a}; }
     return null;
   }
@@ -1313,7 +1316,7 @@ function subNum(n){ return String(n).split("").map(function(c){ return "₀₁�
           else if(bmode==="molecule"){ a.lab="molecule"; if(MOL.m) a.mol=MOL.m.id; if(MX.view) a.view="e"; }
           else if(B.goal){ a.z=B.goal.p; a.a=B.goal.p+B.goal.n; a.e=B.goal.e; a.goal=1; }
           else if(B.p>=1){ a.z=B.p; a.a=B.p+B.n; a.e=B.e; } }
-        else if(cur==="math"){ a.z=mz(); a.step=MA.ch; }
+        else if(cur==="math"){ if(DV.on&&DV.id){ a.derive=DV.id; a.line=DV.line; } else { a.z=mz(); a.step=MA.ch; } }
         else if(cur==="compare"){ if(CMP.a&&CMP.b) a.pair=[CMP.a,CMP.b]; }
         else if(cur==="trends"){ if(TR.p) a.prop=TR.p; if(TR.line==="group") a.line=TR.line; }
         else if(cur==="nuclides"){ if(NU.chain) a.chain=NU.chain.i+1; else if(NU.z>=1){ a.z=NU.z; a.a=NU.z+NU.n; } }
@@ -3333,9 +3336,36 @@ function subNum(n){ return String(n).split("").map(function(c){ return "₀₁�
     }
     function mathGo(i){ MA.ch=Math.max(0,Math.min(MCH.length-1,i)); MA.t0=0; mathRender(true); ev("math:"+MCH[MA.ch].id); addrSoon(); }
     function mathSetZ(z){ if(!z) return; MA.z=z; MA.r=0; MA.sub=""; MA.zr=0; MA.nn=-1; mathRender(true); }
+    /* ---- derivations: the second view of The math. The player and its text are a file of their own on the
+       website, fetched the first time this view opens; in the app they are already here. */
+    var DV={on:false, id:"", line:1, player:null};
+    function deriveEnv(){ return {nf:nf, constants:QM.C, line:function(nu,nl){ return bohrLine(1,nu,nl).w; }, color:function(w){ return PTable.wlColor(w); },
+      calm:function(){ return !!opt.calm; }, print:function(h){ printHTML(h); ev("math:derive:print"); }, moved:function(l){ DV.line=l; addrSoon(); },
+      copy:function(l){ var url=labLink({lab:"math",derive:DV.id,line:l}); copyText(url,null,function(ok){ toast(ok?TT("Link copied: {url}",{url:url}):TT("Could not copy. The link is {url}",{url:url})); }); }}; }
+    function deriveLoad(done){
+      if(window.AtomDerive){ done(true); return; }
+      var me=[].filter.call(D.scripts,function(s){ return /atom-labs\.js/.test(s.src); })[0], base=me?me.src.replace(/atom-labs\.js.*$/,""):"assets/";
+      AtomI18N.need("derive").then(function(){
+        if(!D.querySelector("link[data-derive]")){ var l=D.createElement("link"); l.rel="stylesheet"; l.href=base+"atom-derive.css"; l.setAttribute("data-derive",""); D.head.appendChild(l); }
+        var s=D.createElement("script"); s.src=base+"atom-derive.js"; s.onload=function(){ done(true); }; s.onerror=function(){ s.remove(); done(false); }; D.head.appendChild(s); });
+    }
+    function deriveView(on){
+      var P=pane("math"), h=P.querySelector(".lb-dhost"); DV.on=on;
+      [].forEach.call(P.querySelectorAll("[data-mview]"),function(b){ b.setAttribute("aria-pressed",(b.getAttribute("data-mview")==="derive")===on?"true":"false"); });
+      P.querySelector(".lb-math").hidden=on; h.hidden=!on; addrSoon();
+      if(!on){ if(DV.player) DV.player.stop(); dirty=true; return; }
+      if(DV.player&&DV.player.id===DV.id){ DV.player.go(DV.line); return; }
+      h.setAttribute("aria-busy","true");
+      deriveLoad(function(ok){ h.removeAttribute("aria-busy");
+        if(!ok){ h.textContent=TT("The derivation could not be loaded. Check your connection and try again."); return; }
+        if(!window.AtomDerive.has(DV.id)) { DV.id=window.AtomDerive.list()[0].id; DV.line=1; }
+        if(DV.player) DV.player.stop();
+        DV.player=window.AtomDerive.mount(h,DV.id,DV.line,deriveEnv()); DV.line=DV.player.line(); addrSoon(); });
+    }
+    onShow.push(function(t){ if(t!=="math"&&DV.player) DV.player.stop(); });
     BUILD.math=function(P){
       MA.z=MA.z||Z||1;
-      P.innerHTML=((((elDatalist()))))+"<div class=\"lb-math\">"+"<div class=\"lb-mtop\">"+"<div class=\"lb-mpick\">"+"<span class=\"lb-mtile\" aria-hidden=\"true\"></span>"+"<label class=\"lb-field\">"+((((TT("Element"))+"<input class=\"lb-input\" data-mz list=\""+((dlId))+"\" autocomplete=\"off\" spellcheck=\"false\">")))+"</label>"+"<p class=\"lb-err lb-ferr\" id=\"lbMzErr\" role=\"alert\" hidden>"+"</p>"+"<button type=\"button\" class=\"lb-btn ghost\" data-mfollow hidden title=\""+(((TT("Go back to the element picked in the table"))))+"\">"+(((TT("Follow the table"))))+"</button>"+"<button type=\"button\" class=\"lb-btn ghost\" data-mlink title=\""+(((TT("A link that opens this element at this step"))))+"\">"+(((TT("Copy link"))))+"</button>"+"<button type=\"button\" class=\"lb-btn ghost\" data-msheet title=\""+(((TT("A printable worksheet: the ten questions for this element, with the answer key on its own page"))))+"\">"+(((TT("Worksheet"))))+"</button>"+"</div>"+"<ol class=\"lb-msteps\" aria-label=\""+(((TT("Steps"))))+"\">"+((((MCH.map(function(c,i){ return "<li>"+"<button type=\"button\" data-mch=\""+(((((i)))))+"\" data-kind=\""+(((((c.kind.toLowerCase())))))+"\"><b>"+((((((i+1))))))+"</b> <span>"+(((((esc(c.short))))))+"</span>"+"</button>"+"</li>"; }).join('')))))+"</ol>"+"</div>"+"<div class=\"lb-cols lb-mcols\">"+"<div class=\"lb-mleft\">"+"<div class=\"lb-stagewrap lb-mstage\">"+"<canvas class=\"lb-cv\" data-c=\"math\" role=\"img\" aria-label=\"\">"+"</canvas>"+"</div>"+"<div class=\"lb-mctl\">"+"</div>"+"</div>"+"<div class=\"lb-mright\">"+"<p class=\"lb-mkind\">"+"</p>"+"<p class=\"lb-mion\" hidden>"+"</p>"+"<h3 class=\"lb-mtitle\">"+"</h3>"+"<p class=\"lb-mq\">"+"</p>"+"<p class=\"lb-say lb-midea\">"+"</p>"+"<h4 class=\"lb-h\">"+(((TT("The math, with <span class=\"lb-mzname\"></span>'s numbers"))))+"</h4>"+"<ol class=\"lb-meqs\">"+"</ol>"+"<dl class=\"lb-facts lb-mfacts\">"+"</dl>"+"<section class=\"lb-mcheck\" aria-label=\""+(((TT("Try it"))))+"\">"+"<h4 class=\"lb-h\">"+(((TT("Try it"))))+"</h4>"+"<p class=\"lb-mcq\" id=\"lbMcq\">"+"</p>"+"<form class=\"lb-qform lb-mform\">"+"<input class=\"lb-input\" type=\"number\" step=\"any\" inputmode=\"decimal\" data-mans aria-label=\""+(((TT("Your answer"))))+"\" aria-describedby=\"lbMcq lbMfb\"><span class=\"lb-munit\"></span>"+"<button type=\"submit\" class=\"lb-btn go\">"+(((TT("Check"))))+"</button>"+"<button type=\"button\" class=\"lb-btn ghost\" data-mshow>"+(((TT("Show me"))))+"</button>"+"</form>"+"<p class=\"lb-mfb\" id=\"lbMfb\" aria-live=\"polite\">"+"</p>"+"</section>"+"<p class=\"lb-note lb-mlimit\">"+"</p>"+"<div class=\"lb-row lb-mnav\">"+"<button type=\"button\" class=\"lb-btn\" data-mnav=\"-1\">"+(((TT("Previous step"))))+"</button>"+"<button type=\"button\" class=\"lb-btn go\" data-mnav=\"1\">"+(((TT("Next"))))+"</button>"+"</div>"+"</div>"+"</div>"+"</div>";
+      P.innerHTML="<div class=\"lb-subtabs\" role=\"group\" aria-label=\""+TT("The math")+"\">"+"<button type=\"button\" data-mview=\"steps\" aria-pressed=\"true\">"+TT("Ten steps")+"</button>"+"<button type=\"button\" data-mview=\"derive\" aria-pressed=\"false\">"+TT("Derivations")+"</button>"+"</div>"+"<div class=\"lb-dhost\" hidden></div>"+((((elDatalist()))))+"<div class=\"lb-math\">"+"<div class=\"lb-mtop\">"+"<div class=\"lb-mpick\">"+"<span class=\"lb-mtile\" aria-hidden=\"true\"></span>"+"<label class=\"lb-field\">"+((((TT("Element"))+"<input class=\"lb-input\" data-mz list=\""+((dlId))+"\" autocomplete=\"off\" spellcheck=\"false\">")))+"</label>"+"<p class=\"lb-err lb-ferr\" id=\"lbMzErr\" role=\"alert\" hidden>"+"</p>"+"<button type=\"button\" class=\"lb-btn ghost\" data-mfollow hidden title=\""+(((TT("Go back to the element picked in the table"))))+"\">"+(((TT("Follow the table"))))+"</button>"+"<button type=\"button\" class=\"lb-btn ghost\" data-mlink title=\""+(((TT("A link that opens this element at this step"))))+"\">"+(((TT("Copy link"))))+"</button>"+"<button type=\"button\" class=\"lb-btn ghost\" data-msheet title=\""+(((TT("A printable worksheet: the ten questions for this element, with the answer key on its own page"))))+"\">"+(((TT("Worksheet"))))+"</button>"+"</div>"+"<ol class=\"lb-msteps\" aria-label=\""+(((TT("Steps"))))+"\">"+((((MCH.map(function(c,i){ return "<li>"+"<button type=\"button\" data-mch=\""+(((((i)))))+"\" data-kind=\""+(((((c.kind.toLowerCase())))))+"\"><b>"+((((((i+1))))))+"</b> <span>"+(((((esc(c.short))))))+"</span>"+"</button>"+"</li>"; }).join('')))))+"</ol>"+"</div>"+"<div class=\"lb-cols lb-mcols\">"+"<div class=\"lb-mleft\">"+"<div class=\"lb-stagewrap lb-mstage\">"+"<canvas class=\"lb-cv\" data-c=\"math\" role=\"img\" aria-label=\"\">"+"</canvas>"+"</div>"+"<div class=\"lb-mctl\">"+"</div>"+"</div>"+"<div class=\"lb-mright\">"+"<p class=\"lb-mkind\">"+"</p>"+"<p class=\"lb-mion\" hidden>"+"</p>"+"<h3 class=\"lb-mtitle\">"+"</h3>"+"<p class=\"lb-mq\">"+"</p>"+"<p class=\"lb-say lb-midea\">"+"</p>"+"<h4 class=\"lb-h\">"+(((TT("The math, with <span class=\"lb-mzname\"></span>'s numbers"))))+"</h4>"+"<ol class=\"lb-meqs\">"+"</ol>"+"<dl class=\"lb-facts lb-mfacts\">"+"</dl>"+"<section class=\"lb-mcheck\" aria-label=\""+(((TT("Try it"))))+"\">"+"<h4 class=\"lb-h\">"+(((TT("Try it"))))+"</h4>"+"<p class=\"lb-mcq\" id=\"lbMcq\">"+"</p>"+"<form class=\"lb-qform lb-mform\">"+"<input class=\"lb-input\" type=\"number\" step=\"any\" inputmode=\"decimal\" data-mans aria-label=\""+(((TT("Your answer"))))+"\" aria-describedby=\"lbMcq lbMfb\"><span class=\"lb-munit\"></span>"+"<button type=\"submit\" class=\"lb-btn go\">"+(((TT("Check"))))+"</button>"+"<button type=\"button\" class=\"lb-btn ghost\" data-mshow>"+(((TT("Show me"))))+"</button>"+"</form>"+"<p class=\"lb-mfb\" id=\"lbMfb\" aria-live=\"polite\">"+"</p>"+"</section>"+"<p class=\"lb-note lb-mlimit\">"+"</p>"+"<div class=\"lb-row lb-mnav\">"+"<button type=\"button\" class=\"lb-btn\" data-mnav=\"-1\">"+(((TT("Previous step"))))+"</button>"+"<button type=\"button\" class=\"lb-btn go\" data-mnav=\"1\">"+(((TT("Next"))))+"</button>"+"</div>"+"</div>"+"</div>"+"</div>";
       var zi=P.querySelector("[data-mz]");
       var ze=P.querySelector("#lbMzErr");
       function zErr(on){ ze.hidden=!on; ze.textContent=on?noElement(zi.value):""; if(on){ zi.setAttribute("aria-invalid","true"); zi.setAttribute("aria-describedby","lbMzErr"); } else { zi.removeAttribute("aria-invalid"); zi.removeAttribute("aria-describedby"); } }
@@ -3354,6 +3384,7 @@ function subNum(n){ return String(n).split("").map(function(c){ return "₀₁�
       P.addEventListener("click",function(e){
         var c=e.target.closest("[data-mch]"), nv=e.target.closest("[data-mnav]"), x=e.target.closest("[data-mx]"), w=e.target.closest("[data-mw]"), o3=e.target.closest("[data-mo3]"), sb=e.target.closest("[data-msub]"), sh=e.target.closest("[data-mshow]"),
           lk=e.target.closest("[data-mlink]"), fo=e.target.closest("[data-mfollow]");
+        var mv=e.target.closest("[data-mview]"); if(mv){ deriveView(mv.getAttribute("data-mview")==="derive"); return; }
         if(c){ mathGo(+c.getAttribute("data-mch")); return; }
         if(lk){ var url=labLink({lab:"math",z:mz(),step:MA.ch}); copyText(url,null,function(ok){ toast(ok?TT("Link copied: {url}",{url:url}):TT("Could not copy. The link is {url}",{url:url})); }); ev("math:link"); return; }
         if(e.target.closest("[data-msheet]")){ printHTML(mathSheetHTML()); ev("math:sheet"); return; }
@@ -4230,7 +4261,8 @@ function subNum(n){ return String(n).split("").map(function(c){ return "₀₁�
       if(t==="trends"&&(a.prop||a.line)){ if(TPROPS[a.prop]) TR.p=a.prop; if(a.line==="period"||a.line==="group") TR.line=a.line; show("trends"); var sel=pane("trends").querySelector("[data-tp]"); if(sel) sel.value=TR.p; renderTrends(); return; }
       if(t==="nuclides"&&a.chain){ if(!(NU.chain&&NU.chain.i===a.chain-1)) api.chain(a.chain-1); else show("nuclides"); return; }
       if(t==="nuclides"&&a.z!=null){ show("nuclides"); nuSet(a.z,(a.a||(a.z?commonA(a.z):1))-a.z); return; }
-      if(t==="math"){ if(a.z){ MA.follow=false; MA.z=a.z; } show("math"); if(a.step!=null){ MA.ch=a.step; } if(built.math) mathRender(true); else MA.pending=true; return; }
+      if(t==="math"&&a.derive){ DV.id=a.derive; DV.line=+a.line||1; DV.on=true; show("math"); deriveView(true); return; }
+      if(t==="math"){ DV.on=false; if(built.math) deriveView(false); if(a.z){ MA.follow=false; MA.z=a.z; } show("math"); if(a.step!=null){ MA.ch=a.step; } if(built.math) mathRender(true); else MA.pending=true; return; }
       if(t==="pes"){ if(a.z){ PE.follow=false; PE.z=a.z; PE.guess=null; } show("pes"); if(built.pes) REFRESH.pes(); return; }
       if(t==="molecule"){ show("build"); setBMode("molecule"); if(a.mol){ var mb=pane("build").querySelector('[data-mp="'+a.mol+'"]'); if(mb) mb.click(); } molView(a.view==="e"); return; }
       show(t);
@@ -4422,6 +4454,8 @@ function selfTest(){
       try{ if(had) localStorage.setItem(K,keep); else localStorage.removeItem(K); window.dispatchEvent(new StorageEvent("storage",{key:K})); }catch(e){}
       t("progress: a file with bad entries is merged without them and nothing throws; the turn-in code is A4 and reads back with five lessons and The math", bad.length===0, bad.join("; ")); })();
     var lq=fromHash("#lab=predict&z=26&q=w:26:0"), lg=fromHash("#lab=build&z=26&a=56&goal=1"), lz=fromHash("#lab=math&z=%E0%A4%A"), lp=fromHash("#lab=calc&calc=decay&preset=6-14");
+    var l5=fromHash("#lab=math&derive=balmer&line=3"), l6=fromHash("#lab=trends&line=3&derive=balmer"), l7=labLink({lab:"math",derive:"balmer",line:3});
+    t("links: a derivation opens at its line, and a line number alone means nothing elsewhere", l5.act.derive==="balmer"&&l5.act.line==="3"&&l6.act.line==null&&l6.act.derive==null&&/#lab=math&derive=balmer&line=3$/.test(l7), l7);
     t("links: a question, a goal, and a preset read back; a broken escape is dropped without an error", lq&&lq.act.q==="w:26:0"&&!!makeQ(lq.act.q)&&lg&&lg.act.goal===1&&lg.act.a===56&&lz&&lz.act.lab==="math"&&lz.act.z==null&&lp&&lp.act.preset==="6,14"&&/preset=6-14/.test(labLink(lp.act)), JSON.stringify([lq,lg,lz,lp]));
     t("links: the link The math copies reads back as the same element and step", (function(){ var u=labLink({lab:"math",z:26,step:3}), h=u.slice(u.indexOf("#")), r=fromHash(h); return r&&r.act.z===26&&r.act.step===3; })(), labLink({lab:"math",z:26,step:3}));
     /* 2.2 */
@@ -4506,7 +4540,7 @@ function selfTest(){
   /* i18n:on */
 
   return {mount:mount, progress:Progress, search:search, nuclide:nuclide, parseFormula:parseFormula, zOf:zOf, sound:Sound, cardActions:cardActions, selfTest:selfTest, upnext:upNext,
-    fromHash:fromHash, challengeParse:challengeParse, challengeKeys:challengeKeys, makeQ:makeQ,
+    hydrogenLine:function(nu,nl){ return bohrLine(1,nu,nl).w; }, fromHash:fromHash, challengeParse:challengeParse, challengeKeys:challengeKeys, makeQ:makeQ,
     /* Slater's estimate of the energy to remove the outer electron beside the measured one, for checks and for anyone curious */
     slaterIE:function(z){ var ie0=IE1[z-1], ob=outerSub(z), sp=slaterParts(z,ob[0],ob[1]); return {l:ob[1], est:MK.Ry*Math.pow(sp.Zeff/(NSTAR[ob[0]]||ob[0]),2), measured:ie0||null}; }, qtypes:QTYPES, newKey:newKey};
 })();

@@ -8,6 +8,17 @@ Licensed under the SIL Open Font License, Version 1.1. The full license is in
 [`docs/assets/fonts/OFL.txt`](docs/assets/fonts/OFL.txt), embedded in `app/atom.html`
 beside the font, and shipped inside the Mac app as `Archivo-OFL.txt`.
 
+**STIX Two Math**, by the STIX Fonts Project Authors, cut down to the characters the derivations use
+(`scripts/build-math-font.py`). Copyright 2001-2021 The STIX Fonts Project Authors
+(https://github.com/stipub/stixfonts). Licensed under the SIL Open Font License, Version 1.1. The full
+license is in [`docs/assets/fonts/STIX-OFL.txt`](docs/assets/fonts/STIX-OFL.txt), and every desktop and
+Mac app carries it as `STIX-OFL.txt`.
+
+## Build tools
+
+The equations in the derivations are written in TeX and turned into MathML by **KaTeX** (MIT License,
+https://katex.org) when the app is built. KaTeX itself is not in the app or on the website.
+
 ## Desktop runtime (Windows and Linux)
 
 The Windows and Linux apps are built with **Electron** (MIT License, https://www.electronjs.org), which includes **Chromium** and its third-party components under their own licenses. Every packaged app carries those licenses beside the program as `LICENSE.electron.txt` and `LICENSES.chromium.html`. The Mac app uses the WebKit that comes with macOS.

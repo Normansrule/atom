@@ -2220,6 +2220,13 @@
 "n": 1,
 "slice": "labs"
 },
+"A photon's energy is Planck's constant times the speed of light, divided by its wavelength. So a bigger fall means a shorter wavelength.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "A positive ion gives up its outermost electrons first, so a transition metal loses its 4s electrons before any 3d ones.": {
 "in": [
 "app"
@@ -3865,6 +3872,13 @@
 "n": 2,
 "slice": "site"
 },
+"Back": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Back at the edge of the atom, {n} meters across.": {
 "in": [
 "deep.js"
@@ -4390,7 +4404,7 @@
 "app",
 "site"
 ],
-"n": 2,
+"n": 3,
 "slice": "site"
 },
 "Bohrium's oxychloride was studied in 2000 using only a handful of atoms, showing it behaves like a group 7 element alongside rhenium.": {
@@ -4532,6 +4546,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Both terms contain the same three constants, so take them outside the brackets. The lower level now comes first, which keeps the bracket positive.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Both {SEL} and {N} are <b>magic numbers</b>, closed nuclear shells, so this nucleus is doubly magic.": {
 "in": [
@@ -5909,6 +5930,13 @@
 "n": 1,
 "slice": "site"
 },
+"Choose n₁ = 2, so its square is 4. Falls that end on level 2 make the Balmer lines. The first four, from n₂ = 3, 4, 5, and 6, are the ones an eye can see.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Chromite (FeCr2O4), which forms layered seams in large mafic intrusions — the Bushveld Complex in South Africa is the world's dominant deposit — and podiform bodies in ophiolites.": {
 "in": [
 "app"
@@ -6371,7 +6399,7 @@
 "in": [
 "app"
 ],
-"n": 2,
+"n": 3,
 "slice": "labs"
 },
 "Copy my turn-in code": {
@@ -6428,7 +6456,7 @@
 "in": [
 "app"
 ],
-"n": 1,
+"n": 2,
 "slice": "labs"
 },
 "Could radium-containing molecules reveal an electric dipole moment that helps explain why the universe holds more matter than antimatter?": {
@@ -6676,6 +6704,13 @@
 "n": 1,
 "slice": "app"
 },
+"Derivations": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Despite the extra shell, {el}'s atoms are about the same size: the 14 lanthanides before it pull the shells in, the lanthanide contraction.": {
 "in": [
 "app"
@@ -6802,6 +6837,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Divide both sides by hc. Planck's constant and the speed of light cancel, and what is left is the Rydberg formula.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Do protons last forever?": {
 "in": [
@@ -7548,6 +7590,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Energy is conserved. When the electron falls from level n₂ to a lower level n₁, a photon carries the difference away.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Energy of the bond": {
 "in": [
@@ -11244,7 +11293,7 @@
 "app",
 "site"
 ],
-"n": 2,
+"n": 3,
 "slice": "site"
 },
 "Krypton is a cheaper substitute for xenon in electric Hall thrusters and fueled early Starlink satellites; krypton-81 dates ancient groundwater and glacial ice up to about 2 million years old.": {
@@ -11674,8 +11723,15 @@
 "in": [
 "app"
 ],
-"n": 1,
-"slice": "app"
+"n": 3,
+"slice": "derive"
+},
+"Line {i} of {n}": {
+"in": [
+"app"
+],
+"n": 2,
+"slice": "derive"
 },
 "Linear": {
 "in": [
@@ -11702,7 +11758,7 @@
 "in": [
 "app"
 ],
-"n": 1,
+"n": 2,
 "slice": "labs"
 },
 "Link to share": {
@@ -11837,6 +11893,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Live check": {
+"in": [
+"app"
+],
+"n": 3,
+"slice": "derive"
 },
 "Loading the labs…": {
 "in": [
@@ -12470,7 +12533,7 @@
 "app",
 "site"
 ],
-"n": 3,
+"n": 4,
 "slice": "site"
 },
 "Measured (AME2020): {nf} MeV.": {
@@ -12851,7 +12914,7 @@
 "app",
 "site"
 ],
-"n": 2,
+"n": 3,
 "slice": "site"
 },
 "Molar mass": {
@@ -13342,7 +13405,7 @@
 "in": [
 "app"
 ],
-"n": 1,
+"n": 2,
 "slice": "labs"
 },
 "Next question": {
@@ -15013,7 +15076,7 @@
 "in": [
 "app"
 ],
-"n": 4,
+"n": 5,
 "slice": "site"
 },
 "Pause motion": {
@@ -15392,7 +15455,7 @@
 "in": [
 "app"
 ],
-"n": 4,
+"n": 5,
 "slice": "site"
 },
 "Play again": {
@@ -15640,6 +15703,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Print": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Print my progress": {
 "in": [
@@ -15893,6 +15963,20 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Put line 1 in for both levels. Taking away a negative energy is the same as adding it, so the second term turns positive.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"Put the bracket over one denominator, then turn both sides over. Put a whole number in for n₂ and a wavelength comes out.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Put the orbit four times farther out. What speed keeps it circling, in km/s?": {
 "in": [
@@ -16718,6 +16802,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Rydberg constant for hydrogen": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "S is the overlap integral. The sign of &psi; (the two phase colors) is exactly what decides whether the two clouds reinforce into a bond or cancel into a node.": {
 "in": [
@@ -17607,7 +17698,7 @@
 "app",
 "site"
 ],
-"n": 5,
+"n": 7,
 "slice": "site"
 },
 "South Africa (about 40%), Kazakhstan, Turkey, India, Finland.": {
@@ -17840,6 +17931,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Start from Bohr's result. The electron in a hydrogen atom can have only these energies, one for each whole number n. The minus sign means the electron is held by the nucleus. Here h is Planck's constant and c is the speed of light.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Start it": {
 "in": [
@@ -18426,6 +18524,13 @@
 "n": 1,
 "slice": "site"
 },
+"Ten steps": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "Ten steps from the outside of the atom in. Each question uses the step's equation and the numbers given; work it on paper, then check it in Atom at {esc}.": {
 "in": [
 "app"
@@ -18783,6 +18888,13 @@
 "n": 1,
 "slice": "site"
 },
+"The Balmer lines": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "The Bangladesh groundwater crisis is described by the WHO as the largest mass poisoning of a population in history — and it was caused by well-intentioned tube wells drilled to escape surface-water pathogens.": {
 "in": [
 "app"
@@ -18810,6 +18922,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"The Calculate lab": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "The Coulomb-like term dominates up close; the linear &sigma;r term &mdash; the flux-tube tension &mdash; takes over far out and never lets go. Pull hard enough and the string snaps into new hadrons rather than freeing a quark.": {
 "in": [
@@ -19274,6 +19393,20 @@
 "n": 1,
 "slice": "site"
 },
+"The derivation and the measurements never differ by more than {d} nanometers.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"The derivation could not be loaded. Check your connection and try again.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "labs"
+},
 "The drawing is the field's energy, the shape physicists call the Mexican hat. At the middle the field is zero, but that is a hilltop, and nature settles at the bottom. The bottom is a ring where the field is not zero, so even empty space holds some Higgs field.": {
 "in": [
 "app"
@@ -19364,6 +19497,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"The equations. Press Space to play, the arrow keys to step, Home and End for the first and last line.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "The estimate is not far above the photon's energy, and Slater's rule runs high for inner shells, so a real instrument may still free them.": {
 "in": [
@@ -19657,7 +19797,7 @@
 "app",
 "site"
 ],
-"n": 5,
+"n": 6,
 "slice": "site"
 },
 "The math, step 1 and step 9 · Predict, \"Common mistakes\" · NGSS HS-PS1-1 (core idea PS1.A)": {
@@ -20517,12 +20657,33 @@
 "n": 1,
 "slice": "labs"
 },
+"This check failed: the numbers do not agree. Please report it.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "This crowd of red and orange lines is the color of a neon sign.": {
 "in": [
 "site.js"
 ],
 "n": 1,
 "slice": "site"
+},
+"This derivation": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"This derivation treats the electron as a simple charge circling a heavy nucleus. It leaves out the electron's spin, relativity, and the Lamb shift, so its wavelengths differ from the measured ones by a few thousandths of a nanometer.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "This is each element at 25 °C. Where the key says not known, too few atoms have ever been made to see what the element is like.": {
 "in": [
@@ -21741,6 +21902,13 @@
 "n": 1,
 "slice": "app"
 },
+"Wavelengths in a vacuum, in nanometers, calculated as this opened. Measured values come from the National Institute of Standards and Technology (NIST).": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Waves around the loop": {
 "in": [
 "app"
@@ -21925,12 +22093,26 @@
 "n": 1,
 "slice": "labs"
 },
+"What the letters mean": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "What the particles are": {
 "in": [
 "app"
 ],
 "n": 1,
 "slice": "labs"
+},
+"What this leaves out": {
+"in": [
+"app"
+],
+"n": 2,
+"slice": "derive"
 },
 "What to build": {
 "in": [
@@ -22248,6 +22430,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Why does glowing hydrogen give off only certain colors?": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Why does magic-angle twisted graphene superconduct, and is its mechanism related to the one in copper-oxide superconductors?": {
 "in": [
@@ -24248,6 +24437,13 @@
 "n": 1,
 "slice": "site"
 },
+"energy of the photon": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "energy put into the string": {
 "in": [
 "app"
@@ -25651,6 +25847,20 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"number of the level it falls to": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"number of the level the electron leaves": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "of californium-249 needed for the target": {
 "in": [
@@ -27543,6 +27753,13 @@
 ],
 "n": 3,
 "slice": "site"
+},
+"wavelength of the light": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "weaker at high Q": {
 "in": [

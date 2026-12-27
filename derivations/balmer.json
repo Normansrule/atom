@@ -1,0 +1,49 @@
+{
+  "id": "balmer",
+  "title": "The Balmer lines",
+  "question": "Why does glowing hydrogen give off only certain colors?",
+  "symbols": {
+    "Eg": {"tex": "E_\\gamma", "name": "energy of the photon", "color": "bench"},
+    "lam": {"tex": "\\lambda", "name": "wavelength of the light", "color": "math"},
+    "RH": {"tex": "R_{\\mathrm{H}}", "name": "Rydberg constant for hydrogen", "color": "hear"},
+    "n2": {"tex": "n_2", "name": "number of the level the electron leaves", "color": "p"},
+    "n1": {"tex": "n_1", "name": "number of the level it falls to", "color": "e"}
+  },
+  "lines": [
+    {
+      "tex": "E_n = -\\frac{hc\\,\\sym{RH}}{n^2}",
+      "why": "Start from Bohr's result. The electron in a hydrogen atom can have only these energies, one for each whole number n. The minus sign means the electron is held by the nucleus. Here h is Planck's constant and c is the speed of light."
+    },
+    {
+      "tex": "\\sym{Eg} = E_{\\sym{n2}} - E_{\\sym{n1}}",
+      "why": "Energy is conserved. When the electron falls from level n₂ to a lower level n₁, a photon carries the difference away."
+    },
+    {
+      "tex": "\\frac{hc}{\\sym{lam}} = E_{\\sym{n2}} - E_{\\sym{n1}}",
+      "why": "A photon's energy is Planck's constant times the speed of light, divided by its wavelength. So a bigger fall means a shorter wavelength."
+    },
+    {
+      "tex": "\\frac{hc}{\\sym{lam}} = -\\frac{hc\\,\\sym{RH}}{\\sym{n2}^2} + \\frac{hc\\,\\sym{RH}}{\\sym{n1}^2}",
+      "why": "Put line 1 in for both levels. Taking away a negative energy is the same as adding it, so the second term turns positive."
+    },
+    {
+      "tex": "\\frac{hc}{\\sym{lam}} = hc\\,\\sym{RH}\\left(\\frac{1}{\\sym{n1}^2} - \\frac{1}{\\sym{n2}^2}\\right)",
+      "why": "Both terms contain the same three constants, so take them outside the brackets. The lower level now comes first, which keeps the bracket positive."
+    },
+    {
+      "tex": "\\frac{1}{\\sym{lam}} = \\sym{RH}\\left(\\frac{1}{\\sym{n1}^2} - \\frac{1}{\\sym{n2}^2}\\right)",
+      "why": "Divide both sides by hc. Planck's constant and the speed of light cancel, and what is left is the Rydberg formula."
+    },
+    {
+      "tex": "\\frac{1}{\\sym{lam}} = \\sym{RH}\\left(\\frac{1}{4} - \\frac{1}{\\sym{n2}^2}\\right)",
+      "why": "Choose n₁ = 2, so its square is 4. Falls that end on level 2 make the Balmer lines. The first four, from n₂ = 3, 4, 5, and 6, are the ones an eye can see."
+    },
+    {
+      "tex": "\\sym{lam} = \\frac{1}{\\sym{RH}}\\,\\frac{4\\,\\sym{n2}^2}{\\sym{n2}^2 - 4}",
+      "why": "Put the bracket over one denominator, then turn both sides over. Put a whole number in for n₂ and a wavelength comes out."
+    }
+  ],
+  "check": "balmer",
+  "limit": "This derivation treats the electron as a simple charge circling a heavy nucleus. It leaves out the electron's spin, relativity, and the Lamb shift, so its wavelengths differ from the measured ones by a few thousandths of a nanometer.",
+  "sources": ["bohr1913", "nistAsd", "codata2022"]
+}
