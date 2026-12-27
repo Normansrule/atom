@@ -23,7 +23,7 @@
 .dv-board .dk{will-change:transform}
 /* one line of a derivation in several rows: browsers center every cell, whatever columnalign says */
 .dv [columnalign="left"] mtd,.dv-paper [columnalign="left"] mtd{text-align:-webkit-left;text-align:left;padding-inline:0}
-.dv-side{display:grid;gap:12px;position:sticky;top:16px}
+.dv-side{display:grid;gap:12px}
 .dv-count{font-size:var(--fs-ui,14px);color:var(--ink2);font-variant-numeric:tabular-nums;margin:0}
 .dv-why{font-size:var(--fs-h2,19px);line-height:1.5;margin:0;min-height:9em}
 .dv-ctl{display:flex;flex-wrap:wrap;gap:8px}
@@ -54,7 +54,6 @@
   .dv-pick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px} .dv-pick .lb-btn{flex:none;min-height:44px}
   .dv-board li{min-height:82px;padding:6px 12px}
   .dv-board li:not(.now):not(.last){display:none}
-  .dv-side{position:static}
   .dv-why{font-size:var(--fs-body,15.5px);min-height:10.5em}
 }
 @media print{
