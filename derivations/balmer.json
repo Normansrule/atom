@@ -1,13 +1,34 @@
 {
   "id": "balmer",
+  "order": 2,
   "title": "The Balmer lines",
   "question": "Why does glowing hydrogen give off only certain colors?",
   "symbols": {
-    "Eg": {"tex": "E_\\gamma", "name": "energy of the photon", "color": "bench"},
-    "lam": {"tex": "\\lambda", "name": "wavelength of the light", "color": "math"},
-    "RH": {"tex": "R_{\\mathrm{H}}", "name": "Rydberg constant for hydrogen", "color": "hear"},
-    "n2": {"tex": "n_2", "name": "number of the level the electron leaves", "color": "p"},
-    "n1": {"tex": "n_1", "name": "number of the level it falls to", "color": "e"}
+    "Eg": {
+      "tex": "E_\\gamma",
+      "name": "energy of the photon",
+      "color": "bench"
+    },
+    "lam": {
+      "tex": "\\lambda",
+      "name": "wavelength of the light",
+      "color": "math"
+    },
+    "RH": {
+      "tex": "R_{\\mathrm{H}}",
+      "name": "Rydberg constant for hydrogen",
+      "color": "hear"
+    },
+    "n2": {
+      "tex": "n_2",
+      "name": "number of the level the electron leaves",
+      "color": "p"
+    },
+    "n1": {
+      "tex": "n_1",
+      "name": "number of the level it falls to",
+      "color": "e"
+    }
   },
   "lines": [
     {
@@ -45,5 +66,9 @@
   ],
   "check": "balmer",
   "limit": "This derivation treats the electron as a simple charge circling a heavy nucleus. It leaves out the electron's spin, relativity, and the Lamb shift, so its wavelengths differ from the measured ones by a few thousandths of a nanometer.",
-  "sources": ["bohr1913", "nistAsd", "codata2022"]
+  "sources": [
+    "bohr1913",
+    "nistAsd",
+    "codata2022"
+  ]
 }

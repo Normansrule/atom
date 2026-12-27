@@ -43,7 +43,7 @@ export function texToMathML(tex, symbols) {
   m = m.replace(/(<mo[^>]*>(?:[=≠≈≤≥(]|&lt;|&gt;)<\/mo>)<mo>([−+±])<\/mo>/g, '$1<mo form="prefix">$2</mo>');
   for (const t of m.matchAll(/<\/?([a-zA-Z]+)([^>]*)>/g)) {
     if (!TAGS.has(t[1])) throw new Error(`<${t[1]}> came out of ${tex}, and only plain MathML may ship`);
-    if (/style=|mathcolor|href/.test(t[2])) throw new Error(`an attribute that may not ship came out of ${tex}:${t[2]}`);
+    if (/\bstyle=|mathcolor|href/.test(t[2])) throw new Error(`an attribute that may not ship came out of ${tex}:${t[2]}`);
   }
   return m;
 }

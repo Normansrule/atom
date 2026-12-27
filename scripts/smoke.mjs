@@ -887,6 +887,7 @@ await visit("2.5 derivation", `${BASE}#lab=math`, async (page, n) => {
   (await board(page)) ? ok(n, "the player opens from The math") : fail(n, "the player did not open");
   const font = await until(page, () => document.fonts.check('20px "Atom Math"') && [...document.fonts].some((f) => /Atom Math/.test(f.family) && f.status === "loaded"), null, 10000);
   font ? ok(n, "the equations are in the math font that ships") : fail(n, "the math font did not load");
+  await press(page, "[data-pick=balmer]"); await board(page);
   await page.focus(".dv-board"); const seen = [];
   for (const k of ["ArrowRight", "ArrowDown", "End", "ArrowRight", "ArrowLeft", "Home", "ArrowUp"]) { await page.keyboard.press(k); seen.push(await dvLine(page)); }
   seen.join() === "2,3,8,8,7,1,1" ? ok(n, "arrows step, Home and End jump, and the ends hold") : fail(n, "keys went to lines " + seen.join());
@@ -903,7 +904,7 @@ await visit("2.5 derivation", `${BASE}#lab=math`, async (page, n) => {
   const chk = await page.evaluate(() => ({ rows: [...document.querySelectorAll(".dv-tw tbody tr")].map((r) => r.textContent.replace(/\s+/g, " ")), ok: !!document.querySelector(".dv-check .dv-ok") }));
   chk.ok && chk.rows.length === 4 && /656\.470656\.470656\.463/.test(chk.rows[0]) ? ok(n, "the live check shows four lines, derived, calculated, and measured") : fail(n, "live check: " + JSON.stringify(chk));
   // the check has teeth: with a constant wrong by one part in a thousand it fails, and it is put back
-  const teeth = await page.evaluate(() => { const env = { constants: QM.C, line: (a, b) => AtomLabs.hydrogenLine(a, b) }, good = AtomDerive.selfTest(env).every((r) => r[1]); const bad = AtomDerive.selfTest({ constants: { ...QM.C, Rinf: QM.C.Rinf * 1.001 }, line: env.line }).every((r) => r[1]); return [good, bad]; });
+  const teeth = await page.evaluate(() => { const env = { constants: QM.C, ie: AtomLabs.ieOf, line: (a, b) => AtomLabs.hydrogenLine(a, b) }, good = AtomDerive.selfTest(env).every((r) => r[1]); const bad = AtomDerive.selfTest({ constants: { ...QM.C, Rinf: QM.C.Rinf * 1.001 }, ie: env.ie, line: env.line }).every((r) => r[1]); return [good, bad]; });
   teeth.join() === "true,false" ? ok(n, "the self-test passes, and fails when a constant is wrong") : fail(n, "self-test right and wrong: " + teeth.join());
   await page.evaluate(() => { window.print = () => { window.__printed = true; }; }); await press(page, "[data-dv=print]"); await until(page, () => window.__printed, null, 4000);
   await page.emulateMedia({ media: "print" });
@@ -948,18 +949,35 @@ await visit("2.5 app derivation", `${BASE}app/#lab=math&derive=balmer&line=8`, a
   await page.focus(".dv-board"); await page.keyboard.press("Space"); (await dvLine(page)) === 1 ? ok(n, "play from the last line starts again") : fail(n, "Space on the last line went to " + (await dvLine(page)));
 }, { wait: 6000 });
 
+// 2.5, P2: five derivations to choose from, and the cards that lead to them
+for (const app of ["", "app/"]) await visit(`2.5 choosing a derivation${app && ", app"}`, `${BASE}${app}#lab=math&derive=hydrogen&line=2`, async (page, n) => {
+  await board(page); const seen = [];
+  for (const id of await page.evaluate(() => [...document.querySelectorAll("[data-pick]")].map((b) => b.dataset.pick))) {
+    await press(page, `[data-pick=${id}]`); await board(page);
+    seen.push(await page.evaluate((id) => { const r = document.querySelector(".dv-side input"), b = document.querySelector(".dv-board"), on = [...document.querySelectorAll("[data-pick][aria-pressed=true]")].map((x) => x.dataset.pick).join(), li = [...b.querySelectorAll("li")], B = b.getBoundingClientRect(); let out = 0;
+      li.forEach((x, i) => { r.value = i + 1; r.dispatchEvent(new Event("input", { bubbles: true })); const y = x.getBoundingClientRect(); if (y.top < B.top - 1 || y.bottom > B.bottom + 1) out++; });
+      return { id, on, hash: location.hash, focus: document.activeElement.dataset.pick, ok: !!document.querySelector(".dv-check .dv-ok"), rows: document.querySelectorAll(".dv-tw tbody tr").length, out, wide: b.scrollWidth - b.clientWidth }; }, id));
+  }
+  const bad = seen.filter((x) => x.on !== x.id || x.focus !== x.id || !x.ok || x.rows < 4 || x.out || x.wide > 0);
+  seen.length === 5 && !bad.length ? ok(n, "each of the five opens, keeps the focus on its name, passes its live check, and shows every line inside its board") : fail(n, JSON.stringify(bad.length ? bad : seen));
+  const card = await page.evaluate(() => [1, 24, 17].map((z) => /derive=(\w+)/.exec(AtomLabs.cardActions(z))?.[1]).join());
+  card === "hydrogen,filling,slater" ? ok(n, "the cards of hydrogen, chromium, and chlorine lead to their own derivations") : fail(n, "cards lead to " + card);
+  await page.evaluate(() => { const a = document.createElement("div"); a.innerHTML = AtomLabs.cardActions(24); document.body.append(a); a.querySelector("a").click(); a.remove(); });
+  (await until(page, () => document.querySelector("[data-pick=filling]")?.getAttribute("aria-pressed") === "true", null, 8000)) ? ok(n, "a card's link opens it") : fail(n, "the card's link did not open the filling order");
+}, { wait: 4000 });
+
 // what a derivation looks like, in both themes, against the pictures in scripts/shots. Chromium only: each engine smooths
 // letters its own way. SMOKE_SHOTS=write takes new ones; look at them before they are committed.
 if (ENGINE === "chromium" && !(ONLY && !ONLY.test("2.5 shots")) && !(SKIP && SKIP.test("2.5 shots"))) {
   const n = "2.5 shots", dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "shots"); console.log(`\n${n}`);
-  for (const theme of ["dark", "light"]) {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 1000 }, reducedMotion: "reduce", colorScheme: theme });
-    await page.goto(`${ORIGIN}${BASE}app/#lab=math&derive=balmer&line=8`, { waitUntil: "load" }); await board(page);
+  for (const [id, at] of [["hydrogen", 14], ["balmer", 8], ["color", 7], ["filling", 11], ["slater", 9]]) for (const theme of ["dark", "light"]) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 1700 }, reducedMotion: "reduce", colorScheme: theme });
+    await page.goto(`${ORIGIN}${BASE}app/#lab=math&derive=${id}&line=${at}`, { waitUntil: "load" }); await board(page);
     await page.evaluate((t) => { document.documentElement.setAttribute("data-theme", t); return document.fonts.ready; }, theme);
-    await page.addStyleTag({ content: "[role=status]{visibility:hidden!important}" }); await page.waitForTimeout(600);
-    const got = await page.locator(".dv-board").screenshot({ animations: "disabled" }), f = path.join(dir, `derive-${theme}.png`); await page.close();
+    await page.addStyleTag({ content: "[role=status]{visibility:hidden!important} .dv-board{max-height:none!important}" }); await page.waitForTimeout(600);
+    const got = await page.locator(".dv-board").screenshot({ animations: "disabled" }), f = path.join(dir, `${id}-${theme}.png`); await page.close();
     if (process.env.SMOKE_SHOTS === "write") { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(f, got); console.log(`  wrote ${f}`); continue; }
-    if (!fs.existsSync(f)) { fail(n, `no picture for ${theme}`); continue; }
+    if (!fs.existsSync(f)) { fail(n, `no picture for ${id}, ${theme}`); continue; }
     const blank = await browser.newPage(), r = await blank.evaluate(async ([a, b]) => { const px = async (s) => { const i = new Image(); i.src = "data:image/png;base64," + s; await i.decode(); const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const g = c.getContext("2d"); g.drawImage(i, 0, 0); return { w: i.width, h: i.height, d: g.getImageData(0, 0, i.width, i.height).data }; };
       const x = await px(a), y = await px(b); if (x.w !== y.w || x.h !== y.h) return { size: `${x.w}×${x.h}, not ${y.w}×${y.h}` }; const hard = new Uint8Array(x.w * x.h);
       for (let i = 0; i < hard.length; i++) { const q = i * 4; hard[i] = Math.max(Math.abs(x.d[q] - y.d[q]), Math.abs(x.d[q + 1] - y.d[q + 1]), Math.abs(x.d[q + 2] - y.d[q + 2])) > 128; }
@@ -969,7 +987,7 @@ if (ENGINE === "chromium" && !(ONLY && !ONLY.test("2.5 shots")) && !(SKIP && SKI
     // Another version of the browser smooths every edge a little differently, and thinly; a wrong digit is many strong
     // differences in one place. So the measure is the worst 20-pixel square: changing one 4 to a 7 gives 44 there,
     // and moving the whole picture by a third of a pixel gives 2.
-    r.size ? fail(n, `${theme}: the board is ${r.size}`) : r.worst <= 15 ? ok(n, `${theme}: matches its picture (${r.worst} strong differences in the worst square, limit 15)`) : fail(n, `${theme}: ${r.worst} strong differences near ${r.at}, against scripts/shots/derive-${theme}.png`);
+    r.size ? fail(n, `${id}, ${theme}: the board is ${r.size}`) : r.worst <= 15 ? ok(n, `${id}, ${theme}: matches its picture (${r.worst} strong differences in the worst square, limit 15)`) : fail(n, `${id}, ${theme}: ${r.worst} strong differences near ${r.at}, against scripts/shots/${id}-${theme}.png`);
   }
 }
 

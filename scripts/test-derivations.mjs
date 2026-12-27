@@ -27,6 +27,9 @@ test("only MathML comes out: no HTML, no TeX annotation", () => {
   assert.match(m, /^<math display="block">.*<\/math>$/);
   assert.doesNotMatch(m, /span|annotation|semantics|xmlns|style=/);
 });
+test("a matrix keeps its layout, and an accent its bar", () => {
+  const m = texToMathML("\\begin{pmatrix} a \\\\ b \\end{pmatrix} = \\bar{x}", SYMS); assert.match(m, /<mtable/); assert.match(m, /<mover accent="true">/);
+});
 test("a thin space is a space, not a piece of text", () => {
   const m = texToMathML("a\\,b\\qquad c", SYMS);
   assert.doesNotMatch(m, /mtext/); assert.match(m, /<mspace width="0.167em"><\/mspace>/); assert.match(m, /<mspace width="2em"><\/mspace>/);
@@ -57,6 +60,30 @@ test("inject replaces only what is between the markers", () => {
 test("the block in the app is what derivations/ gives", () => {
   const app = fs.readFileSync(path.join(ROOT, "app", "atom.html"), "utf8");
   assert.equal(inject(app, readAll().map(compile).join("\n")), app);
+});
+
+// ---- the live checks, with the app's own functions around them and nothing else
+function world(change = (x) => x) {
+  const read = (f) => fs.readFileSync(path.join(ROOT, "docs", "assets", f), "utf8"), ctx = { TT: (s, v = {}) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]), AtomI18N: { elName: (z) => "Z" + z }, console, Math };
+  ctx.window = ctx; vm.createContext(ctx); vm.runInContext(read("atom-data.js") + "\nthis.QM=QM;", ctx);
+  const eng = read("atom-engines.js"), app = fs.readFileSync(path.join(ROOT, "app", "atom.html"), "utf8");
+  vm.runInContext(eng.slice(eng.indexOf("var AtomColor"), eng.indexOf("var AtomQCD")), ctx);
+  vm.runInContext(/\/\* ATOM-DERIVE BEGIN \*\/[\s\S]*?\/\* ATOM-DERIVE END \*\//.exec(app)[0], ctx);
+  const ie = JSON.parse(/var IE1=(\[[^\]]*\])/.exec(app)[1]), C = ctx.QM.C, ry = C.Rinf / (1 + C.me / C.mp);
+  return { run: () => Object.fromEntries(ctx.AtomDerive.selfTest(change({ constants: { ...C }, ie: (z) => ie[z - 1], line: (u, l) => 1e9 / ry / (1 / (l * l) - 1 / (u * u)) })).map((r) => [r[0].split(" ")[1], r])), ctx };
+}
+test("every derivation agrees with the app and with what was measured", () => {
+  const r = world().run(); assert.deepEqual(Object.keys(r), ["hydrogen", "balmer", "color", "filling", "slater"]);
+  for (const k in r) assert.ok(r[k][1], r[k].join(" | "));
+});
+test("each check fails when what it rests on is wrong", () => {
+  assert.equal(world((e) => { e.constants.alpha *= 1.001; return e; }).run().hydrogen[1], false);
+  assert.equal(world((e) => { e.constants.Rinf *= 1.001; return e; }).run().balmer[1], false);
+  assert.equal(world((e) => { const f = e.ie; e.ie = (z) => (z === 18 ? 5 : f(z)); return e; }).run().slater[1], false);
+  const a = world(); a.ctx.QM.hydrogenR = (n, l, r) => Math.exp(-r); assert.equal(a.run().hydrogen[1], false);
+  const b = world(); vm.runInContext("AtomColor.linear=function(){ return [1,1,1]; };", b.ctx); assert.equal(b.run().color[1], false);
+  const c = world(); vm.runInContext("delete EXCEPT[24];", c.ctx); assert.equal(c.run().filling[1], false);
+  const d = world(); vm.runInContext("zEff=function(){ return 1; };", d.ctx); assert.equal(d.run().slater[1], false);
 });
 
 // ---- the player, cut out of the app the way the website gets it

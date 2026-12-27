@@ -440,6 +440,7 @@ function normNum(s){ var t=String(s).trim().replace(/\s*°?\s*c$/i,"");
      (Kramida, Ralchenko, Reader and NIST ASD Team), through hassium. IE_EST
      marks the values NIST gives as estimates or calculations. */
   var IE1=[13.5984,24.5874,5.3917,9.3227,8.298,11.2603,14.5341,13.6181,17.4228,21.5645,5.1391,7.6462,5.9858,8.1517,10.4867,10.36,12.9676,15.7596,4.3407,6.1132,6.5615,6.8281,6.7462,6.7665,7.434,7.9025,7.881,7.6399,7.7264,9.3942,5.9993,7.8994,9.7886,9.7524,11.8138,13.9996,4.1771,5.6949,6.2173,6.6341,6.7588,7.0924,7.1194,7.3605,7.4589,8.3368,7.5762,8.9938,5.7864,7.3439,8.6084,9.0098,10.4512,12.1298,3.8939,5.2117,5.5769,5.5386,5.4702,5.5248,5.5819,5.6437,5.6704,6.1498,5.8638,5.9391,6.0215,6.1077,6.1844,6.2542,5.4259,6.8251,7.5496,7.864,7.8335,8.4382,8.967,8.9588,9.2256,10.4375,6.1083,7.4167,7.2855,8.4181,9.3175,10.7485,4.0727,5.2784,5.3802,6.3067,5.89,6.194,6.2656,6.0258,5.9738,5.9922,6.1978,6.2819,6.3684,6.5,6.58,6.6262,4.96,6.02,6.8,7.8,7.7,7.6,null,null,null,null,null,null,null,null,null,null];
+  function ieOf(z){ return IE1[z-1]; }
   var IE_EST={59:1,91:1,100:1,101:1,104:1,105:1,106:1,107:1,108:1};
   /* metals, for "together they make an alloy" */
   var METAL={ak:1,ae:1,tm:1,pt:1,ln:1,an:1};
@@ -3339,7 +3340,7 @@ function subNum(n){ return String(n).split("").map(function(c){ return "₀₁�
     /* ---- derivations: the second view of The math. The player and its text are a file of their own on the
        website, fetched the first time this view opens; in the app they are already here. */
     var DV={on:false, id:"", line:1, player:null};
-    function deriveEnv(){ return {nf:nf, constants:QM.C, line:function(nu,nl){ return bohrLine(1,nu,nl).w; }, color:function(w){ return PTable.wlColor(w); },
+    function deriveEnv(){ return {nf:nf, ie:ieOf, pick:function(id){ DV.id=id; DV.line=1; deriveView(true); pane("math").querySelector("[data-pick="+id+"]").focus({preventScroll:true}); }, constants:QM.C, line:function(nu,nl){ return bohrLine(1,nu,nl).w; }, color:function(w){ return PTable.wlColor(w); },
       calm:function(){ return !!opt.calm; }, print:function(h){ printHTML(h); ev("math:derive:print"); }, moved:function(l){ DV.line=l; addrSoon(); },
       copy:function(l){ var url=labLink({lab:"math",derive:DV.id,line:l}); copyText(url,null,function(ok){ toast(ok?TT("Link copied: {url}",{url:url}):TT("Could not copy. The link is {url}",{url:url})); }); }}; }
     function deriveLoad(done){
@@ -4314,7 +4315,7 @@ function subNum(n){ return String(n).split("").map(function(c){ return "₀₁�
     var P=Progress.data(), nb=P.built[z]?Object.keys(P.built[z]).length:0, ok=0, k;
     for(k in P.learn) if(k.split(":")[1]===String(z)&&P.learn[k].ok>0) ok++;
     var vis=(PTable.lineList(z)||{lines:[]}).lines.some(function(p){ return p[0]>=VIS0&&p[0]<=VIS1; });
-    return "<section class=\"pd-acts\" aria-label=\""+((TT("Try it yourself")))+"\">"+"<div>"+"<button type=\"button\" data-la=\"build\">"+((TT("Build {esc}",{esc:esc(lc(z))})))+"</button>"+"<button type=\"button\" data-la=\"quiz\">"+((TT("Quiz me on it")))+"</button>"+((((vis?"<button type=\"button\" data-la=\"hear\">"+TT("Hear its light")+"</button>":''))))+"<button type=\"button\" data-la=\"compare\">"+((TT("Compare it")))+"</button>"+"</div>"+"<p class=\"pd-mine\">"+(("<span class=\"on\">"+TT("Explored")+"</span><span"+(nb?" class=\"on\"":'')+">"+(nb?TT("{n, plural, one {Built # isotope} other {Built # isotopes}}",{n:nb}):TT("Not built yet"))+"</span><span"+(P.mastered[z]?" class=\"on\"":'')+">"+(P.mastered[z]?TT("Mastered"):TT("{v} of 3 right answers toward mastery",{v:Math.min(ok,3)}))+"</span>"))+"</p>"+"</section>";
+    return "<section class=\"pd-acts\" aria-label=\""+((TT("Try it yourself")))+"\">"+"<div>"+"<button type=\"button\" data-la=\"build\">"+((TT("Build {esc}",{esc:esc(lc(z))})))+"</button>"+"<button type=\"button\" data-la=\"quiz\">"+((TT("Quiz me on it")))+"</button>"+((((vis?"<button type=\"button\" data-la=\"hear\">"+TT("Hear its light")+"</button>":''))))+"<button type=\"button\" data-la=\"compare\">"+((TT("Compare it")))+"</button>"+"<a href=\"#lab=math&amp;derive="+(z<2?"hydrogen":EXCEPT[z]?"filling":"slater")+"\">"+TT("See the math")+"</a>"+"</div>"+"<p class=\"pd-mine\">"+(("<span class=\"on\">"+TT("Explored")+"</span><span"+(nb?" class=\"on\"":'')+">"+(nb?TT("{n, plural, one {Built # isotope} other {Built # isotopes}}",{n:nb}):TT("Not built yet"))+"</span><span"+(P.mastered[z]?" class=\"on\"":'')+">"+(P.mastered[z]?TT("Mastered"):TT("{v} of 3 right answers toward mastery",{v:Math.min(ok,3)}))+"</span>"))+"</p>"+"</section>";
   }
 
   /* ------------------------------------------------------------ the labs' own checks, run with the app's self-test */
@@ -4540,7 +4541,7 @@ function selfTest(){
   /* i18n:on */
 
   return {mount:mount, progress:Progress, search:search, nuclide:nuclide, parseFormula:parseFormula, zOf:zOf, sound:Sound, cardActions:cardActions, selfTest:selfTest, upnext:upNext,
-    hydrogenLine:function(nu,nl){ return bohrLine(1,nu,nl).w; }, fromHash:fromHash, challengeParse:challengeParse, challengeKeys:challengeKeys, makeQ:makeQ,
+    hydrogenLine:function(nu,nl){ return bohrLine(1,nu,nl).w; }, ieOf:ieOf, fromHash:fromHash, challengeParse:challengeParse, challengeKeys:challengeKeys, makeQ:makeQ,
     /* Slater's estimate of the energy to remove the outer electron beside the measured one, for checks and for anyone curious */
     slaterIE:function(z){ var ie0=IE1[z-1], ob=outerSub(z), sp=slaterParts(z,ob[0],ob[1]); return {l:ob[1], est:MK.Ry*Math.pow(sp.Zeff/(NSTAR[ob[0]]||ob[0]),2), measured:ie0||null}; }, qtypes:QTYPES, newKey:newKey};
 })();

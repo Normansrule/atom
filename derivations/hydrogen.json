@@ -1,0 +1,98 @@
+{
+  "id": "hydrogen",
+  "order": 1,
+  "title": "Hydrogen from Schrödinger's equation",
+  "question": "Why does an electron in an atom have only certain energies and shapes?",
+  "symbols": {
+    "psi": {
+      "tex": "\\psi",
+      "name": "the electron's wave; its square says where the electron is likely to be",
+      "color": "hear"
+    },
+    "E": {
+      "tex": "E",
+      "name": "energy of the electron",
+      "color": "bench"
+    },
+    "n": {
+      "tex": "n",
+      "name": "number of the level",
+      "color": "p"
+    },
+    "l": {
+      "tex": "\\ell",
+      "name": "how much the electron turns around the nucleus",
+      "color": "math"
+    },
+    "m": {
+      "tex": "m",
+      "name": "how much of that turning is around one chosen axis",
+      "color": "e"
+    }
+  },
+  "lines": [
+    {
+      "tex": "-\\frac{\\hbar^2}{2\\mu}\\nabla^2\\sym{psi} - \\frac{e^2}{4\\pi\\varepsilon_0 r}\\,\\sym{psi} = \\sym{E}\\,\\sym{psi}",
+      "why": "Start from Schrödinger's equation for one electron and one proton. The first term is the energy of moving, the second is the electric pull between the two, and together they make the total energy. Here ħ is Planck's constant over 2π, e is the electron's charge, r is its distance from the proton, and μ is its mass, corrected because the proton moves a little too."
+    },
+    {
+      "tex": "\\sym{psi}(r,\\theta,\\phi) = R(r)\\,\\Theta(\\theta)\\,\\Phi(\\phi)",
+      "why": "The pull depends only on the distance r, not on the direction. So try a wave that is a product of three parts: one for the distance, one for the angle θ down from the top, and one for the angle φ around the axis. One hard equation then splits into three easier ones."
+    },
+    {
+      "tex": "\\frac{d^2\\Phi}{d\\phi^2} = -\\sym{m}^2\\,\\Phi \\quad\\Rightarrow\\quad \\Phi = e^{i\\sym{m}\\phi}",
+      "why": "Take the angle around the axis first. Its equation says the curve bends back in proportion to its own height, which is what a wave does. So far, m can be any number."
+    },
+    {
+      "tex": "e^{i\\sym{m}(\\phi+2\\pi)} = e^{i\\sym{m}\\phi} \\quad\\Rightarrow\\quad \\sym{m} = 0, \\pm 1, \\pm 2, \\ldots",
+      "why": "One full turn brings you back to where you started, so the wave must meet itself there. It does only when a whole number of waves fits around the circle. That is why m is a whole number."
+    },
+    {
+      "tex": "\\frac{1}{\\sin\\theta}\\frac{d}{d\\theta}\\left(\\sin\\theta\\,\\frac{d\\Theta}{d\\theta}\\right) + \\left(\\sym{l}(\\sym{l}+1) - \\frac{\\sym{m}^2}{\\sin^2\\theta}\\right)\\Theta = 0",
+      "why": "Next, the angle down from the top. For now, ℓ(ℓ+1) is only a name for the constant that links this equation to the last one."
+    },
+    {
+      "tex": "\\sym{l} = 0, 1, 2, \\ldots \\qquad |\\sym{m}| \\le \\sym{l}",
+      "why": "Write Θ as a sum of powers of cos θ. If the sum never ends, the wave becomes infinite at the top or the bottom, which no real wave can do. The sum ends only when ℓ is a whole number and m is no bigger than ℓ."
+    },
+    {
+      "tex": "Y_{\\sym{l}}^{\\sym{m}}(\\theta,\\phi) = N\\,P_{\\sym{l}}^{|\\sym{m}|}(\\cos\\theta)\\,e^{i\\sym{m}\\phi}",
+      "why": "The two angle parts together are the spherical harmonics. They give orbitals their shapes: a ball for ℓ = 0, two lobes for ℓ = 1, and mostly four for ℓ = 2. P is a Legendre function, and N makes the total chance of finding the electron equal to one."
+    },
+    {
+      "tex": "-\\frac{\\hbar^2}{2\\mu}\\frac{d^2u}{dr^2} + \\left(\\frac{\\hbar^2\\,\\sym{l}(\\sym{l}+1)}{2\\mu r^2} - \\frac{e^2}{4\\pi\\varepsilon_0 r}\\right)u = \\sym{E}\\,u",
+      "why": "Now the distance. With u = rR, the equation looks like motion along a line. The turning adds a new term that pushes outward, and it is stronger for bigger ℓ."
+    },
+    {
+      "tex": "\\begin{array}{l} \\displaystyle \\sym{E} = -\\frac{\\hbar^2}{2\\mu a^2\\sym{n}^2} \\\\ \\displaystyle \\rho = \\frac{2r}{\\sym{n}a}, \\quad a = \\frac{4\\pi\\varepsilon_0\\hbar^2}{\\mu e^2} \\end{array}",
+      "why": "Measure lengths in units that suit the atom. The length a is the Bohr radius, corrected for the moving proton. Here n is only another way to write the energy. Nothing says yet that it is a whole number."
+    },
+    {
+      "tex": "u = \\rho^{\\sym{l}+1}\\,e^{-\\rho/2}\\,L(\\rho)",
+      "why": "Close to the nucleus, u has to grow like the first factor. Far away, it has to die out like the second. Take both out, and what is left is a function L that we still have to find."
+    },
+    {
+      "tex": "\\rho\\,\\frac{d^2L}{d\\rho^2} + (2\\sym{l}+2-\\rho)\\,\\frac{dL}{d\\rho} + (\\sym{n}-\\sym{l}-1)\\,L = 0",
+      "why": "Put that into the equation for u, and every constant of nature drops out. This is Laguerre's equation, known long before anyone knew of electrons."
+    },
+    {
+      "tex": "c_{k+1} = \\frac{k+\\sym{l}+1-\\sym{n}}{(k+1)(k+2\\sym{l}+2)}\\;c_k",
+      "why": "Write L as a sum of powers of ρ, with c as the number in front of the power k. The equation then gives each number from the one before. If the sum never ends, it grows faster than the second factor of line 10 shrinks, and the electron is not held at all."
+    },
+    {
+      "tex": "\\sym{n} = k+\\sym{l}+1 = 1, 2, 3, \\ldots \\qquad \\sym{l} \\le \\sym{n}-1",
+      "why": "So the sum must end, and it ends only if the top of that fraction reaches zero for some whole k. That makes n a whole number, always bigger than ℓ. The sums that end are the associated Laguerre polynomials."
+    },
+    {
+      "tex": "\\sym{E}_{\\sym{n}} = -\\frac{\\mu e^4}{2(4\\pi\\varepsilon_0)^2\\hbar^2}\\,\\frac{1}{\\sym{n}^2}",
+      "why": "Put a back into line 9. Everything in the first fraction is a constant of nature, so the energy depends on n alone. No one chose these levels. They come from asking that the wave join up with itself and stay finite."
+    }
+  ],
+  "check": "hydrogen",
+  "limit": "This derivation leaves out the electron's spin, relativity, and the Lamb shift, so the energies differ from the measured ones by about one part in a hundred thousand. Only an atom with one electron can be solved exactly like this. For every other atom, Atom's orbitals are approximations.",
+  "sources": [
+    "schrodinger1926",
+    "nistAsd",
+    "codata2022"
+  ]
+}
