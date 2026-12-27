@@ -17,6 +17,8 @@ import base64, hashlib, os, re, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = ["docs/index.html", "docs/teachers.html", "docs/handout.html", "docs/404.html", "app/atom.html", "docs/app/index.html"]
 
+SCRIPT = re.compile(r"<script(?![^>]*\ssrc=)[^>]*>(.*?)</script[^>]*>", re.S | re.I)   # an inline script, as a browser reads the tags: any case, and anything up to the >
+
 def policy(html):
     m = re.search(r'<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"', html, re.S)
     if not m: return None
@@ -43,7 +45,7 @@ def check(rel):
         for x in v:
             if re.match(r"(https?:)?//|\*", x) or (re.match(r"[a-z0-9.-]+\.[a-z]{2,}", x) and not x.startswith("'")): bad.append("%s names another site: %s" % (name, x))
     body = re.sub(r"<!--.*?-->", "", html, flags=re.S)
-    inline = re.findall(r"<script(?![^>]*\ssrc=)[^>]*>(.*?)</script>", body, re.S)
+    inline = SCRIPT.findall(body)
     for i, text in enumerate(inline):
         h = "'sha256-%s'" % base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode()
         if h not in ss: bad.append("inline script %d (%d bytes) is not named in script-src by its hash %s" % (i + 1, len(text), h))
@@ -61,7 +63,16 @@ def check(rel):
     if not re.search(r'<meta\s+name="referrer"\s+content="no-referrer"', html): bad.append("no <meta name=\"referrer\" content=\"no-referrer\">")
     return bad
 
+def stamp(rel):
+    """name the page's inline scripts, as they now are, in its policy: the hashes only, nothing else in it"""
+    p = os.path.join(HERE, rel); html = open(p, encoding="utf-8").read()
+    hs = ["'sha256-%s'" % base64.b64encode(hashlib.sha256(t.encode("utf-8")).digest()).decode() for t in SCRIPT.findall(re.sub(r"<!--.*?-->", "", html, flags=re.S))]
+    new = re.sub(r"(script-src 'self')(?: 'sha256-[^']+')*", lambda m: m.group(1) + "".join(" " + h for h in hs), html, count=1)
+    if new != html: open(p, "w", encoding="utf-8").write(new)
+    print("%s: %d inline scripts named%s" % (rel, len(hs), "" if new != html else ", as before"))
+
 if __name__ == "__main__":
+    if "--stamp" in sys.argv: stamp("app/atom.html"); sys.exit(0)
     fails = 0
     for rel in PAGES:
         if not os.path.exists(os.path.join(HERE, rel)): print("FAIL %s: the page is missing" % rel); fails += 1; continue

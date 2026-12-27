@@ -57,6 +57,7 @@ if [ -d "$HERE/app/i18n" ]; then mkdir -p "$APP/Contents/Resources/i18n"; cp "$H
 # the typeface inside the page is Archivo, under the SIL Open Font License; its
 # license travels with every copy, and so does the app's own
 cp "$HERE/docs/assets/fonts/OFL.txt" "$APP/Contents/Resources/Archivo-OFL.txt"
+cp "$HERE/docs/assets/fonts/STIX-OFL.txt" "$APP/Contents/Resources/STIX-OFL.txt"
 cp "$HERE/LICENSE" "$APP/Contents/Resources/LICENSE.txt"
 
 say "making the icon"

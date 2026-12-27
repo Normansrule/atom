@@ -509,7 +509,7 @@ var AtomI18N = (function(){
     return waiting[slice];
   }
   /* the files this page's language is made of, for the service worker to keep */
-  function packFiles(){ if(!wantsPack()) return []; return SLICE?[packUrl(lang, SLICE), packUrl(lang, "labs")]:[packUrl(lang, "")]; }
+  function packFiles(){ if(!wantsPack()) return []; return SLICE?[packUrl(lang, SLICE), packUrl(lang, "labs"), packUrl(lang, "derive")]:[packUrl(lang, "")]; }
   var finished=false;
   var EN_NAMES=null;
   /* the table's own names take the pack's: every e[2] in the app then shows
