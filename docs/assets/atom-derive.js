@@ -304,7 +304,10 @@ LIST.push({
       /* a long derivation scrolls inside its board, so the line and its reason stay side by side */
       var li=rows[s.i], top=li.offsetTop-board.offsetTop; if(top<board.scrollTop+li.offsetHeight||top+li.offsetHeight>board.scrollTop+board.clientHeight-12) board.scrollTop=top+li.offsetHeight*1.5-board.clientHeight*(s.i>s.from?1:0.5);
       var step=s.i===s.from+1&&!env.calm(), was=step?marks(rows[s.from]):null;
-      rows.forEach(function(r,i){ r.className=i===s.i?"now":(i<s.i?(i===s.i-1?"past last":"past"):"next"); if(i===s.i) r.setAttribute("aria-current","step"); else r.removeAttribute("aria-current"); });
+      var fresh=[]; rows.forEach(function(r,i){ var c=i===s.i?"now":(i<s.i?(i===s.i-1?"past last":"past"):"next"); if(r.className!==c){ r.className=c; fresh.push(r.querySelector("math")); } if(i===s.i) r.setAttribute("aria-current","step"); else r.removeAttribute("aria-current"); });
+      /* WebKit sets a tall bracket too low when the color around it changes, and the line grows. Hiding the line and
+         showing it again within one frame, which no one sees, makes it measure the bracket afresh. */
+      fresh.forEach(function(m){ m.style.visibility="hidden"; }); board.getBoundingClientRect(); fresh.forEach(function(m){ m.style.visibility=""; });
       if(step){
         /* a symbol starts where it stood in the line above and springs to its new place; one that is used
            twice now starts twice from the same spot */
