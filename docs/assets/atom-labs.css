@@ -325,12 +325,12 @@
 /* ---------------------------------------------------------------- the card's "try it" row */
 .pd-acts{display:grid;gap:8px;margin:16px 0 0}
 .pd-acts > div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.pd-acts button{--k:var(--lb-build);display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px;border-radius:var(--lb-r,8px);cursor:pointer;
+.pd-acts :is(button,a){--k:var(--lb-build);display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px;border-radius:var(--lb-r,8px);cursor:pointer;
   border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font:inherit;font-size:var(--fs-ui,14px);font-weight:600}
-.pd-acts button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--k);flex:none}
+.pd-acts :is(button,a)::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--k);flex:none}
 .pd-acts [data-la="quiz"]{--k:var(--lb-predict)} .pd-acts [data-la="hear"]{--k:var(--lb-hear)} .pd-acts [data-la="calc"]{--k:var(--lb-calc)}
-@media (hover:hover){ .pd-acts button:hover{border-color:var(--k)} }
-.pd-acts button:active{transform:scale(.97)}
+@media (hover:hover){ .pd-acts :is(button,a):hover{border-color:var(--k)} }
+.pd-acts :is(button,a):active{transform:scale(.97)}
 .pd-mine{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--fs-ui,14px);color:var(--ink2)}
 .pd-mine span{display:inline-flex;align-items:center;gap:6px}
 .pd-mine span::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--lb-you);box-sizing:border-box}
@@ -347,7 +347,7 @@
 .pd-pane{padding-top:16px}
 .pd-pane[hidden]{display:none}
 .pd-pane > .pd-sec:first-child,.pd-pane > .pd-meet:first-child{margin-top:0}
-.pd-acts [data-la="compare"]{--k:var(--lb-explore)}
+.pd-acts [data-la="compare"]{--k:var(--lb-explore)} .pd-acts a{--k:var(--lb-math);text-decoration:none}
 /* ---------------------------------------------------------------- build: the one-line summary, and sharing */
 .lb-sum{font-size:var(--fs-ui,14px);color:var(--ink2);margin-top:4px}
 .lb-idlinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px !important}
@@ -516,6 +516,7 @@
 
 /* ---- The math: ten steps through one element, equations in MathML */
 .lb-math{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.lb-math[hidden]{display:none}
 .lb-mtop{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;min-width:0}
 .lb-mpick{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
 .lb-mpick .lb-btn{white-space:nowrap}

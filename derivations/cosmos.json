@@ -1,0 +1,111 @@
+{
+  "id": "cosmos",
+  "order": 7,
+  "title": "Where the elements come from",
+  "question": "How does a star turn hydrogen into everything else?",
+  "symbols": {
+    "Q": {
+      "tex": "Q",
+      "name": "energy given off",
+      "color": "bench"
+    },
+    "T": {
+      "tex": "T",
+      "name": "temperature",
+      "color": "p"
+    },
+    "E": {
+      "tex": "E",
+      "name": "energy of a collision",
+      "color": "e"
+    },
+    "EG": {
+      "tex": "E_G",
+      "name": "energy that measures the electric barrier",
+      "color": "hear"
+    },
+    "E0": {
+      "tex": "E_0",
+      "name": "energy at which most fusion happens",
+      "color": "math"
+    },
+    "nu": {
+      "tex": "\\nu",
+      "name": "power of the temperature",
+      "color": "predict"
+    }
+  },
+  "lines": [
+    {
+      "tex": "4\\,{}^{1}\\mathrm{H} \\rightarrow {}^{4}\\mathrm{He} + 2e^+ + 2\\nu_e + \\sym{Q}",
+      "why": "The Big Bang left mostly hydrogen, with some helium and a trace of lithium. Stars made nearly everything else. They begin here: four hydrogen nuclei become one helium nucleus. Two protons turn into neutrons on the way, and each gives off a positron and a neutrino."
+    },
+    {
+      "tex": "\\sym{Q} = \\left(4\\,m_{\\mathrm{H}} - m_{\\mathrm{He}}\\right)c^2",
+      "why": "Helium weighs a little less than four hydrogen atoms. The difference, less than one percent, comes out as energy. That is why the Sun shines."
+    },
+    {
+      "tex": "V(r) = \\frac{Z_1 Z_2\\,e^2}{4\\pi\\varepsilon_0\\,r} \\gg k\\sym{T}",
+      "why": "But protons push each other apart. To touch, they would need hundreds of times the energy that the heat of the Sun's core gives them. By the old physics, the Sun could not shine."
+    },
+    {
+      "tex": "P = e^{-\\sqrt{\\sym{EG}/\\sym{E}}}, \\qquad \\sym{EG} = 2\\mu c^2\\left(\\pi\\alpha Z_1 Z_2\\right)^2",
+      "why": "A particle is also a wave, and a wave leaks a little way through a barrier. George Gamow worked out the chance in 1928. It rises steeply with the energy of the collision, and falls steeply with the charges. Here mu is the reduced mass and alpha is the strength of the electric force."
+    },
+    {
+      "tex": "R(\\sym{E}) \\propto e^{-\\sym{E}/k\\sym{T}}\\;e^{-\\sqrt{\\sym{EG}/\\sym{E}}}",
+      "why": "Two chances multiply. Fast collisions are rare: that is the first part, from the heat. Slow ones hardly ever get through: that is the second. Only a narrow window of energies between them does the work."
+    },
+    {
+      "tex": "\\frac{dR}{d\\sym{E}} = 0 \\quad\\Rightarrow\\quad \\sym{E0} = \\left(\\frac{\\sym{EG}\\,(k\\sym{T})^2}{4}\\right)^{1/3}",
+      "why": "The window is centered where the product is largest, so set the slope to zero. In the Sun this energy is about three times the average, but far below the top of the barrier."
+    },
+    {
+      "tex": "R \\propto \\sym{T}^{\\sym{nu}}, \\qquad \\sym{nu} = \\frac{\\sym{E0}}{k\\sym{T}} - \\frac{2}{3}",
+      "why": "Ask how the rate changes when the star gets slightly hotter. Near one temperature it grows as a power, and this is the power. The higher the barrier, the more a little heat matters."
+    },
+    {
+      "tex": "\\begin{array}{l} p + p \\rightarrow {}^{2}\\mathrm{H} + e^+ + \\nu_e \\\\ {}^{2}\\mathrm{H} + p \\rightarrow {}^{3}\\mathrm{He} + \\gamma \\\\ {}^{3}\\mathrm{He} + {}^{3}\\mathrm{He} \\rightarrow {}^{4}\\mathrm{He} + 2p \\end{array}",
+      "why": "The proton-proton chain does the job in steps. The first step is very slow, because a proton must turn into a neutron during the collision, and only the weak force can do that. A proton in the Sun's core waits billions of years for it. This is why the Sun lasts. For it, the power is about 4."
+    },
+    {
+      "tex": "\\begin{array}{l} {}^{12}\\mathrm{C} + p \\rightarrow {}^{13}\\mathrm{N} + \\gamma, \\quad {}^{13}\\mathrm{N} \\rightarrow {}^{13}\\mathrm{C} + e^+ + \\nu_e \\\\ {}^{13}\\mathrm{C} + p \\rightarrow {}^{14}\\mathrm{N} + \\gamma, \\quad {}^{14}\\mathrm{N} + p \\rightarrow {}^{15}\\mathrm{O} + \\gamma \\\\ {}^{15}\\mathrm{O} \\rightarrow {}^{15}\\mathrm{N} + e^+ + \\nu_e, \\quad {}^{15}\\mathrm{N} + p \\rightarrow {}^{12}\\mathrm{C} + {}^{4}\\mathrm{He} \\end{array}",
+      "why": "Stars with some carbon have a second way, the carbon-nitrogen-oxygen (CNO) cycle. Carbon takes in four protons one by one and comes back at the end, so it is not used up. The step from nitrogen-14 is the slowest, so nitrogen piles up. Most of the nitrogen in the air was made this way."
+    },
+    {
+      "tex": "\\frac{\\sym{EG}(p+{}^{14}\\mathrm{N})}{\\sym{EG}(p+p)} \\approx \\frac{14/15}{1/2}\\cdot 7^2 = \\frac{1372}{15}",
+      "why": "Nitrogen has seven times the charge of a proton, so its barrier is far higher. The power jumps from about 4 to about 20. A star slightly heavier and hotter than the Sun runs mainly on the cycle, and the Sun mainly on the chain."
+    },
+    {
+      "tex": "\\begin{array}{l} {}^{4}\\mathrm{He} + {}^{4}\\mathrm{He} \\rightleftharpoons {}^{8}\\mathrm{Be} \\\\ {}^{8}\\mathrm{Be} + {}^{4}\\mathrm{He} \\rightarrow {}^{12}\\mathrm{C} + 2\\gamma \\end{array}",
+      "why": "When the hydrogen in its core runs out, the core shrinks and heats up to about 100 million degrees. Two helium nuclei make beryllium-8, which falls apart almost at once. Now and then a third arrives in time. Fred Hoyle predicted that carbon must have a level at just the right energy to help, and it was found."
+    },
+    {
+      "tex": "{}^{12}\\mathrm{C} \\rightarrow {}^{16}\\mathrm{O} \\rightarrow {}^{28}\\mathrm{Si} \\rightarrow {}^{56}\\mathrm{Ni} \\rightarrow {}^{56}\\mathrm{Fe}",
+      "why": "A star at least eight times as heavy as the Sun goes on: carbon, neon, oxygen, then silicon. Each fuel burns hotter and faster than the last. It stops at the iron peak, where fusion no longer pays. The core collapses, and the star explodes."
+    },
+    {
+      "tex": "\\begin{array}{l} {}^{A}Z + n \\rightarrow {}^{A+1}Z + \\gamma \\\\ n \\rightarrow p + e^- + \\bar{\\nu}_e \\end{array}",
+      "why": "Heavier elements are built another way. A neutron has no charge, so nothing keeps it out. A nucleus takes in neutrons until it has too many. Then one turns into a proton, and the atom moves one place up the table."
+    },
+    {
+      "tex": "\\begin{array}{l} s: \\quad \\tau_n \\gg \\tau_\\beta \\\\ r: \\quad \\tau_n \\ll \\tau_\\beta \\end{array}",
+      "why": "It depends on the wait between neutrons. In aging stars the wait is years, so nearly every decay happens first. This slow process makes much of the barium and lead. When neutron stars merge, neutrons pour in within a second. This rapid process is thought to make most of the gold and uranium. Whether rare supernovas help is an open question."
+    },
+    {
+      "tex": "\\frac{hc}{\\lambda} = E_u - E_l",
+      "why": "Dying stars throw this gas back into space, where starlight makes it glow. Every atom gives off its own colors, as hydrogen did in the first derivations. The green of a planetary nebula is oxygen, and oxygen is made in stars. Read the colors, and you read what was made."
+    }
+  ],
+  "check": "cosmos",
+  "limit": "The formula for the window treats the strength of the nuclear force as constant over a narrow range of energies, and leaves out the electrons that shield the charges a little. Neutrinos carry off part of the energy, which never warms the star. The chain also has side branches, which are left out here. The shares of the rapid process that come from merging neutron stars and from rare supernovas are still being measured.",
+  "sources": [
+    "gurney1929",
+    "bethe1939",
+    "b2fh1957",
+    "solarfusion2025",
+    "ame2020",
+    "epelbaum2013",
+    "johnson2019"
+  ]
+}

@@ -1,8 +1,8 @@
 #!/bin/sh
 # extract-site.sh — cut the website's generated files out of the app, which is
 # the one source. The renderers, the table, the labs, the labs' stylesheet,
-# and the physics and element data are copied verbatim between markers the
-# app carries; nothing is retyped. The sync runs this, and so does CI, which
+# the derivations, and the physics and element data are copied verbatim between markers the
+# app carries; nothing is retyped. scripts/build.sh runs this, and so does CI, which
 # compares the result with what docs/assets holds.
 #
 #   scripts/extract-site.sh app/atom.html docs/assets
@@ -28,5 +28,9 @@ need ATOM-PTABLE "$OUT/atom-ptable.js"
 region ATOM-LABS > "$OUT/atom-labs.js"; need ATOM-LABS "$OUT/atom-labs.js"
 # the labs' stylesheet (Build, Explore, The math, Predict, Experiment, You), shared with the app
 region ATOM-LABS-CSS > "$OUT/atom-labs.css"; need ATOM-LABS-CSS "$OUT/atom-labs.css"
+# the derivations: the player and its equations, and their stylesheet with the math font as a file beside it,
+# fetched only when a reader opens one
+region ATOM-DERIVE > "$OUT/atom-derive.js"; need ATOM-DERIVE "$OUT/atom-derive.js"
+{ echo '@font-face{font-family:"Atom Math";src:url(fonts/stix-math.woff2) format("woff2");font-display:swap}'; region ATOM-DERIVE-CSS; } > "$OUT/atom-derive.css"; need ATOM-DERIVE-CSS "$OUT/atom-derive.css"
 # the app's physics and element data, verbatim, plus the binding curve its code computes
 node "$HERE/scripts/extract-site-data.js" "$SRC" "$OUT/atom-data.js"
