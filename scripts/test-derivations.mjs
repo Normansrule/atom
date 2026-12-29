@@ -73,7 +73,7 @@ function world(change = (x) => x) {
   return { run: () => Object.fromEntries(ctx.AtomDerive.selfTest(change({ constants: { ...C }, ie: (z) => ie[z - 1], line: (u, l) => 1e9 / ry / (1 / (l * l) - 1 / (u * u)) })).map((r) => [r[0].split(" ")[1], r])), ctx };
 }
 test("every derivation agrees with the app and with what was measured", () => {
-  const r = world().run(); assert.deepEqual(Object.keys(r), ["hydrogen", "balmer", "color", "filling", "slater"]);
+  const r = world().run(); assert.deepEqual(Object.keys(r), ["hydrogen", "balmer", "color", "filling", "slater", "nucleus", "cosmos"]);
   for (const k in r) assert.ok(r[k][1], r[k].join(" | "));
 });
 test("each check fails when what it rests on is wrong", () => {
@@ -84,6 +84,43 @@ test("each check fails when what it rests on is wrong", () => {
   const b = world(); vm.runInContext("AtomColor.linear=function(){ return [1,1,1]; };", b.ctx); assert.equal(b.run().color[1], false);
   const c = world(); vm.runInContext("delete EXCEPT[24];", c.ctx); assert.equal(c.run().filling[1], false);
   const d = world(); vm.runInContext("zEff=function(){ return 1; };", d.ctx); assert.equal(d.run().slater[1], false);
+  const n = world(); vm.runInContext("SEMF.aC*=1.2;", n.ctx); assert.equal(n.run().nucleus[1], false);
+  const s = world(); s.ctx.QM.C.alpha *= 1.1; assert.equal(s.run().cosmos[1], false);
+  const h = world(); vm.runInContext("MASS_EXCESS.he4+=0.01;", h.ctx); assert.equal(h.run().cosmos[1], false);
+});
+
+// ---- the models under the Try it sliders
+const M = (w = world()) => w.ctx.AtomDerive.models;
+test("the hydrogen wave dies out at every whole n above l, and nowhere near it", () => {
+  const { wave } = M();
+  for (let n = 1; n <= 4; n++) for (let l = 0; l < 3; l++) assert.equal(wave(n, l).dies, l < n, `n ${n}, l ${l}`);
+  for (let n = 0.5; n <= 4.5; n += 0.02) { const off = Math.abs(n - Math.round(n)); if (off > 0.015) assert.equal(wave(+n.toFixed(2), 0).dies, false, "n " + n.toFixed(2)); }
+});
+test("the best nucleus is iron-sized, shrinks when the push grows, and grows when the surface costs more", () => {
+  const { bestSize } = M(), real = bestSize(1, 1);
+  assert.ok(real >= 56 && real <= 62, "best size " + real);
+  assert.ok(bestSize(2, 1) < real && bestSize(0.5, 1) > real && bestSize(1, 1.5) > real && bestSize(1, 0.5) < real);
+  assert.equal(bestSize(0, 1), 300, "with no push nothing stops the growth");
+});
+test("the parts of the drop add up to its binding energy, and to the app's own", () => {
+  const w = world(), o = M(w).drop(26, 56, 1, 1);
+  assert.ok(Math.abs(o.v + o.s + o.c + o.a + o.d - o.B) < 1e-9);
+  assert.ok(Math.abs(o.B - vm.runInContext("bindingSEMF(26,56)", w.ctx)) < 1e-9);
+});
+test("the shells that hide the nucleus leave exactly the charge the app gives", () => {
+  const w = world(); for (let z = 1; z <= 36; z++) { const o = M(w).hiding(z); w.ctx.__q = [z, o.n, o.l]; assert.ok(Math.abs(o.felt - vm.runInContext("zEff(__q[0],__q[1],__q[2])", w.ctx)) < 1e-9, "Z " + z); }
+});
+test("the cycle passes the chain a little above the Sun's center, sooner with more carbon", () => {
+  const { crossing, chain, cycle } = M(), t = crossing(1);
+  assert.ok(t > 18e6 && t < 19.5e6, "crossing at " + t); assert.ok(crossing(3) < t && crossing(0.3) > t);
+  assert.ok(chain(15.7e6) > cycle(15.7e6) && chain(25e6) < cycle(25e6));
+});
+test("every Try it panel draws and speaks at both ends of every slider, with no number missing", () => {
+  const w = world(), T = w.ctx.AtomDerive.tries, ie = JSON.parse(/var IE1=(\[[^\]]*\])/.exec(fs.readFileSync(path.join(ROOT, "app", "atom.html"), "utf8"))[1]), C = w.ctx.QM.C, ry = C.Rinf / (1 + C.me / C.mp);
+  const env = { constants: C, nf: (v, d) => { assert.ok(Number.isFinite(v), "a number is " + v); return v.toFixed(d); }, ie: (z) => ie[z - 1], line: (u, l) => 1e9 / ry / (1 / (l * l) - 1 / (u * u)), color: () => "#123456" };
+  assert.deepEqual(Object.keys(T).sort(), readAll().map((d) => d.id).sort(), "one panel for each derivation");
+  for (const id in T) { const ks = T[id].knobs, sets = ks.reduce((a, k) => a.flatMap((v) => [k.min, k.v, k.max].map((x) => ({ ...v, [k.k]: x }))), [{}]);
+    for (const v of sets) for (const width of [264, 560]) { const o = T[id].draw(v, env, width), all = o.figs.join("") + o.say; assert.ok(o.say.length > 20 && o.figs.length); assert.doesNotMatch(all, /NaN|Infinity|undefined/, id + JSON.stringify(v)); } }
 });
 
 // ---- the player, cut out of the app the way the website gets it

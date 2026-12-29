@@ -954,7 +954,7 @@ await visit("2.5 app derivation", `${BASE}app/#lab=math&derive=balmer&line=8`, a
   await page.focus(".dv-board"); await page.keyboard.press("Space"); (await dvLine(page)) === 1 ? ok(n, "play from the last line starts again") : fail(n, "Space on the last line went to " + (await dvLine(page)));
 }, { wait: 6000 });
 
-// 2.5, P2: five derivations to choose from, and the cards that lead to them
+// 2.5: seven derivations to choose from, and the cards that lead to them
 for (const app of ["", "app/"]) await visit(`2.5 choosing a derivation${app && ", app"}`, `${BASE}${app}#lab=math&derive=hydrogen&line=2`, async (page, n) => {
   await board(page); const seen = [];
   for (const id of await page.evaluate(() => [...document.querySelectorAll("[data-pick]")].map((b) => b.dataset.pick))) {
@@ -964,18 +964,41 @@ for (const app of ["", "app/"]) await visit(`2.5 choosing a derivation${app && "
       return { id, on, hash: location.hash, focus: document.activeElement.dataset.pick, ok: !!document.querySelector(".dv-check .dv-ok"), rows: document.querySelectorAll(".dv-tw tbody tr").length, out, wide: b.scrollWidth - b.clientWidth }; }, id));
   }
   const bad = seen.filter((x) => x.on !== x.id || x.focus !== x.id || !x.ok || x.rows < 4 || x.out || x.wide > 0);
-  seen.length === 5 && !bad.length ? ok(n, "each of the five opens, keeps the focus on its name, passes its live check, and shows every line inside its board") : fail(n, JSON.stringify(bad.length ? bad : seen));
-  const card = await page.evaluate(() => [1, 24, 17].map((z) => /derive=(\w+)/.exec(AtomLabs.cardActions(z))?.[1]).join());
-  card === "hydrogen,filling,slater" ? ok(n, "the cards of hydrogen, chromium, and chlorine lead to their own derivations") : fail(n, "cards lead to " + card);
+  seen.length === 7 && !bad.length ? ok(n, "each of the seven opens, keeps the focus on its name, passes its live check, and shows every line inside its board") : fail(n, JSON.stringify(bad.length ? bad : seen));
+  const card = await page.evaluate(() => [1, 24, 17, 26, 6].map((z) => /derive=(\w+)/.exec(AtomLabs.cardActions(z))?.[1]).join());
+  card === "hydrogen,filling,slater,nucleus,cosmos" ? ok(n, "the cards of hydrogen, chromium, chlorine, iron, and carbon lead to their own derivations") : fail(n, "cards lead to " + card);
   await page.evaluate(() => { const a = document.createElement("div"); a.innerHTML = AtomLabs.cardActions(24); document.body.append(a); a.querySelector("a").click(); a.remove(); });
   (await until(page, () => document.querySelector("[data-pick=filling]")?.getAttribute("aria-pressed") === "true", null, 8000)) ? ok(n, "a card's link opens it") : fail(n, "the card's link did not open the filling order");
 }, { wait: 4000 });
+
+// 2.5, P3: the Try it panels, a working model with sliders under every derivation
+const trying = (page) => page.evaluate(() => { const t = document.querySelector(".dv-try"); return { say: t.querySelector(".dv-say").textContent, svg: [...t.querySelectorAll("svg")].map((s) => s.innerHTML).join(""), out: [...t.querySelectorAll(".dv-knobs b")].map((o) => o.textContent).join(), names: [...t.querySelectorAll("input")].every((i) => i.labels.length && i.getAttribute("aria-valuetext")) }; });
+await visit("2.5 try it", `${BASE}#lab=math&derive=hydrogen&line=3`, async (page, n) => {
+  await board(page);
+  for (const id of await page.evaluate(() => [...document.querySelectorAll("[data-pick]")].map((b) => b.dataset.pick))) {
+    await press(page, `[data-pick=${id}]`); await board(page); const a = await trying(page), at = await dvLine(page), still = [];
+    for (const [i, k] of (await page.locator(".dv-try input").all()).entries()) { await k.focus(); await page.keyboard.press("ArrowRight"); await page.keyboard.press("ArrowRight"); const b = await trying(page); if (b.svg === a.svg || b.out === a.out) still.push(i); }
+    const line = await dvLine(page); await press(page, ".dv-try [data-try]"); const c = await trying(page);
+    a.names && !still.length && line === at && c.svg === a.svg && c.say === a.say ? ok(n, `${id}: every slider answers to the arrow keys and leaves the line alone, and Start again puts it back`) : fail(n, `${id}: named ${a.names}, silent ${still}, line ${line}, back ${c.say === a.say}`);
+  }
+  await press(page, "[data-pick=hydrogen]"); await board(page); const say = async (sel, v) => { await page.locator(".dv-try input").nth(sel).fill(String(v)); return (await trying(page)).say; };
+  const off = await say(0, 1.9), on = await say(0, 2);
+  /runs away/.test(off) && /dies out/.test(on) && /−3\.40/.test(on) ? ok(n, "hydrogen's wave runs away at n = 1.90 and dies out at 2, at −3.40 electronvolts") : fail(n, off + " | " + on);
+  await press(page, "[data-pick=nucleus]"); await board(page); const real = (await trying(page)).say, strong = await say(0, 200), none = await say(0, 0), size = (s) => +/size is (\d+)/.exec(s)?.[1];
+  size(real) >= 56 && size(real) <= 62 && size(strong) < 40 && /no best size/.test(none) ? ok(n, `the best nucleus has ${size(real)} particles, ${size(strong)} with twice the push, and none without it`) : fail(n, [real, strong, none].join(" | "));
+}, { wait: 4000 });
+
+await visit("2.5 try it on a phone", `${BASE}app/#lab=math&derive=nucleus&line=15`, async (page, n) => {
+  await board(page);
+  const m = await page.evaluate(() => { const t = document.querySelector(".dv-try"), w = t.getBoundingClientRect(); return { over: document.documentElement.scrollWidth - innerWidth, out: [...t.querySelectorAll("svg,p,input,button,figcaption,b")].filter((x) => { const r = x.getBoundingClientRect(); return r.right > w.right + 1 || r.left < w.left - 1; }).length, small: [...t.querySelectorAll("button,input")].filter((x) => x.getBoundingClientRect().height < 44).length, scale: [...t.querySelectorAll("svg")].map((s) => +(s.getBoundingClientRect().width / s.viewBox.baseVal.width).toFixed(2)).join() }; });
+  m.over <= 0 && !m.out && !m.small && /^1,1$/.test(m.scale) ? ok(n, "both charts fit at 360 pixels at full size, and every control has room for a thumb") : fail(n, JSON.stringify(m));
+}, { wait: 6000, viewport: { width: 360, height: 740 } });
 
 // what a derivation looks like, in both themes, against the pictures in scripts/shots. Chromium only: each engine smooths
 // letters its own way. SMOKE_SHOTS=write takes new ones; look at them before they are committed.
 if (ENGINE === "chromium" && !(ONLY && !ONLY.test("2.5 shots")) && !(SKIP && SKIP.test("2.5 shots"))) {
   const n = "2.5 shots", dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "shots"); console.log(`\n${n}`);
-  for (const [id, at] of [["hydrogen", 14], ["balmer", 8], ["color", 7], ["filling", 11], ["slater", 9]]) for (const theme of ["dark", "light"]) {
+  for (const [id, at] of [["hydrogen", 14], ["balmer", 8], ["color", 7], ["filling", 11], ["slater", 9], ["nucleus", 15], ["cosmos", 15]]) for (const theme of ["dark", "light"]) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 1700 }, reducedMotion: "reduce", colorScheme: theme });
     await page.goto(`${ORIGIN}${BASE}app/#lab=math&derive=${id}&line=${at}`, { waitUntil: "load" }); await board(page);
     await page.evaluate((t) => { document.documentElement.setAttribute("data-theme", t); return document.fonts.ready; }, theme);

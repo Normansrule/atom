@@ -1729,6 +1729,13 @@
 "n": 1,
 "slice": "site"
 },
+"A change gives off energy when it moves particles up toward the peak. Small nuclei get there by joining, which is fusion. Large ones get there by splitting, which is fission. Iron and nickel have nowhere to go.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "A charge moving in a circle is accelerating, and accelerating charges give off light. How long would the orbit last?": {
 "in": [
 "app"
@@ -1868,6 +1875,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"A drop of liquid has no shells. Real nuclei are held extra tightly when protons or neutrons number 2, 8, 20, 28, 50, 82, or 126, and the formula misses that. It is poor for the lightest nuclei, where a drop of two or three particles means little. It names a best size but not a winner: measured, nickel-62 is held most tightly, just ahead of iron-58 and iron-56. Where the table of elements ends is still an open question.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "A field, and a ripple in it": {
 "in": [
@@ -2213,6 +2227,20 @@
 "n": 1,
 "slice": "labs"
 },
+"A particle at the surface has neighbors on one side only, so we counted too much. Subtract an amount that grows with the area. This is surface tension, and it hurts small nuclei most, because they are nearly all surface.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"A particle is also a wave, and a wave leaks a little way through a barrier. George Gamow worked out the chance in 1928. It rises steeply with the energy of the collision, and falls steeply with the charges. Here mu is the reduced mass and alpha is the strength of the electric force.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "A particle made of glue?": {
 "in": [
 "app"
@@ -2268,6 +2296,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"A proton does not push itself, so Z squared becomes Z times Z minus one. Put in the radius from line 2. Nothing here is fitted: the strength of the push follows from the size of the nucleus alone.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "A proton is more than three quarks": {
 "in": [
@@ -2431,6 +2466,13 @@
 "slice": "labs"
 },
 "A spectral line has almost exactly one wavelength. The sums shrink to the heights of the three curves at that one place.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"A star at least eight times as heavy as the Sun goes on: carbon, neon, oxygen, then silicon. Each fuel burns hotter and faster than the last. It stops at the iron peak, where fusion no longer pays. The core collapses, and the star explodes.": {
 "in": [
 "app"
 ],
@@ -2620,6 +2662,13 @@
 "n": 1,
 "slice": "site"
 },
+"Acharya, B., Aliotta, M., Balantekin, A. B., et al. (2025). Solar fusion III: New data and theory for hydrogen-burning stars. <i>Reviews of Modern Physics, 97</i>(3), 035002. https://doi.org/10.1103/8lm7-gs18": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Achieved": {
 "in": [
 "app"
@@ -2739,6 +2788,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Add electrons one at a time. Each square is a subshell, and it fills from the bottom. The small number is its turn under Madelung's rule.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Add energy": {
 "in": [
 "site"
@@ -2759,6 +2815,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Add the parts. Delta is a small extra: particles like to pair up, so it is positive when both numbers are even, negative when both are odd, and zero otherwise. This is the formula of Carl Friedrich von Weizsäcker, from 1935.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Add two neutrons to make carbon-14. Cosmic rays make it in the air, and its steady decay is the clock that dates wood and bone.": {
 "in": [
@@ -3169,6 +3232,13 @@
 "n": 1,
 "slice": "labs"
 },
+"An electron can only fall to a lower level, so it starts at least one level up.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "An electron circling {E}'s nucleus, slowed down about ten thousand trillion times so you can see it.": {
 "in": [
 "app"
@@ -3464,6 +3534,13 @@
 "n": 1,
 "slice": "site"
 },
+"Ask how the rate changes when the star gets slightly hotter. Near one temperature it grows as a power, and this is the power. The higher the barrier, the more a little heat matters.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Ask me": {
 "in": [
 "app"
@@ -3499,6 +3576,27 @@
 "n": 1,
 "slice": "labs"
 },
+"At n = {n}, the wave dies out. It is a real state of hydrogen, with an energy of {E} electronvolts.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"At n = {n}, the wave runs away, because ℓ must be smaller than n. An electron here would have no place it could be.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"At n = {n}, the wave runs away. It would put the electron infinitely far off, so hydrogen has no level at {E} electronvolts. Look for a value where it dies out.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "At roughly $27 million per gram, californium-252 is one of the most expensive substances ever produced. A single microgram is a usable neutron source.": {
 "in": [
 "app"
@@ -3526,6 +3624,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"At {w} nanometers, X is {x}, Y is {y}, and Z is {z}. The screen shows {c}.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "At-211 is under active investigation for targeted alpha therapy in cancer — an alpha emitter with a 7.2 hour half-life that can be attached to a tumor-seeking antibody.": {
 "in": [
@@ -4336,6 +4441,20 @@
 "n": 1,
 "slice": "site"
 },
+"Bethe, H. A. (1939). Energy production in stars. <i>Physical Review, 55</i>(5), 434–456. https://doi.org/10.1103/PhysRev.55.434": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"Bethe, H. A., &amp; Bacher, R. F. (1936). Nuclear physics A: Stationary states of nuclei. <i>Reviews of Modern Physics, 8</i>(2), 82–229. https://doi.org/10.1103/RevModPhys.8.82": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Between": {
 "in": [
 "app"
@@ -4476,6 +4595,13 @@
 ],
 "n": 3,
 "slice": "site"
+},
+"Bohr, N., &amp; Wheeler, J. A. (1939). The mechanism of nuclear fission. <i>Physical Review, 56</i>(5), 426–450. https://doi.org/10.1103/PhysRev.56.426": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Bohrium's oxychloride was studied in 2000 using only a handful of atoms, showing it behaves like a group 7 element alongside rhenium.": {
 "in": [
@@ -4962,6 +5088,13 @@
 "n": 2,
 "slice": "site"
 },
+"Burbidge, E. M., Burbidge, G. R., Fowler, W. A., &amp; Hoyle, F. (1957). Synthesis of the elements in stars. <i>Reviews of Modern Physics, 29</i>(4), 547–650. https://doi.org/10.1103/RevModPhys.29.547": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Burkert, V. D., Elouadrhiri, L., &amp; Girod, F. X. (2018). The pressure distribution inside the proton. <i>Nature, 557</i>, 396–399. https://doi.org/10.1038/s41586-018-0060-z": {
 "in": [
 "app",
@@ -4976,6 +5109,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"But protons push each other apart. To touch, they would need hundreds of times the energy that the heat of the Sun's core gives them. By the old physics, the Sun could not shine.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "But up close they act free": {
 "in": [
@@ -5474,6 +5614,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Carbon, nitrogen, and oxygen, percent of the gas": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Carbon-12 defines the atomic mass unit: its mass is exactly 12 u by construction. Carbon exists as diamond, graphite, graphene, nanotubes, and fullerenes, more allotropes than any other element.": {
 "in": [
 "app"
@@ -5488,6 +5635,13 @@
 ],
 "n": 2,
 "slice": "site"
+},
+"Carbon-nitrogen-oxygen cycle": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Carl Auer von Welsbach": {
 "in": [
@@ -5643,12 +5797,26 @@
 "n": 2,
 "slice": "labs"
 },
+"Chance to get through": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Chance to tunnel there": {
 "in": [
 "app"
 ],
 "n": 1,
 "slice": "site"
+},
+"Change the forces and watch the elements change with them. The line is the formula, the dots are measured, and the shaded band in the second chart holds every nucleus that keeps its last proton and neutron.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Changing this reloads the page and brings you back here.": {
 "in": [
@@ -5663,6 +5831,13 @@
 ],
 "n": 3,
 "slice": "labs"
+},
+"Charge felt": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Charge felt, the app": {
 "in": [
@@ -6851,6 +7026,13 @@
 "n": 1,
 "slice": "site"
 },
+"Deuterium takes a proton": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Deuterium, tritium, lithium, and a wall of tungsten.": {
 "in": [
 "app"
@@ -6956,6 +7138,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Distance from the nucleus, in Bohr radii": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Divide both sides by hc. Planck's constant and the speed of light cancel, and what is left is the Rydberg formula.": {
 "in": [
@@ -7259,6 +7448,13 @@
 "n": 1,
 "slice": "site"
 },
+"Dying stars throw this gas back into space, where starlight makes it glow. Every atom gives off its own colors, as hydrogen did in the first derivations. The green of a planetary nebula is oxygen, and oxygen is made in stars. Read the colors, and you read what was made.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Dysprosium lets neodymium magnets in electric-car motors and wind turbines survive heat; China, which dominates supply, put it under export licensing in April 2025.": {
 "in": [
 "app"
@@ -7307,6 +7503,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Each curve is stretched to fit": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Each line is one jump of an electron between two allowed energy levels, and the light carries off exactly the difference. The levels are set by the element's nuclear charge and its electrons, so no two elements have the same set of lines.": {
 "in": [
@@ -7421,6 +7624,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Electric push, percent of the real one": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Electrical wiring and motors — copper has the best conductivity of any affordable metal — plumbing, roofing, heat exchangers, brass and bronze, and antimicrobial touch surfaces.": {
 "in": [
@@ -7703,6 +7913,27 @@
 "n": 1,
 "slice": "derive"
 },
+"Energies in millions of electronvolts, from measured masses, calculated as this opened. They include the share that neutrinos carry away. Powers are for the Sun's center, and for 100 million degrees in the case of helium.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"Energies per particle in millions of electronvolts, calculated as this opened. Measured values come from the 2020 Atomic Mass Evaluation. Helium-4 is a closed shell, which a drop knows nothing about.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"Energies the heat gives": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Energy": {
 "in": [
 "app"
@@ -7745,6 +7976,13 @@
 "n": 1,
 "slice": "site"
 },
+"Energy of the collision, in thousands of electronvolts": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Energy of the gluon field": {
 "in": [
 "app"
@@ -7759,6 +7997,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Energy per particle, in millions of electronvolts": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Energy released, Q": {
 "in": [
 "app"
@@ -7772,6 +8017,13 @@
 ],
 "n": 2,
 "slice": "labs"
+},
+"Energy to remove one electron, in electronvolts": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Energy, electrode materials only": {
 "in": [
@@ -7828,6 +8080,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Epelbaum, E., Krebs, H., Lähde, T. A., Lee, D., &amp; Meißner, U.-G. (2013). Viability of carbon-based life as a function of the light quark mass. <i>Physical Review Letters, 110</i>(11), 112502. https://doi.org/10.1103/PhysRevLett.110.112502": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Equal numbers make a neutral atom.": {
 "in": [
@@ -8241,6 +8500,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Expand around equal numbers of each kind. The first part only adds to the volume term. The second part is always a cost, and it is smallest when the numbers are equal. If one stack is higher, turning its top particle into the other kind saves energy.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Experiment": {
 "in": [
@@ -9106,6 +9372,20 @@
 "n": 1,
 "slice": "app"
 },
+"From level {a} to level {b}: {lam} nanometers, {band}.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"From oxygen up, the formula is within {a} percent. Line 13 puts the best size at {b} particles, and the whole formula puts it at {c}. The size of the nucleus alone gives {d} for the strength of the electric push, and the fit to measured masses gives {e}.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "From the Big Bang to the ring on your finger.": {
 "in": [
 "app"
@@ -9600,6 +9880,13 @@
 "n": 2,
 "slice": "app"
 },
+"Gurney, R. W., &amp; Condon, E. U. (1929). Quantum mechanics and radioactive disintegration. <i>Physical Review, 33</i>(2), 127–140. https://doi.org/10.1103/PhysRev.33.127": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "H atom": {
 "in": [
 "app"
@@ -9783,6 +10070,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Heat the core of a star. The first chart shows two protons meeting: the energies they have, the chance to get through, and the narrow window where both are possible. The second shows the power from the chain and from the cycle.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Heat {name} or run a current through it and it glows in exactly these colors, the same everywhere in the universe. That is how we know what the stars are made of. Each line is one electron dropping between two levels, and the photon carries away the difference. {LNOTE}": {
 "in": [
 "site.js"
@@ -9796,6 +10090,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Heavier elements are built another way. A neutron has no charge, so nothing keeps it out. A nucleus takes in neutrons until it has too many. Then one turns into a proton, and the atom moves one place up the table.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Heavier particles pull harder": {
 "in": [
@@ -9845,6 +10146,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Helium weighs a little less than four hydrogen atoms. The difference, less than one percent, comes out as energy. That is why the Sun shines.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Helium's nucleus carries 2 positive charges, and each electron feels a little less than both: the other electron spends part of its time between it and the nucleus. Slater's rules estimate what is left, the effective charge.": {
 "in": [
@@ -10001,6 +10309,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Hold the total fixed and ask which number of protons binds best. Small nuclei want equal numbers. Large ones need extra neutrons, which add glue without adding push. This is the valley of stability, and a nucleus off to its side decays toward it.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Holmium atoms on magnesium oxide hold a magnetic bit up to about 35 kelvin; can single-atom magnets keep data stable at much warmer, more practical temperatures?": {
 "in": [
 "app"
@@ -10112,6 +10427,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"How does a star turn hydrogen into everything else?": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "How does beryllium hold up under years of neutron bombardment in a fusion blanket, as helium and tritium build up inside it?": {
 "in": [
@@ -11109,6 +11431,13 @@
 "n": 1,
 "slice": "labs"
 },
+"It depends on the wait between neutrons. In aging stars the wait is years, so nearly every decay happens first. This slow process makes much of the barium and lead. When neutron stars merge, neutrons pour in within a second. This rapid process is thought to make most of the gold and uranium. Whether rare supernovas help is an open question.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "It has more neutrons than {el} can hold steadily, so a neutron will turn into a proton (beta-minus decay), making {lc}-{a}.": {
 "in": [
 "app"
@@ -11364,6 +11693,13 @@
 "n": 2,
 "slice": "site"
 },
+"Johnson, J. A. (2019). Populating the periodic table: Nucleosynthesis of the elements. <i>Science, 363</i>(6426), 474–478. https://doi.org/10.1126/science.aau9540": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Johnson, R. D., III (Ed.). (2022). <i>NIST computational chemistry comparison and benchmark database</i> (NIST Standard Reference Database 101, Release 22) [Data set]. National Institute of Standards and Technology. https://doi.org/10.18434/T47C7Z": {
 "in": [
 "app",
@@ -11578,6 +11914,13 @@
 ],
 "n": 7,
 "slice": "site"
+},
+"Lands on level": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Language and display": {
 "in": [
@@ -12799,7 +13142,7 @@
 "app",
 "site"
 ],
-"n": 6,
+"n": 7,
 "slice": "site"
 },
 "Measured (AME2020): {nf} MeV.": {
@@ -13033,6 +13376,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Millions of degrees": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Mineral sands: Australia, South Africa, Mozambique, China, Kenya. Sponge metal: China, Japan, Russia, Kazakhstan.": {
 "in": [
@@ -13308,6 +13658,13 @@
 ],
 "n": 2,
 "slice": "labs"
+},
+"Most fusion happens near {a} thousand electronvolts, though the average collision has only {b}. The chain's power grows as temperature to the {c}, and the cycle's as temperature to the {d}. The cycle gives {e} percent of the energy.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Most helium is older than any star. Switch to Origins and pick the Big Bang.": {
 "in": [
@@ -13622,7 +13979,7 @@
 "in": [
 "app"
 ],
-"n": 4,
+"n": 5,
 "slice": "labs"
 },
 "Neutrons N": {
@@ -13757,6 +14114,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Nitrogen has seven times the charge of a proton, so its barrier is far higher. The power jumps from about 4 to about 20. A star slightly heavier and hotter than the Sun runs mainly on the cycle, and the Sun mainly on the chain.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Nitrogen has three bonds and one lone pair. Four groups make a tetrahedron again, but one corner holds only the lone pair, so the atoms form a short pyramid with nitrogen on top.": {
 "in": [
@@ -13911,6 +14275,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"No two neutrons can share one quantum state, and no two protons can either. So each kind stacks up in levels of its own. This is the energy of motion of two such stacks in one box. C is a constant.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "No value": {
 "in": [
@@ -14220,6 +14591,13 @@
 "n": 1,
 "slice": "site"
 },
+"Now share the energy out among the particles. For a first look, take equal numbers of protons and neutrons. The surface cost shrinks as the nucleus grows, but the electric cost keeps rising. Somewhere between, there is a best size.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Now switch to sodium-ion: cheaper and more abundant, a little heavier.": {
 "in": [
 "app"
@@ -14330,7 +14708,7 @@
 "app",
 "site"
 ],
-"n": 8,
+"n": 9,
 "slice": "site"
 },
 "Nucleus / atom volume": {
@@ -14353,6 +14731,20 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Number of electrons": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"Number of protons": {
+"in": [
+"app"
+],
+"n": 3,
+"slice": "derive"
 },
 "Number of questions": {
 "in": [
@@ -15675,6 +16067,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Pick the level the electron leaves and the level it lands on. Each landing level has a series of lines of its own, and only one series falls where eyes can see.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Pick thorium. Its nucleus holds the first nuclear clocks, reported in October 2026.": {
 "in": [
 "app"
@@ -15935,6 +16334,13 @@
 "n": 1,
 "slice": "site"
 },
+"Power of the temperature": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Practically stable": {
 "in": [
 "app"
@@ -16139,6 +16545,13 @@
 "n": 1,
 "slice": "site"
 },
+"Proton-proton chain": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Proton: up, up, down = +1": {
 "in": [
 "app"
@@ -16150,7 +16563,7 @@
 "in": [
 "app"
 ],
-"n": 2,
+"n": 3,
 "slice": "labs"
 },
 "Protons Z": {
@@ -16166,6 +16579,20 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"Protons and neutrons": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"Protons push each other apart, and that force does reach across the whole nucleus. Build a ball of charge one thin shell at a time. Each new shell is pushed by all the charge already there. Adding up the work gives the factor of three fifths.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Protons →": {
 "in": [
@@ -16911,6 +17338,13 @@
 "n": 1,
 "slice": "app"
 },
+"Response of the standard eye": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Review": {
 "in": [
 "app"
@@ -17049,7 +17483,7 @@
 "app",
 "site"
 ],
-"n": 2,
+"n": 3,
 "slice": "site"
 },
 "Rotate": {
@@ -17476,6 +17910,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Set the energy anywhere, even between the levels, and let the equation grow the wave outward from the nucleus. The number n here may be any number at all.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Set to {t} for {gpu}.": {
 "in": [
 "site.js"
@@ -17577,6 +18018,13 @@
 "slice": "labs"
 },
 "Shielding, size, and ionization energy": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"Shoot electrons at nuclei and they all turn out to be equally dense. So the volume grows in step with the number of particles, and the radius with its cube root. That is how a drop of liquid behaves, so treat the nucleus as one. This is a model, not an exact law.": {
 "in": [
 "app"
 ],
@@ -17881,6 +18329,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Slide through the spectrum. The three curves say how strongly each wavelength excites the standard eye, and the square is the color your screen makes of it.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Slide time forward until a quarter of the carbon-14 is left. That takes two half-lives, about 11,400 years.": {
 "in": [
@@ -18324,6 +18779,13 @@
 "n": 1,
 "slice": "site"
 },
+"Stars with some carbon have a second way, the carbon-nitrogen-oxygen (CNO) cycle. Carbon takes in four protons one by one and comes back at the end, so it is not used up. The step from nitrogen-14 is the slowest, so nitrogen piles up. Most of the nitrogen in the air was made this way.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Start": {
 "in": [
 "app"
@@ -18332,6 +18794,13 @@
 "slice": "labs"
 },
 "Start a new row at each s subshell and count the places in between. These are the lengths of the rows of the periodic table. The rule explains its shape.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"Start again": {
 "in": [
 "app"
 ],
@@ -18408,6 +18877,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Starts at level": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "State": {
 "in": [
 "app"
@@ -18449,6 +18925,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Step": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Step {MA} of {length} · {kind}": {
 "in": [
@@ -18547,6 +19030,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Stretch the drop a little, by an amount epsilon. The surface pulls it back and the charge pushes it on. When the push wins, the nucleus splits at once. The limit is the same number as the best size in line 13, and it is why the table of elements must end somewhere.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Stretch the tube": {
 "in": [
@@ -18687,6 +19177,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Surface cost, percent of the real one": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Swap the positive electrode for lithium iron phosphate: a lower voltage, but no cobalt and much safer.": {
 "in": [
@@ -18957,6 +19454,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Temperature, in millions of degrees": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Ten steps": {
 "in": [
@@ -19343,6 +19847,13 @@
 "n": 1,
 "slice": "site"
 },
+"The Big Bang left mostly hydrogen, with some helium and a trace of lithium. Stars made nearly everything else. They begin here: four hydrogen nuclei become one helium nucleus. Two protons turn into neutrons on the way, and each gives off a positron and a neutrino.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "The Big Bang should have made equal amounts of matter and antimatter. Antihydrogen falls down, not up (2023, measured to about 20%), and the missing asymmetry is still missing.": {
 "in": [
 "site"
@@ -19583,10 +20094,11 @@
 },
 "The app": {
 "in": [
+"app",
 "teachers",
 "handout"
 ],
-"n": 2,
+"n": 4,
 "slice": "site"
 },
 "The app opens on the same living table.": {
@@ -19652,6 +20164,13 @@
 "n": 1,
 "slice": "labs"
 },
+"The best size is {a} particles, near {E}. Lighter nuclei gain by joining, and heavier ones by splitting.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "The blur on the stage is not a photograph and not a fog. It is a <b>map of chance</b>: bright where the electron is likely to be found, dark where it almost never is. Drag to rotate it.": {
 "in": [
 "app"
@@ -19672,6 +20191,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"The chain and the cycle give off the same energy, because both turn four hydrogen atoms into one of helium. By these formulas the cycle takes over at about {a} million degrees. The Sun's center is at about {b} million.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "The chain ends at {iso}, which is stable. It took {a, plural, one {# alpha decay} other {# alpha decays}} and {b, plural, one {# beta decay} other {# beta decays}} to get here from {start}.": {
 "in": [
@@ -20043,6 +20569,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"The formula for the window treats the strength of the nuclear force as constant over a narrow range of energies, and leaves out the electrons that shield the charges a little. Neutrinos carry off part of the energy, which never warms the star. The chain also has side branches, which are left out here. The shares of the rapid process that come from merging neutron stars and from rare supernovas are still being measured.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "The gaps are real: nodes": {
 "in": [
@@ -20494,6 +21027,13 @@
 "n": 1,
 "slice": "labs"
 },
+"The peak is where the slope is zero. It comes out at about 50 particles. With the extra neutrons that real nuclei have, it moves up to about 60, where iron and nickel are. Surface tension against electric push decides it.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "The periodic table": {
 "in": [
 "app"
@@ -20542,6 +21082,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"The proton-proton chain does the job in steps. The first step is very slow, because a proton must turn into a neutron during the collision, and only the weak force can do that. A proton in the Sun's core waits billions of years for it. This is why the Sun lasts. For it, the power is about 4.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "The protons all repel each other electrically, hard. They do not fly apart because a much stronger, very short-range <b>nuclear force</b> glues neighboring nucleons together. It only reaches across about one ball, which is why big nuclei get shaky.": {
 "in": [
@@ -20619,6 +21166,20 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"The rule expects {c}, so this element breaks it.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"The rule gets it right.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "The rule has exceptions. In chromium, 4s and 3d lie very close together. Six electrons can then spread over six orbitals with their spins the same way, which keeps them apart and lowers the energy. So one electron leaves 4s.": {
 "in": [
@@ -20816,6 +21377,13 @@
 "n": 1,
 "slice": "labs"
 },
+"The strong force reaches only as far as the nearest neighbors. Each particle inside holds on to the same few others, however big the drop is. So the energy grows in step with the number of particles.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "The strong red line is the crimson of a lithium flame.": {
 "in": [
 "site.js"
@@ -21000,6 +21568,13 @@
 "n": 1,
 "slice": "site"
 },
+"The wave": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "The wavefunction is a complex wave, and the color is its <b>phase</b>. In one state the phase only turns in place, faster for the tightly bound levels, and the shape never moves. Opposite colors are opposite signs, which is what lets two atoms' orbitals add up into a bond or cancel. Mix two states on the <b>Orbital</b> tab and watch the cloud start to slosh: that motion is how an atom shines.": {
 "in": [
 "app"
@@ -21027,6 +21602,27 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"The whole chain": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"The whole cycle": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"The window is centered where the product is largest, so set the slope to zero. In the Sun this energy is about three times the average, but far below the top of the barrier.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "The workbench is not available here.": {
 "in": [
@@ -21126,6 +21722,13 @@
 "n": 1,
 "slice": "labs"
 },
+"These are the real forces.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "These violet, blue, and green lines light every fluorescent tube; the coating turns mercury&rsquo;s ultraviolet into white.": {
 "in": [
 "site.js"
@@ -21179,7 +21782,7 @@
 "in": [
 "app"
 ],
-"n": 3,
+"n": 5,
 "slice": "derive"
 },
 "This derivation leaves out the electron's spin, relativity, and the Lamb shift, so the energies differ from the measured ones by about one part in a hundred thousand. Only an atom with one electron can be solved exactly like this. For every other atom, Atom's orbitals are approximations.": {
@@ -21209,6 +21812,20 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"This is that cost, written with A and Z. Motion explains only about half of the measured amount. The other half comes from the force itself, which pulls harder between unlike particles. So a with a small A is fitted to measured masses.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"This is the center of the Sun. Over the whole Sun the cycle gives only about 1 percent, because most of the fusion happens where it is cooler.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "This is the crisis physicists faced around 1911, after Rutherford found the nucleus. Classical physics predicts collapse; real atoms are stable. The rest of this tab is how that was fixed.": {
 "in": [
@@ -21377,6 +21994,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Three helium-4 make carbon": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Three lanes across a field of dots. A photon crosses at a steady speed. An electron and a top quark get the same push again and again: the electron jumps ahead each time, and the top quark, carrying a crowd of dots, barely moves.": {
 "in": [
@@ -21671,7 +22295,7 @@
 "in": [
 "app"
 ],
-"n": 2,
+"n": 3,
 "slice": "labs"
 },
 "Try it again": {
@@ -21800,6 +22424,13 @@
 "n": 1,
 "slice": "app"
 },
+"Two chances multiply. Fast collisions are rare: that is the first part, from the heat. Slow ones hardly ever get through: that is the second. Only a narrow window of energies between them does the work.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Two effective charges are quoted because they do two different jobs. <b>Z<sub>eff</sub></b> is Slater’s screened nuclear charge and sets the energy. <b>Z<sub>radial</sub> = Z<sub>eff</sub>(n/n*)²</b> is what the radial function is actually drawn with, because Slater’s rules are defined against an effective principal quantum number n*, and a hydrogenic orbital drawn at integer n with the raw Z<sub>eff</sub> comes out n²/n*² times too large — a factor of 2.65 by the seventh shell. The node structure is untouched: R<sub>nl</sub> is the exact hydrogenic function and still has n−l−1 zeros.": {
 "in": [
 "app"
@@ -21834,6 +22465,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"Two helium-3 join": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Two hydrogen atoms share their two electrons in one bond. Two identical atoms pull equally, so the bond isn't polar at all.": {
 "in": [
@@ -21911,6 +22549,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Two protons join": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Two protons touching repel with about a million electron-volts. Something stronger and very short-ranged must hold them: the strong force. Yukawa's 1935 idea gives its range from the mass of the particle that carries it, the pion. Look deeper and each proton and neutron is three quarks bound by gluons, and almost all of their mass is the energy of the quarks' motion and of the gluon field, not the quarks' own masses.": {
 "in": [
@@ -22391,6 +23036,20 @@
 "n": 1,
 "slice": "labs"
 },
+"Walk along the table. The first chart shows the charge that the outermost electron feels, and the second the measured energy to remove it. They rise and fall together.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"Wang, M., Huang, W. J., Kondev, F. G., Audi, G., &amp; Naimi, S. (2021). The AME 2020 atomic mass evaluation (II). Tables, graphs and references. <i>Chinese Physics C, 45</i>(3), 030003. https://doi.org/10.1088/1674-1137/abddaf": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Wang, M., Huang, W. J., Kondev, F. G., Audi, G., &amp; Naimi, S. (2021). The AME 2020 atomic mass evaluation (II): Tables, graphs and references. <i>Chinese Physics C, 45</i>(3), 030003. https://doi.org/10.1088/1674-1137/abddaf": {
 "in": [
 "app",
@@ -22413,12 +23072,26 @@
 "n": 1,
 "slice": "labs"
 },
+"Watts from each kilogram": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Wavelength": {
 "in": [
 "app"
 ],
 "n": 1,
 "slice": "labs"
+},
+"Wavelength in nanometers": {
+"in": [
+"app"
+],
+"n": 3,
+"slice": "derive"
 },
 "Wavelength in orbit 1": {
 "in": [
@@ -22484,6 +23157,13 @@
 "n": 1,
 "slice": "site"
 },
+"Weigh a nucleus, then weigh its loose parts. The parts are always heavier. The missing mass left as energy when they came together, and it takes the same energy to pull them apart again. This is how the binding energy is measured. The rest of this derivation tries to predict it.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Weighing the neutrino": {
 "in": [
 "app"
@@ -22497,6 +23177,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"What decides which nuclei hold together, and how tightly?": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "What do osmium isotope records in ocean sediments reveal about how fast continents weathered during past climate shifts?": {
 "in": [
@@ -22689,6 +23376,13 @@
 "n": 1,
 "slice": "app"
 },
+"When the hydrogen in its core runs out, the core shrinks and heats up to about 100 million degrees. Two helium nuclei make beryllium-8, which falls apart almost at once. Now and then a third arrives in time. Fred Hoyle predicted that carbon must have a level at just the right energy to help, and it was found.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "When the second is redefined, a step now aimed at 2030, should it rest on one optical clock element or on an average of several?": {
 "in": [
 "app"
@@ -22730,6 +23424,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Where fusion happens": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Where is almost all of {el}'s mass?": {
 "in": [
@@ -22787,6 +23488,13 @@
 ],
 "n": 4,
 "slice": "site"
+},
+"Where the elements come from": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Where the mass comes from": {
 "in": [
@@ -23026,6 +23734,13 @@
 "n": 1,
 "slice": "site"
 },
+"Why iron holds together best": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Why is there matter at all?": {
 "in": [
 "site"
@@ -23151,6 +23866,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"With so little push there is no best size. Every nucleus would gain by growing, and fusion would pay forever.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "With the light rare earths, but geochemically distinctive: europium alone forms a 2+ ion that substitutes into plagioclase feldspar, so it gets separated from its neighbors during melting.": {
 "in": [
@@ -24666,6 +25388,13 @@
 "n": 1,
 "slice": "site"
 },
+"cost of the surface": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "costs {sci} J": {
 "in": [
 "app"
@@ -25018,6 +25747,27 @@
 "n": 1,
 "slice": "site"
 },
+"energy at which most fusion happens": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"energy given off": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"energy of a collision": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "energy of the electron": {
 "in": [
 "app"
@@ -25045,6 +25795,20 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"energy that holds the nucleus together": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"energy that measures the electric barrier": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "energy to remove one electron": {
 "in": [
@@ -25663,6 +26427,13 @@
 "n": 2,
 "slice": "labs"
 },
+"infrared, which eyes cannot see": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "insulated windows": {
 "in": [
 "app"
@@ -25886,6 +26657,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"light that eyes can see": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "lighter flints": {
 "in": [
@@ -26183,6 +26961,13 @@
 "n": 1,
 "slice": "app"
 },
+"n, which sets the energy": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "near the peak, the most tightly bound region": {
 "in": [
 "app"
@@ -26478,7 +27263,21 @@
 "n": 1,
 "slice": "derive"
 },
+"number of neutrons": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "number of protons": {
+"in": [
+"app"
+],
+"n": 2,
+"slice": "derive"
+},
+"number of protons and neutrons": {
 "in": [
 "app"
 ],
@@ -26869,6 +27668,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"power of the temperature": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "praseodymium oxide": {
 "in": [
@@ -27487,6 +28293,13 @@
 "n": 1,
 "slice": "labs"
 },
+"strength of the electric push": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "stretched leg": {
 "in": [
 "app"
@@ -27612,6 +28425,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"temperature": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "terbium oxide": {
 "in": [
@@ -28264,6 +29084,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"ultraviolet, which eyes cannot see": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "under {n} eV": {
 "in": [
@@ -28929,6 +29756,20 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"{E} has {z, plural, one {# proton} other {# protons}}. Electrons in the same shell hide {a}, the next shell in hides {b}, and deeper ones hide {c}. The outermost electron feels {d}.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"{E}: {c}.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "{Iso} decays by {mode} to {next}, with a half-life of {hl}.": {
 "in": [
@@ -30109,6 +30950,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"ℓ, how much it circles the nucleus": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "← fission": {
 "in": [

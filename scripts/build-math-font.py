@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, "docs", "assets", "fonts", "stix-math.woff2"); APP = os.path.join(HERE, "app", "atom.html")
 FACE = re.compile(r'(@font-face\{font-family:"Atom Math";src:url\(data:font/woff2;base64,)([A-Za-z0-9+/=]*)(\))')
 LATIN = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"; GREEK = "αβγδεζηθικλμνξοπρςστυφχψωΓΔΘΛΞΠΣΦΨΩϑϕϵ"
-OTHER = "\u02c9\u22230123456789 +−-±∓×·⋅/=≠≈≡<>≤≥≪≫∝∼()[]{}|‖⟨⟩,.;:!′″∂∇∫∮∑∏√∞ℏℓ†°…⋯→←↔⇒∈∉∘∗*⁡⁢⁣\u2061\u2062\u2063\u2009"
+OTHER = "\u02c9\u22230123456789 +−-±∓×·⋅/=≠≈≡<>≤≥≪≫∝∼()[]{}|‖⟨⟩,.;:!′″∂∇∫∮∑∏√∞ℏℓ†°…⋯→←↔⇌⇒∈∉∘∗*⁡⁢⁣\u2061\u2062\u2063\u2009"
 def italic(c):
     """the character a browser draws for a single letter in <mi>: the italic one from the math alphabets"""
     i = LATIN.find(c)
