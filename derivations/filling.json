@@ -1,0 +1,100 @@
+{
+  "id": "filling",
+  "order": 4,
+  "title": "The order electrons fill an atom",
+  "question": "Why does the 4s subshell fill before 3d, and why do chromium and copper break the rule?",
+  "symbols": {
+    "n": {
+      "tex": "n",
+      "name": "number of the shell",
+      "color": "p"
+    },
+    "l": {
+      "tex": "\\ell",
+      "name": "kind of subshell: 0 is s, 1 is p, 2 is d, 3 is f",
+      "color": "math"
+    },
+    "m": {
+      "tex": "m",
+      "name": "which orbital of the subshell",
+      "color": "e"
+    },
+    "N": {
+      "tex": "N",
+      "name": "number of electrons that fit",
+      "color": "hear"
+    },
+    "E": {
+      "tex": "E",
+      "name": "energy of the electron",
+      "color": "bench"
+    }
+  },
+  "lines": [
+    {
+      "tex": "\\sym{m} = -\\sym{l}, \\ldots, 0, \\ldots, +\\sym{l}",
+      "why": "Start from what Schrödinger's equation allows. A subshell with a given ℓ has one orbital for each value of m. Count them: there are 2ℓ + 1."
+    },
+    {
+      "tex": "\\sym{N}_{\\sym{l}} = 2(2\\sym{l}+1)",
+      "why": "Two electrons fit in each orbital, one for each direction of spin. That is Pauli's exclusion principle. So an s subshell holds 2 electrons, p holds 6, d holds 10, and f holds 14."
+    },
+    {
+      "tex": "\\sym{N}_{\\sym{n}} = \\sum_{\\sym{l}=0}^{\\sym{n}-1} 2(2\\sym{l}+1) = 2\\sym{n}^2",
+      "why": "Add up all the subshells of one shell. The first four shells hold 2, 8, 18, and 32 electrons."
+    },
+    {
+      "tex": "\\sym{E}_{\\sym{n}} = -\\frac{R_y}{\\sym{n}^2} \\quad\\rightarrow\\quad \\sym{E}_{\\sym{n}\\sym{l}} \\approx -\\frac{R_y}{(\\sym{n}-\\delta_{\\sym{l}})^2}",
+      "why": "In hydrogen, the energy depends on n alone. With more electrons, each hides part of the nucleus from the others. An outer electron that dips inside the inner ones feels a stronger pull, and that lowers its energy. The Greek letter δ stands for how much, and R with a small y is hydrogen's binding energy."
+    },
+    {
+      "tex": "\\delta_0 > \\delta_1 > \\delta_2 > \\delta_3",
+      "why": "An s electron dips closest to the nucleus, then p, then d, then f. So within one shell, s has the lowest energy. For 4s the dip matters so much that in potassium it ends up below 3d."
+    },
+    {
+      "tex": "\\sym{n}+\\sym{l} \\quad\\rightarrow\\quad 1, 2, 3, 4, 5, 6, 7, 8",
+      "why": "Now a step that is not a proof. Measured atoms show a pattern: the subshell with the smaller n + ℓ fills first. This is Madelung's rule. Physicists still argue about how fully it follows from Schrödinger's equation."
+    },
+    {
+      "tex": "\\sym{n}+\\sym{l} = \\sym{n}'+\\sym{l}' \\quad\\Rightarrow\\quad \\min(\\sym{n}, \\sym{n}')",
+      "why": "When two subshells tie, the one with the smaller n fills first. For example, 2p and 3s both add up to 3, and 2p fills first."
+    },
+    {
+      "tex": "\\begin{array}{l} \\mathrm{1s,\\; 2s,\\; 2p,\\; 3s,\\; 3p,\\; 4s,\\; 3d,\\; 4p,} \\\\ \\mathrm{5s,\\; 4d,\\; 5p,\\; 6s,\\; 4f,\\; 5d,\\; 6p,\\; \\ldots} \\end{array}",
+      "why": "Put the two parts of the rule together, and this is the order. For 4s, n + ℓ is 4 + 0. For 3d, it is 3 + 2. So 4s fills first."
+    },
+    {
+      "tex": "2, \\; 8, \\; 8, \\; 18, \\; 18, \\; 32, \\; 32",
+      "why": "Start a new row at each s subshell and count the places in between. These are the lengths of the rows of the periodic table. The rule explains its shape."
+    },
+    {
+      "tex": "\\mathrm{Cr}: \\quad \\sym{E}(3\\mathrm{d}^5\\,4\\mathrm{s}^1) < \\sym{E}(3\\mathrm{d}^4\\,4\\mathrm{s}^2)",
+      "why": "The rule has exceptions. In chromium, 4s and 3d lie very close together. Six electrons can then spread over six orbitals with their spins the same way, which keeps them apart and lowers the energy. So one electron leaves 4s."
+    },
+    {
+      "tex": "\\mathrm{Cu}: \\quad \\sym{E}(3\\mathrm{d}^{10}\\,4\\mathrm{s}^1) < \\sym{E}(3\\mathrm{d}^9\\,4\\mathrm{s}^2)",
+      "why": "By copper, the extra protons have pulled 3d below 4s. Filling 3d completely costs less than keeping a pair in 4s."
+    }
+  ],
+  "check": "filling",
+  "limit": "Madelung's rule is a pattern, not a law. It says which subshell fills next, not which electron leaves first: iron fills 4s before 3d and loses its 4s electrons first. The reasons given for the exceptions are simplified. In the heaviest elements, relativity shifts the levels too.",
+  "sources": [
+    "madelung1936",
+    "allen2002",
+    "pdg2024"
+  ],
+  "now": [
+    {
+      "st": "measured",
+      "text": "Does the table still work at its bottom edge? For the first time, molecules that hold nobelium, element 102, have been identified directly, one atom at a time, by weighing them. The same method can now test whether the heaviest elements still belong in the columns where we put them.",
+      "cite": "Pore et al., Nature 644 (2025)",
+      "url": "https://doi.org/10.1038/s41586-025-09342-y"
+    },
+    {
+      "st": "open",
+      "text": "Lawrencium, element 103, lets go of its last electron at only about 4.96 electronvolts. That matches calculations with relativity, in which the electron sits in 7p, where Madelung's rule says 6d. Only a few atoms at a time have ever been studied, so no one has seen the arrangement itself.",
+      "cite": "Sato et al., Nature 520, 209 (2015)",
+      "url": "https://doi.org/10.1038/nature14342"
+    }
+  ]
+}

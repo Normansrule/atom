@@ -1,0 +1,79 @@
+{
+  "id": "color",
+  "order": 3,
+  "title": "From a wavelength to a color",
+  "question": "How does Atom know what color a spectral line looks?",
+  "symbols": {
+    "lam": {
+      "tex": "\\lambda",
+      "name": "wavelength of the light",
+      "color": "math"
+    },
+    "X": {
+      "tex": "X",
+      "name": "how strongly the light excites the first standard curve",
+      "color": "qr"
+    },
+    "Y": {
+      "tex": "Y",
+      "name": "the second curve, which also measures brightness",
+      "color": "qg"
+    },
+    "Z": {
+      "tex": "Z",
+      "name": "the third curve",
+      "color": "qb"
+    },
+    "M": {
+      "tex": "M",
+      "name": "table that turns X, Y, and Z into a screen's red, green, and blue",
+      "color": "bench"
+    }
+  },
+  "lines": [
+    {
+      "tex": "\\begin{array}{l} \\sym{X} = \\int S(\\sym{lam})\\,\\bar{x}(\\sym{lam})\\,d\\sym{lam} \\\\ \\sym{Y} = \\int S(\\sym{lam})\\,\\bar{y}(\\sym{lam})\\,d\\sym{lam} \\\\ \\sym{Z} = \\int S(\\sym{lam})\\,\\bar{z}(\\sym{lam})\\,d\\sym{lam} \\end{array}",
+      "why": "Start with the eye. In the 1920s, people with normal color vision matched lights by mixing three others. The three curves with a bar, agreed in 1931 by the International Commission on Illumination (CIE), sum up their matches. S is how much light there is at each wavelength."
+    },
+    {
+      "tex": "\\sym{X} : \\sym{Y} : \\sym{Z} = \\bar{x}(\\sym{lam}) : \\bar{y}(\\sym{lam}) : \\bar{z}(\\sym{lam})",
+      "why": "A spectral line has almost exactly one wavelength. The sums shrink to the heights of the three curves at that one place."
+    },
+    {
+      "tex": "x = \\frac{\\sym{X}}{\\sym{X}+\\sym{Y}+\\sym{Z}}, \\qquad y = \\frac{\\sym{Y}}{\\sym{X}+\\sym{Y}+\\sym{Z}}",
+      "why": "Divide by the total to take the brightness out. The two numbers x and y name the color itself, and they are what the check below compares."
+    },
+    {
+      "tex": "\\begin{pmatrix} R \\\\ G \\\\ B \\end{pmatrix} = \\sym{M}\\begin{pmatrix} \\sym{X} \\\\ \\sym{Y} \\\\ \\sym{Z} \\end{pmatrix}",
+      "why": "A screen makes colors from its own red, green, and blue lights. The standard for screens, called sRGB, says exactly which red, green, and blue those are, and that fixes the nine numbers in M."
+    },
+    {
+      "tex": "C = \\max(0, R), \\; \\max(0, G), \\; \\max(0, B)",
+      "why": "A pure spectral color is stronger than any screen can show, so at least one of the three comes out negative. A screen cannot shine less than nothing. Set the negative ones to zero and accept a color a little paler than the real one."
+    },
+    {
+      "tex": "C \\rightarrow \\frac{C}{\\max(R, G, B)}",
+      "why": "Make the strongest of the three as bright as the screen allows. How bright the line really is gets shown in another way."
+    },
+    {
+      "tex": "V = \\frac{211\\,C^{5/12} - 11}{200}",
+      "why": "Screens do not brighten in step with the number they are sent. The standard gives this curve to correct for it, with a short straight piece near black. V is the number that reaches the screen."
+    }
+  ],
+  "check": "color",
+  "limit": "No screen can show a pure spectral color, so these are the closest it can come. The curves describe an average eye, and yours may differ. Atom draws the three curves with a published formula that follows the table closely, not exactly. It also dims colors near both ends of what an eye can see.",
+  "sources": [
+    "cie2019",
+    "wyman2013",
+    "srgb1999",
+    "nistAsd"
+  ],
+  "now": [
+    {
+      "st": "measured",
+      "text": "Can you see a color outside every curve above? Researchers used a laser to light up thousands of single cells in the eye, aiming only at the cones for medium wavelengths. No natural light can do that, because it always excites the others too. People described a blue-green stronger than any they knew. No screen can show it.",
+      "cite": "Fong et al., Science Advances 11 (2025)",
+      "url": "https://doi.org/10.1126/sciadv.adu1052"
+    }
+  ]
+}

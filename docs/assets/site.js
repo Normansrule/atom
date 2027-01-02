@@ -8,7 +8,7 @@
 
    One fixed stage behind the page, drawn by three layers:
      glA, glB   AtomGL, the same ray-marcher the app ships (atom-engines.js is
-                cut out of the app by scripts/sync-from-lab.sh). Two of them,
+                cut out of the app by scripts/extract-site.sh). Two of them,
                 so one cloud can cross-fade into the next.
      glField    the gluon field: constant-width flux tubes in color charge,
                 and the vacuum's fluctuating glue around them.

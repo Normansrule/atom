@@ -93,7 +93,7 @@ def fnv(key, salt=0):
 SOURCES = [("app/atom.html", "app"), ("docs/index.html", "site"), ("docs/teachers.html", "teachers"), ("docs/404.html", "404"),
            ("docs/assets/site.js", "site.js"), ("docs/assets/deep.js", "deep.js"), ("docs/handout.html", "handout")]
 SITE_PARTS = ["docs/assets/atom-i18n.js", "docs/assets/atom-data.js", "docs/assets/atom-engines.js", "docs/assets/atom-ptable.js"]
-LABS_PART = "docs/assets/atom-labs.js"
+LABS_PART = "docs/assets/atom-labs.js"; DERIVE_PART = "docs/assets/atom-derive.js"
 
 def extract(repo):
     cat = {}; unreadable = []; problems = []
@@ -113,10 +113,11 @@ def extract(repo):
             if tag not in e["in"]: e["in"].append(tag)
     site = set(); labs = set()
     for rel in SITE_PARTS: site |= set(keys_from_js(read(rel)))
-    labs |= set(keys_from_js(read(LABS_PART)))
+    labs |= set(keys_from_js(read(LABS_PART))); derive = set(keys_from_js(read(DERIVE_PART)))
     for k, e in cat.items():
         if k in site or any(t != "app" for t in e["in"]): e["slice"] = "site"
         elif k in labs: e["slice"] = "labs"
+        elif k in derive: e["slice"] = "derive"
         else: e["slice"] = "app"
     for k in cat:
         if k != k.strip(): problems.append("a key begins or ends with a space (keep the space in the code, outside TT): %r" % k[:70])
@@ -141,7 +142,14 @@ def catalog(repo):
 
 # ------------------------------------------------------------------ packs
 def pack_path(repo, code): return os.path.join(repo, "i18n", code + ".json")
-def pack_codes(repo): return sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(repo, "i18n", "*.json")) if not p.endswith(".catalog.json"))
+def pack_codes(repo): return sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(repo, "i18n", "*.json")) if not p.endswith((".catalog.json", "draft.json")))
+def drafts(repo, cat):
+    """the keys i18n/draft.json lets wait for a translation: whole slices, and sentences named one by one"""
+    p = os.path.join(repo, "i18n", "draft.json")
+    if not os.path.exists(p): return set()
+    d = json.load(open(p, encoding="utf-8")); gone = [k for k in d.get("keys", []) if k not in cat]
+    if gone: sys.exit("i18n/draft.json names sentences no page has: %r" % gone[:3])
+    return set(d.get("keys", [])) | {k for k in cat if cat[k]["slice"] in d.get("slices", [])}
 def load_pack(repo, code): return json.load(open(pack_path(repo, code), encoding="utf-8"))
 def save_pack(repo, code, p):
     order = ["meta", "el", "art", "forms", "terms", "t", "s", "g"]
@@ -265,15 +273,15 @@ def is_passthrough(k):
     return bool(CITATION.search(k) or CODEISH.match(k) or len(prose_words(k)) < 3)
 
 TAGRX = re.compile(r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$")
-def check(repo, code, quiet=False):
-    cat, _ = catalog(repo)
+def check(repo, code, quiet=False, release=False):
+    cat, _ = catalog(repo); waits = set() if release else drafts(repo, cat)
     p = load_pack(repo, code)
     t = p.get("t", {}); s = p.get("s", {}); el = p.get("el") or []; g = p.get("g", {}); meta = p.get("meta") or {}
     problems = []
     # the forms of names this language declares (meta.forms); "the" may also come from the articles
     declared = set(meta.get("forms") or []) | ({"the"} if p.get("art") or "the" in (p.get("forms") or {}) else set())
     if code != "en" and not t: problems.append(("no-translations", code))
-    missing = [] if code == "en" else [k for k in cat if k not in t]   # English is the key itself; its pack carries only s and g
+    every = [] if code == "en" else [k for k in cat if k not in t]; missing = [k for k in every if k not in waits]   # English is the key itself; its pack carries only s and g
     stale = [k for k in t if k not in cat] + [k for k in s if k not in cat]
     for k, v in t.items():
         if k not in cat: continue
@@ -339,6 +347,7 @@ def check(repo, code, quiet=False):
     words_done = sum(len(re.findall(r"[A-Za-z][A-Za-z'’\-]+", k)) for k in cat if k in t)
     words_all = sum(len(re.findall(r"[A-Za-z][A-Za-z'’\-]+", k)) for k in cat)
     print(f"{code}: {len([k for k in t if k in cat]):,} of {len(cat):,} keys translated ({words_done:,} of {words_all:,} words), {len(s):,} simple variants, {len(g):,} glossary terms")
+    if len(every) > len(missing): print(f"  {len(every) - len(missing):,} more are drafts, in English until they are translated (i18n/draft.json)")
     print(f"  missing {len(missing):,}, stale {len(stale):,}, problems {len(problems):,}")
     if not quiet:
         for pr in problems[:60]: print("  !", pr[0], repr(pr[1])[:100], *[str(x)[:90] for x in pr[2:]])
@@ -376,14 +385,16 @@ def build(repo, out_app=None, out_site=None):
         for fld in ("el", "art", "forms"):
             if p.get(fld): base[fld] = p[fld]
         if p.get("terms"): base["terms"] = {p["t"][k]: v for k, v in sorted(p["terms"].items()) if k in p.get("t", {})}
-        ALL = ("site", "labs", "app")
+        ALL = ("site", "labs", "derive", "app")
         whole = dict(base); whole["t"] = hashed(p.get("t"), ALL, True); whole["s"] = hashed(p.get("s"), ALL, False); whole["g"] = g
         if code == "en": whole.pop("t")
         site = dict(base); site["slice"] = "site"; site["t"] = hashed(p.get("t"), ("site",), True); site["s"] = hashed(p.get("s"), ("site",), False)
         labs = {"slice": "labs", "t": hashed(p.get("t"), ("labs",), True), "s": hashed(p.get("s"), ("labs",), False), "g": g}
-        if code == "en": site.pop("t"); labs.pop("t")
+        derive = {"slice": "derive", "t": hashed(p.get("t"), ("derive",), True), "s": hashed(p.get("s"), ("derive",), False)}
+        if code == "en": site.pop("t"); labs.pop("t"); derive.pop("t")
         files = [(out_app, code + ".js", served(code, whole)), (out_site, code + ".js", served(code, whole)),
-                 (out_site, code + ".site.js", served(code, site, "site")), (out_site, code + ".labs.js", served(code, labs, "labs"))]
+                 (out_site, code + ".site.js", served(code, site, "site")), (out_site, code + ".labs.js", served(code, labs, "labs")),
+                 (out_site, code + ".derive.js", served(code, derive, "derive"))]
         for d, name, text in files:
             open(os.path.join(d, name), "w", encoding="utf-8").write(text)
             (made_app if d == out_app else made_site).add(name)
@@ -464,10 +475,10 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "extract": extract(sys.argv[2])
     elif cmd == "check":
-        repo = sys.argv[2]; codes = sys.argv[3:] or pack_codes(repo); bad = 0
+        release = "--release" in sys.argv; args = [a for a in sys.argv[2:] if a != "--release"]; repo = args[0]; codes = args[1:] or pack_codes(repo); bad = 0
         for c in codes:
             c = os.path.basename(c).replace(".json", "").replace(".js", "")
-            m, s, pr = check(repo, c); bad += len(m) + len(s) + len(pr)
+            m, s, pr = check(repo, c, release=release); bad += len(m) + len(s) + len(pr)
         sys.exit(1 if bad else 0)
     elif cmd == "build": build(sys.argv[2], *(sys.argv[3:5]))
     elif cmd == "stats": stats(sys.argv[2])

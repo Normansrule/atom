@@ -1,0 +1,128 @@
+{
+  "id": "nucleus",
+  "order": 6,
+  "title": "Why iron holds together best",
+  "question": "What decides which nuclei hold together, and how tightly?",
+  "symbols": {
+    "B": {
+      "tex": "B",
+      "name": "energy that holds the nucleus together",
+      "color": "bench"
+    },
+    "A": {
+      "tex": "A",
+      "name": "number of protons and neutrons",
+      "color": "math"
+    },
+    "Z": {
+      "tex": "Z",
+      "name": "number of protons",
+      "color": "p"
+    },
+    "N": {
+      "tex": "N",
+      "name": "number of neutrons",
+      "color": "n"
+    },
+    "aS": {
+      "tex": "a_S",
+      "name": "cost of the surface",
+      "color": "hear"
+    },
+    "aC": {
+      "tex": "a_C",
+      "name": "strength of the electric push",
+      "color": "predict"
+    }
+  },
+  "lines": [
+    {
+      "tex": "\\sym{B} = \\left(\\sym{Z}\\,m_{\\mathrm{H}} + \\sym{N}\\,m_n - M\\right)c^2",
+      "why": "Weigh a nucleus, then weigh its loose parts. The parts are always heavier. The missing mass left as energy when they came together, and it takes the same energy to pull them apart again. This is how the binding energy is measured. The rest of this derivation tries to predict it."
+    },
+    {
+      "tex": "R = r_0\\,\\sym{A}^{1/3}",
+      "why": "Shoot electrons at nuclei and they all turn out to be equally dense. So the volume grows in step with the number of particles, and the radius with its cube root. That is how a drop of liquid behaves, so treat the nucleus as one. This is a model, not an exact law."
+    },
+    {
+      "tex": "\\sym{B}_V = a_V\\,\\sym{A}",
+      "why": "The strong force reaches only as far as the nearest neighbors. Each particle inside holds on to the same few others, however big the drop is. So the energy grows in step with the number of particles."
+    },
+    {
+      "tex": "4\\pi R^2 \\propto \\sym{A}^{2/3} \\quad\\Rightarrow\\quad \\sym{B}_S = -\\sym{aS}\\,\\sym{A}^{2/3}",
+      "why": "A particle at the surface has neighbors on one side only, so we counted too much. Subtract an amount that grows with the area. This is surface tension, and it hurts small nuclei most, because they are nearly all surface."
+    },
+    {
+      "tex": "U = \\int_0^R \\frac{q(r)}{4\\pi\\varepsilon_0 r}\\,dq = \\frac{3}{5}\\,\\frac{e^2\\sym{Z}^2}{4\\pi\\varepsilon_0 R}",
+      "why": "Protons push each other apart, and that force does reach across the whole nucleus. Build a ball of charge one thin shell at a time. Each new shell is pushed by all the charge already there. Adding up the work gives the factor of three fifths."
+    },
+    {
+      "tex": "\\sym{B}_C = -\\sym{aC}\\,\\frac{\\sym{Z}(\\sym{Z}-1)}{\\sym{A}^{1/3}}, \\qquad \\sym{aC} = \\frac{3}{5}\\,\\frac{e^2}{4\\pi\\varepsilon_0 r_0}",
+      "why": "A proton does not push itself, so Z squared becomes Z times Z minus one. Put in the radius from line 2. Nothing here is fitted: the strength of the push follows from the size of the nucleus alone."
+    },
+    {
+      "tex": "K = C\\,\\frac{\\sym{N}^{5/3}+\\sym{Z}^{5/3}}{\\sym{A}^{2/3}}",
+      "why": "No two neutrons can share one quantum state, and no two protons can either. So each kind stacks up in levels of its own. This is the energy of motion of two such stacks in one box. C is a constant."
+    },
+    {
+      "tex": "K \\approx \\frac{C}{2^{2/3}}\\left(\\sym{A} + \\frac{5}{9}\\,\\frac{(\\sym{N}-\\sym{Z})^2}{\\sym{A}}\\right)",
+      "why": "Expand around equal numbers of each kind. The first part only adds to the volume term. The second part is always a cost, and it is smallest when the numbers are equal. If one stack is higher, turning its top particle into the other kind saves energy."
+    },
+    {
+      "tex": "\\sym{B}_A = -a_A\\,\\frac{(\\sym{A}-2\\sym{Z})^2}{\\sym{A}}",
+      "why": "This is that cost, written with A and Z. Motion explains only about half of the measured amount. The other half comes from the force itself, which pulls harder between unlike particles. So a with a small A is fitted to measured masses."
+    },
+    {
+      "tex": "\\sym{B} = a_V\\sym{A} - \\sym{aS}\\sym{A}^{2/3} - \\sym{aC}\\frac{\\sym{Z}(\\sym{Z}-1)}{\\sym{A}^{1/3}} - a_A\\frac{(\\sym{A}-2\\sym{Z})^2}{\\sym{A}} \\pm \\delta",
+      "why": "Add the parts. Delta is a small extra: particles like to pair up, so it is positive when both numbers are even, negative when both are odd, and zero otherwise. This is the formula of Carl Friedrich von Weizsäcker, from 1935."
+    },
+    {
+      "tex": "\\frac{\\partial \\sym{B}}{\\partial \\sym{Z}} = 0 \\quad\\Rightarrow\\quad \\sym{Z} \\approx \\frac{\\sym{A}/2}{1 + \\sym{aC}\\sym{A}^{2/3}/4a_A}",
+      "why": "Hold the total fixed and ask which number of protons binds best. Small nuclei want equal numbers. Large ones need extra neutrons, which add glue without adding push. This is the valley of stability, and a nucleus off to its side decays toward it."
+    },
+    {
+      "tex": "\\frac{\\sym{B}}{\\sym{A}} \\approx a_V - \\frac{\\sym{aS}}{\\sym{A}^{1/3}} - \\frac{\\sym{aC}}{4}\\,\\sym{A}^{2/3}",
+      "why": "Now share the energy out among the particles. For a first look, take equal numbers of protons and neutrons. The surface cost shrinks as the nucleus grows, but the electric cost keeps rising. Somewhere between, there is a best size."
+    },
+    {
+      "tex": "\\frac{d}{d\\sym{A}}\\left(\\frac{\\sym{B}}{\\sym{A}}\\right) = 0 \\quad\\Rightarrow\\quad \\sym{A} = \\frac{2\\sym{aS}}{\\sym{aC}}",
+      "why": "The peak is where the slope is zero. It comes out at about 50 particles. With the extra neutrons that real nuclei have, it moves up to about 60, where iron and nickel are. Surface tension against electric push decides it."
+    },
+    {
+      "tex": "Q = \\sum \\sym{B}_{\\mathrm{after}} - \\sum \\sym{B}_{\\mathrm{before}} > 0",
+      "why": "A change gives off energy when it moves particles up toward the peak. Small nuclei get there by joining, which is fusion. Large ones get there by splitting, which is fission. Iron and nickel have nowhere to go."
+    },
+    {
+      "tex": "\\begin{array}{l} \\displaystyle \\Delta E = \\left(\\frac{2}{5}\\,\\sym{aS}\\sym{A}^{2/3} - \\frac{1}{5}\\,\\sym{aC}\\frac{\\sym{Z}^2}{\\sym{A}^{1/3}}\\right)\\varepsilon^2 > 0 \\\\ \\displaystyle \\Rightarrow\\quad \\frac{\\sym{Z}^2}{\\sym{A}} < \\frac{2\\sym{aS}}{\\sym{aC}} \\end{array}",
+      "why": "Stretch the drop a little, by an amount epsilon. The surface pulls it back and the charge pushes it on. When the push wins, the nucleus splits at once. The limit is the same number as the best size in line 13, and it is why the table of elements must end somewhere."
+    }
+  ],
+  "check": "nucleus",
+  "limit": "A drop of liquid has no shells. Real nuclei are held extra tightly when protons or neutrons number 2, 8, 20, 28, 50, 82, or 126, and the formula misses that. It is poor for the lightest nuclei, where a drop of two or three particles means little. It names a best size but not a winner: measured, nickel-62 is held most tightly, just ahead of iron-58 and iron-56. Where the table of elements ends is still an open question.",
+  "sources": [
+    "bethe1936",
+    "bohrwheeler1939",
+    "ame2020",
+    "rohlf1994"
+  ],
+  "now": [
+    {
+      "st": "measured",
+      "text": "How big are the heaviest nuclei? Lasers measured the size of fermium, element 100, in eight isotopes. The size grows smoothly as neutrons are added. The effect of shells fades there, so a heavy nucleus behaves more like a drop.",
+      "cite": "Warbinek et al., Nature 634, 1075 (2024)",
+      "url": "https://doi.org/10.1038/s41586-024-08062-z"
+    },
+    {
+      "st": "open",
+      "text": "Lead-208 has full shells of both protons and neutrons, so it should be a perfect ball. When it is excited, it is not: it stretches a little, like a rugby ball. Three kinds of theory fail to explain how much.",
+      "cite": "Henderson et al., Physical Review Letters 134, 062502 (2025)",
+      "url": "https://doi.org/10.1103/PhysRevLett.134.062502"
+    },
+    {
+      "st": "measured",
+      "text": "Oxygen-28 has 8 protons and 20 neutrons, both numbers that should hold a nucleus extra tightly. It was made at last, and it falls apart at once into oxygen-24 and four neutrons. So 20 is not a special number for every nucleus.",
+      "cite": "Kondo et al., Nature 620, 965 (2023)",
+      "url": "https://doi.org/10.1038/s41586-023-06352-6"
+    }
+  ]
+}

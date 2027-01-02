@@ -1,0 +1,97 @@
+{
+  "id": "slater",
+  "order": 5,
+  "title": "Shielding, size, and ionization energy",
+  "question": "Why do atoms shrink across a row of the table and hold their electrons more tightly?",
+  "symbols": {
+    "Zeff": {
+      "tex": "Z_{\\mathrm{eff}}",
+      "name": "charge of the nucleus that an outer electron feels",
+      "color": "hear"
+    },
+    "Z": {
+      "tex": "Z",
+      "name": "number of protons",
+      "color": "p"
+    },
+    "S": {
+      "tex": "S",
+      "name": "shielding by the other electrons",
+      "color": "e"
+    },
+    "ns": {
+      "tex": "n^{*}",
+      "name": "Slater's stand-in for the shell number",
+      "color": "math"
+    },
+    "I": {
+      "tex": "I",
+      "name": "energy to remove one electron",
+      "color": "bench"
+    },
+    "r": {
+      "tex": "r",
+      "name": "distance where the outer electrons are most likely to be",
+      "color": "predict"
+    }
+  },
+  "lines": [
+    {
+      "tex": "\\sym{Zeff} = \\sym{Z} - \\sym{S}",
+      "why": "An outer electron is pulled by all the protons and pushed by all the other electrons. Pretend the pushes only cancel some of the protons. Then the electron feels one smaller charge, and the atom looks like hydrogen again. This is an approximation, and everything below rests on it."
+    },
+    {
+      "tex": "\\sym{S} = \\frac{7}{20}\\,a + \\frac{17}{20}\\,b + c",
+      "why": "In 1930, John Slater gave simple rules for the shielding of an outer s or p electron. Here a counts the other electrons in the same shell, b counts those one shell further in, and c counts all the deeper ones. An inner electron hides more of the nucleus than a neighbor does. Slater chose the numbers to fit measurements."
+    },
+    {
+      "tex": "E = -R_y\\sum\\left(\\frac{\\sym{Zeff}}{\\sym{ns}}\\right)^2",
+      "why": "Use hydrogen's energy for each electron, with the smaller charge. R with a small y is hydrogen's binding energy. Slater also replaced n with a slightly smaller number for large shells, because the real wave is not quite hydrogen's. For the first three shells, the two are equal."
+    },
+    {
+      "tex": "\\sym{I} = E_{\\mathrm{ion}} - E_{\\mathrm{atom}}",
+      "why": "To find the cost of removing an electron, work out the energy of the whole atom and of the ion that is left, and subtract. The inner shells are the same in both, so they cancel."
+    },
+    {
+      "tex": "\\sym{I} = \\frac{R_y}{\\sym{ns}^2}\\left(N\\,\\sym{Zeff}^2 - (N-1)\\left(\\sym{Zeff}+\\frac{7}{20}\\right)^2\\right)",
+      "why": "N is the number of electrons in the outer shell. When one leaves, the others lose one neighbor that was shielding them. Each then feels 7/20 of a charge more."
+    },
+    {
+      "tex": "P(r) \\propto r^{2\\sym{ns}}\\,e^{-2\\sym{Zeff}r/\\sym{ns}a_0}",
+      "why": "For the size, take Slater's wave. This is the chance of finding an outer electron at each distance. It rises away from the nucleus, then dies out. The unit of length is the Bohr radius."
+    },
+    {
+      "tex": "\\frac{dP}{dr} = 0 \\quad\\Rightarrow\\quad \\sym{r} = \\frac{\\sym{ns}^2}{\\sym{Zeff}}\\,a_0",
+      "why": "The electron is most likely to be where the curve peaks. At the peak the slope is zero. More charge pulls the peak in, and a bigger shell pushes it out."
+    },
+    {
+      "tex": "\\sym{Z} \\rightarrow \\sym{Z}+1: \\quad \\Delta\\sym{Zeff} = 1 - \\frac{7}{20} = \\frac{13}{20}",
+      "why": "Go one step to the right in a row. There is one more proton and one more electron in the same shell, but the new electron hides only 7/20 of the new proton. So the charge felt grows, the atom shrinks, and the electrons are held more tightly."
+    },
+    {
+      "tex": "\\sym{ns}: \\; 1, \\; 2, \\; 3, \\; \\frac{37}{10}, \\; 4, \\; \\frac{21}{5}",
+      "why": "Go down a column instead. The charge felt soon stops growing, but the shell number keeps rising. So atoms get bigger, and their outer electrons come off more easily."
+    }
+  ],
+  "check": "slater",
+  "limit": "Slater's rules are an approximation. They get the trend right and single values only roughly. They treat s and p electrons alike and leave out the cost of pairing, so they miss the small dips at aluminum and sulfur. The measured radii come from distances in crystals and molecules, and argon's is calculated, so they are not quite the same thing as the peak of a wave.",
+  "sources": [
+    "slater1930",
+    "slater1964",
+    "nistAsd"
+  ],
+  "now": [
+    {
+      "st": "measured",
+      "text": "Knocking an electron out of an atom takes time. X-ray pulses shorter than a millionth of a billionth of a second showed inner electrons of oxygen, in a molecule of nitric oxide, leaving up to 700 attoseconds late. An attosecond is a billionth of a billionth of a second. Part of the delay comes from the other electrons, which move while it leaves.",
+      "cite": "Driver et al., Nature 632, 762 (2024)",
+      "url": "https://doi.org/10.1038/s41586-024-07771-9"
+    },
+    {
+      "st": "measured",
+      "text": "Slater's rules treat the other electrons as a fixed cloud. In argon that is not enough: electrons from 3s and 3p leave up to about 290 attoseconds apart, and the timing comes out right only when the calculation lets the electrons react to one another.",
+      "cite": "Li et al., arXiv:2505.04837 (2025)",
+      "url": "https://arxiv.org/abs/2505.04837"
+    }
+  ]
+}
