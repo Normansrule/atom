@@ -104,5 +104,25 @@
     "bohrwheeler1939",
     "ame2020",
     "rohlf1994"
+  ],
+  "now": [
+    {
+      "st": "measured",
+      "text": "How big are the heaviest nuclei? Lasers measured the size of fermium, element 100, in eight isotopes. The size grows smoothly as neutrons are added. The effect of shells fades there, so a heavy nucleus behaves more like a drop.",
+      "cite": "Warbinek et al., Nature 634, 1075 (2024)",
+      "url": "https://doi.org/10.1038/s41586-024-08062-z"
+    },
+    {
+      "st": "open",
+      "text": "Lead-208 has full shells of both protons and neutrons, so it should be a perfect ball. When it is excited, it is not: it stretches a little, like a rugby ball. Three kinds of theory fail to explain how much.",
+      "cite": "Henderson et al., Physical Review Letters 134, 062502 (2025)",
+      "url": "https://doi.org/10.1103/PhysRevLett.134.062502"
+    },
+    {
+      "st": "measured",
+      "text": "Oxygen-28 has 8 protons and 20 neutrons, both numbers that should hold a nucleus extra tightly. It was made at last, and it falls apart at once into oxygen-24 and four neutrons. So 20 is not a special number for every nucleus.",
+      "cite": "Kondo et al., Nature 620, 965 (2023)",
+      "url": "https://doi.org/10.1038/s41586-023-06352-6"
+    }
   ]
 }

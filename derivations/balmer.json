@@ -70,5 +70,13 @@
     "bohr1913",
     "nistAsd",
     "codata2022"
+  ],
+  "now": [
+    {
+      "st": "measured",
+      "text": "Hydrogen's lines now measure the universe. Between us and distant quasars lies thin gas, and its hydrogen takes a bite out of their light at the first line of the Lyman series. The Dark Energy Spectroscopic Instrument (DESI) read those bites in more than 820,000 quasars. They give a distance scale from about 11 billion years ago to within 0.65 percent.",
+      "cite": "DESI Collaboration, arXiv:2503.14739 (2025)",
+      "url": "https://arxiv.org/abs/2503.14739"
+    }
   ]
 }

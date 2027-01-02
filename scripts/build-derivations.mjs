@@ -48,6 +48,9 @@ export function texToMathML(tex, symbols) {
   return m;
 }
 
+/* how sure a result at the frontier is: the words are the ones Up and coming uses */
+export const STATUS = ["measured", "achieved", "hint", "open", "prediction", "disputed"];
+
 const str = (s, what) => {
   if (typeof s !== "string" || !s.trim()) throw new Error(`${what} is missing`);
   if (/[<>]/.test(s)) throw new Error(`${what} may not hold < or >: ${s}`);
@@ -68,6 +71,11 @@ export function compile(d) {
       `  limit:${str(d.limit, "limit")},`,
       "  symbols:{" + ids.map((id) => `${id}:{m:${JSON.stringify(texToMathML(d.symbols[id].tex, {}).replace(' display="block"', ""))}, name:${str(d.symbols[id].name, id + " name")}, c:${JSON.stringify(d.symbols[id].color)}}`).join(",\n    ") + "},",
       "  lines:[" + d.lines.map((l, i) => `{m:${JSON.stringify(texToMathML(l.tex, d.symbols))},\n    why:${str(l.why, `the why of line ${i + 1}`)}}`).join(",\n    ") + "]"];
+    if (d.now) out[2] += "\n  now:[" + d.now.map((x, i) => {
+      if (!STATUS.includes(x.st)) throw new Error(`frontier ${i + 1}: ${x.st} is not a status`);
+      if (!/^https:\/\/[\w./()-]+$/.test(x.url || "")) throw new Error(`frontier ${i + 1}: the link must be plain https`);
+      if (!x.cite || /[<>"&]/.test(x.cite)) throw new Error(`frontier ${i + 1}: the source is missing or holds a sign it may not`);
+      return `{st:"${x.st}", text:${str(x.text, `frontier ${i + 1}`)},\n    cite:${JSON.stringify(x.cite)}, url:${JSON.stringify(x.url)}}`; }).join(",\n    ") + "],";
     return `LIST.push({\n${out.join("\n")}});`;
   } catch (e) { throw new Error(`${d.id}: ${e.message}`); }
 }

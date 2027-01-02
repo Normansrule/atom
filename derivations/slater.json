@@ -79,5 +79,19 @@
     "slater1930",
     "slater1964",
     "nistAsd"
+  ],
+  "now": [
+    {
+      "st": "measured",
+      "text": "Knocking an electron out of an atom takes time. X-ray pulses shorter than a millionth of a billionth of a second showed inner electrons of oxygen, in a molecule of nitric oxide, leaving up to 700 attoseconds late. An attosecond is a billionth of a billionth of a second. Part of the delay comes from the other electrons, which move while it leaves.",
+      "cite": "Driver et al., Nature 632, 762 (2024)",
+      "url": "https://doi.org/10.1038/s41586-024-07771-9"
+    },
+    {
+      "st": "measured",
+      "text": "Slater's rules treat the other electrons as a fixed cloud. In argon that is not enough: electrons from 3s and 3p leave up to about 290 attoseconds apart, and the timing comes out right only when the calculation lets the electrons react to one another.",
+      "cite": "Li et al., arXiv:2505.04837 (2025)",
+      "url": "https://arxiv.org/abs/2505.04837"
+    }
   ]
 }

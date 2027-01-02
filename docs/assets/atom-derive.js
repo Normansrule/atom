@@ -12,6 +12,10 @@ LIST.push({
   id:"hydrogen", check:"hydrogen", sources:["schrodinger1926","nistAsd","codata2022"],
   title:TT("Hydrogen from Schrödinger's equation"), question:TT("Why does an electron in an atom have only certain energies and shapes?"),
   limit:TT("This derivation leaves out the electron's spin, relativity, and the Lamb shift, so the energies differ from the measured ones by about one part in a hundred thousand. Only an atom with one electron can be solved exactly like this. For every other atom, Atom's orbitals are approximations."),
+  now:[{st:"measured", text:TT("One jump in hydrogen has now been measured as 730,690,248,610.79 kilohertz, give or take 0.48. Theory gives the same number. That tests the Standard Model of particle physics to 0.7 parts in a trillion."),
+    cite:"Maisenbacher et al., Nature 650, 845 (2026)", url:"https://doi.org/10.1038/s41586-026-10124-3"},
+    {st:"measured", text:TT("The same experiment gives the size of the proton, 0.8406 femtometers. It agrees with the value from hydrogen whose electron is swapped for a muon, a heavier relative. For years the two seemed to disagree."),
+    cite:"Maisenbacher et al., Nature 650, 845 (2026)", url:"https://doi.org/10.1038/s41586-026-10124-3"}],
   symbols:{psi:{m:"<math><mrow><mi>ψ</mi></mrow></math>", name:TT("the electron's wave; its square says where the electron is likely to be"), c:"hear"},
     E:{m:"<math><mrow><mi>E</mi></mrow></math>", name:TT("energy of the electron"), c:"bench"},
     n:{m:"<math><mrow><mi>n</mi></mrow></math>", name:TT("number of the level"), c:"p"},
@@ -49,6 +53,8 @@ LIST.push({
   id:"balmer", check:"balmer", sources:["bohr1913","nistAsd","codata2022"],
   title:TT("The Balmer lines"), question:TT("Why does glowing hydrogen give off only certain colors?"),
   limit:TT("This derivation treats the electron as a simple charge circling a heavy nucleus. It leaves out the electron's spin, relativity, and the Lamb shift, so its wavelengths differ from the measured ones by a few thousandths of a nanometer."),
+  now:[{st:"measured", text:TT("Hydrogen's lines now measure the universe. Between us and distant quasars lies thin gas, and its hydrogen takes a bite out of their light at the first line of the Lyman series. The Dark Energy Spectroscopic Instrument (DESI) read those bites in more than 820,000 quasars. They give a distance scale from about 11 billion years ago to within 0.65 percent."),
+    cite:"DESI Collaboration, arXiv:2503.14739 (2025)", url:"https://arxiv.org/abs/2503.14739"}],
   symbols:{Eg:{m:"<math><mrow><msub><mi>E</mi><mi>γ</mi></msub></mrow></math>", name:TT("energy of the photon"), c:"bench"},
     lam:{m:"<math><mrow><mi>λ</mi></mrow></math>", name:TT("wavelength of the light"), c:"math"},
     RH:{m:"<math><mrow><msub><mi>R</mi><mi mathvariant=\"normal\">H</mi></msub></mrow></math>", name:TT("Rydberg constant for hydrogen"), c:"hear"},
@@ -74,6 +80,8 @@ LIST.push({
   id:"color", check:"color", sources:["cie2019","wyman2013","srgb1999","nistAsd"],
   title:TT("From a wavelength to a color"), question:TT("How does Atom know what color a spectral line looks?"),
   limit:TT("No screen can show a pure spectral color, so these are the closest it can come. The curves describe an average eye, and yours may differ. Atom draws the three curves with a published formula that follows the table closely, not exactly. It also dims colors near both ends of what an eye can see."),
+  now:[{st:"measured", text:TT("Can you see a color outside every curve above? Researchers used a laser to light up thousands of single cells in the eye, aiming only at the cones for medium wavelengths. No natural light can do that, because it always excites the others too. People described a blue-green stronger than any they knew. No screen can show it."),
+    cite:"Fong et al., Science Advances 11 (2025)", url:"https://doi.org/10.1126/sciadv.adu1052"}],
   symbols:{lam:{m:"<math><mrow><mi>λ</mi></mrow></math>", name:TT("wavelength of the light"), c:"math"},
     X:{m:"<math><mrow><mi>X</mi></mrow></math>", name:TT("how strongly the light excites the first standard curve"), c:"qr"},
     Y:{m:"<math><mrow><mi>Y</mi></mrow></math>", name:TT("the second curve, which also measures brightness"), c:"qg"},
@@ -97,6 +105,10 @@ LIST.push({
   id:"filling", check:"filling", sources:["madelung1936","allen2002","pdg2024"],
   title:TT("The order electrons fill an atom"), question:TT("Why does the 4s subshell fill before 3d, and why do chromium and copper break the rule?"),
   limit:TT("Madelung's rule is a pattern, not a law. It says which subshell fills next, not which electron leaves first: iron fills 4s before 3d and loses its 4s electrons first. The reasons given for the exceptions are simplified. In the heaviest elements, relativity shifts the levels too."),
+  now:[{st:"measured", text:TT("Does the table still work at its bottom edge? For the first time, molecules that hold nobelium, element 102, have been identified directly, one atom at a time, by weighing them. The same method can now test whether the heaviest elements still belong in the columns where we put them."),
+    cite:"Pore et al., Nature 644 (2025)", url:"https://doi.org/10.1038/s41586-025-09342-y"},
+    {st:"open", text:TT("Lawrencium, element 103, lets go of its last electron at only about 4.96 electronvolts. That matches calculations with relativity, in which the electron sits in 7p, where Madelung's rule says 6d. Only a few atoms at a time have ever been studied, so no one has seen the arrangement itself."),
+    cite:"Sato et al., Nature 520, 209 (2015)", url:"https://doi.org/10.1038/nature14342"}],
   symbols:{n:{m:"<math><mrow><mi>n</mi></mrow></math>", name:TT("number of the shell"), c:"p"},
     l:{m:"<math><mrow><mi mathvariant=\"normal\">ℓ</mi></mrow></math>", name:TT("kind of subshell: 0 is s, 1 is p, 2 is d, 3 is f"), c:"math"},
     m:{m:"<math><mrow><mi>m</mi></mrow></math>", name:TT("which orbital of the subshell"), c:"e"},
@@ -128,6 +140,10 @@ LIST.push({
   id:"slater", check:"slater", sources:["slater1930","slater1964","nistAsd"],
   title:TT("Shielding, size, and ionization energy"), question:TT("Why do atoms shrink across a row of the table and hold their electrons more tightly?"),
   limit:TT("Slater's rules are an approximation. They get the trend right and single values only roughly. They treat s and p electrons alike and leave out the cost of pairing, so they miss the small dips at aluminum and sulfur. The measured radii come from distances in crystals and molecules, and argon's is calculated, so they are not quite the same thing as the peak of a wave."),
+  now:[{st:"measured", text:TT("Knocking an electron out of an atom takes time. X-ray pulses shorter than a millionth of a billionth of a second showed inner electrons of oxygen, in a molecule of nitric oxide, leaving up to 700 attoseconds late. An attosecond is a billionth of a billionth of a second. Part of the delay comes from the other electrons, which move while it leaves."),
+    cite:"Driver et al., Nature 632, 762 (2024)", url:"https://doi.org/10.1038/s41586-024-07771-9"},
+    {st:"measured", text:TT("Slater's rules treat the other electrons as a fixed cloud. In argon that is not enough: electrons from 3s and 3p leave up to about 290 attoseconds apart, and the timing comes out right only when the calculation lets the electrons react to one another."),
+    cite:"Li et al., arXiv:2505.04837 (2025)", url:"https://arxiv.org/abs/2505.04837"}],
   symbols:{Zeff:{m:"<math><mrow><msub><mi>Z</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi></mrow></msub></mrow></math>", name:TT("charge of the nucleus that an outer electron feels"), c:"hear"},
     Z:{m:"<math><mrow><mi>Z</mi></mrow></math>", name:TT("number of protons"), c:"p"},
     S:{m:"<math><mrow><mi>S</mi></mrow></math>", name:TT("shielding by the other electrons"), c:"e"},
@@ -156,6 +172,12 @@ LIST.push({
   id:"nucleus", check:"nucleus", sources:["bethe1936","bohrwheeler1939","ame2020","rohlf1994"],
   title:TT("Why iron holds together best"), question:TT("What decides which nuclei hold together, and how tightly?"),
   limit:TT("A drop of liquid has no shells. Real nuclei are held extra tightly when protons or neutrons number 2, 8, 20, 28, 50, 82, or 126, and the formula misses that. It is poor for the lightest nuclei, where a drop of two or three particles means little. It names a best size but not a winner: measured, nickel-62 is held most tightly, just ahead of iron-58 and iron-56. Where the table of elements ends is still an open question."),
+  now:[{st:"measured", text:TT("How big are the heaviest nuclei? Lasers measured the size of fermium, element 100, in eight isotopes. The size grows smoothly as neutrons are added. The effect of shells fades there, so a heavy nucleus behaves more like a drop."),
+    cite:"Warbinek et al., Nature 634, 1075 (2024)", url:"https://doi.org/10.1038/s41586-024-08062-z"},
+    {st:"open", text:TT("Lead-208 has full shells of both protons and neutrons, so it should be a perfect ball. When it is excited, it is not: it stretches a little, like a rugby ball. Three kinds of theory fail to explain how much."),
+    cite:"Henderson et al., Physical Review Letters 134, 062502 (2025)", url:"https://doi.org/10.1103/PhysRevLett.134.062502"},
+    {st:"measured", text:TT("Oxygen-28 has 8 protons and 20 neutrons, both numbers that should hold a nucleus extra tightly. It was made at last, and it falls apart at once into oxygen-24 and four neutrons. So 20 is not a special number for every nucleus."),
+    cite:"Kondo et al., Nature 620, 965 (2023)", url:"https://doi.org/10.1038/s41586-023-06352-6"}],
   symbols:{B:{m:"<math><mrow><mi>B</mi></mrow></math>", name:TT("energy that holds the nucleus together"), c:"bench"},
     A:{m:"<math><mrow><mi>A</mi></mrow></math>", name:TT("number of protons and neutrons"), c:"math"},
     Z:{m:"<math><mrow><mi>Z</mi></mrow></math>", name:TT("number of protons"), c:"p"},
@@ -196,6 +218,12 @@ LIST.push({
   id:"cosmos", check:"cosmos", sources:["gurney1929","bethe1939","b2fh1957","solarfusion2025","ame2020","epelbaum2013","johnson2019"],
   title:TT("Where the elements come from"), question:TT("How does a star turn hydrogen into everything else?"),
   limit:TT("The formula for the window treats the strength of the nuclear force as constant over a narrow range of energies, and leaves out the electrons that shield the charges a little. Neutrinos carry off part of the energy, which never warms the star. The chain also has side branches, which are left out here. The shares of the rapid process that come from merging neutron stars and from rare supernovas are still being measured."),
+  now:[{st:"measured", text:TT("The James Webb Space Telescope looked at the glow left after two dense stars merged. It saw a line that fits tellurium, element 52, which the rapid process should make in large amounts."),
+    cite:"Levan et al., Nature 626, 737 (2024)", url:"https://doi.org/10.1038/s41586-023-06759-1"},
+    {st:"hint", text:TT("A second place for the rapid process: a giant flare from a magnetar, a neutron star with a very strong magnetic field. Gamma rays seen after a flare in 2004 fit newly made heavy elements, about a millionth of the Sun's mass. The authors estimate that such flares made at least 1 to 10 percent of all of them in our galaxy."),
+    cite:"Patel et al., The Astrophysical Journal Letters 984, L29 (2025)", url:"https://arxiv.org/abs/2501.09181"},
+    {st:"measured", text:TT("The CNO cycle has been seen at work in the Sun. The Borexino detector, deep under a mountain in Italy, caught its neutrinos. They show that about one percent of the Sun's energy comes from the cycle, and that the Sun holds more carbon and nitrogen than some had thought."),
+    cite:"Borexino Collaboration, Physical Review D 108, 102005 (2023)", url:"https://doi.org/10.1103/PhysRevD.108.102005"}],
   symbols:{Q:{m:"<math><mrow><mi>Q</mi></mrow></math>", name:TT("energy given off"), c:"bench"},
     T:{m:"<math><mrow><mi>T</mi></mrow></math>", name:TT("temperature"), c:"p"},
     E:{m:"<math><mrow><mi>E</mi></mrow></math>", name:TT("energy of a collision"), c:"e"},
@@ -232,6 +260,58 @@ LIST.push({
     why:TT("It depends on the wait between neutrons. In aging stars the wait is years, so nearly every decay happens first. This slow process makes much of the barium and lead. When neutron stars merge, neutrons pour in within a second. This rapid process is thought to make most of the gold and uranium. Whether rare supernovas help is an open question.")},
     {m:"<math display=\"block\"><mrow><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mi>λ</mi></mfrac><mo>=</mo><msub><mi>E</mi><mi>u</mi></msub><mo>−</mo><msub><mi>E</mi><mi>l</mi></msub></mrow></math>",
     why:TT("Dying stars throw this gas back into space, where starlight makes it glow. Every atom gives off its own colors, as hydrogen did in the first derivations. The green of a planetary nebula is oxygen, and oxygen is made in stars. Read the colors, and you read what was made.")}]});
+LIST.push({
+  id:"quark", check:"quark", sources:["wilson1974","eichten1978","luscher2002","bali2001","bali2005","bulava2024","takahashi2002","pdg2026"],
+  title:TT("Why a quark never comes out alone"), question:TT("What happens if you try to pull a quark out of a proton?"),
+  limit:TT("The string is a picture that works well, not something proved. The levels treat the quarks as slow. Bottom quarks move at about 0.3 of the speed of light and charm quarks at nearly half, so charm is the rougher case. The small shifts from the spins of the quarks are averaged away. The fitted strength of the short-range pull is different for charm and bottom, as line 3 says it should be. Lines 11 to 13 give the light quarks no mass and leave out how they spin. The snapping distance here is where new mesons become possible, and a real string wavers around that point. The newest calculations on a grid put the string about a tenth stronger than the app does. Nothing here covers matter so hot that the strings melt."),
+  now:[{st:"measured", text:TT("Two experiments at the Large Hadron Collider see more pairs of top quarks than expected just where a pair has barely enough energy to exist. It fits a top quark and its antiquark that hold on to each other for an instant before they decay. Whether it is that, or a new particle, is still being studied."),
+    cite:"ATLAS Collaboration, Reports on Progress in Physics (2026)", url:"https://doi.org/10.1088/1361-6633/ae60a0"},
+    {st:"measured", text:TT("Quarks pulled out of empty space come in pairs whose spins point the same way. The STAR experiment at Brookhaven National Laboratory found that particles made from such pairs keep part of it, 18 percent give or take 4, when they fly out close together. It is a way to watch confinement happen."),
+    cite:"STAR Collaboration, Nature (2026)", url:"https://doi.org/10.1038/s41586-025-09920-0"},
+    {st:"achieved", text:TT("A string has been snapped in the laboratory, with atoms in place of quarks. Lasers held neutral atoms in a pattern that obeys similar rules, with a string whose strength could be set. The team watched it break as two new charges appeared."),
+    cite:"González-Cuadra et al., Nature 642, 321 (2025)", url:"https://doi.org/10.1038/s41586-025-09051-6"},
+    {st:"hint", text:TT("Where does the string of real QCD break? A calculation with quarks as light as the real ones finds hints of it between about 0.96 and 1.16 femtometers. Older work with heavier quarks gave about 1.25."),
+    cite:"Cea et al., arXiv:2607.07143 (2026)", url:"https://arxiv.org/abs/2607.07143"},
+    {st:"measured", text:TT("Particles made of four charm quarks exist. The Compact Muon Solenoid (CMS) experiment measured the spin of three of them, and it fits 2. The authors say that favors four quarks held tightly together over two mesons side by side, but does not settle it."),
+    cite:"CMS Collaboration, Nature 648, 58 (2025)", url:"https://doi.org/10.1038/s41586-025-09711-7"}],
+  symbols:{V:{m:"<math><mrow><mi>V</mi></mrow></math>", name:TT("energy of the pull"), c:"bench"},
+    r:{m:"<math><mrow><mi>r</mi></mrow></math>", name:TT("distance between the quarks"), c:"math"},
+    as:{m:"<math><mrow><msub><mi>α</mi><mi>s</mi></msub></mrow></math>", name:TT("strength of the strong force"), c:"e"},
+    sig:{m:"<math><mrow><mi>σ</mi></mrow></math>", name:TT("energy in each length of string"), c:"qr"},
+    M:{m:"<math><mrow><mi>M</mi></mrow></math>", name:TT("mass of a meson"), c:"predict"},
+    J:{m:"<math><mrow><mi>J</mi></mrow></math>", name:TT("spin of a meson"), c:"explore"}},
+  lines:[{m:"<math display=\"block\"><mrow><mfrac><mn>4</mn><mn>3</mn></mfrac><mo>=</mo><mfrac><mrow><msup><mi>N</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>N</mi></mrow></mfrac><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mi>N</mi><mo>=</mo><mn>3</mn></mrow></math>",
+    why:TT("Quarks carry a charge of their own. It comes in three kinds, called red, green, and blue, though it has nothing to do with real color. The strong force acts on it. When a quark meets its own anticolor, the mathematics of three colors gives the pull a strength of 4/3.")},
+    {m:"<math display=\"block\"><mrow><mrow class=\"dk\" data-k=\"V\"><mi>V</mi></mrow><mo stretchy=\"false\">(</mo><mrow class=\"dk\" data-k=\"r\"><mi>r</mi></mrow><mo stretchy=\"false\">)</mo><mo>=</mo><mo form=\"prefix\">−</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mspace width=\"0.167em\"></mspace><mfrac><mrow><mrow class=\"dk\" data-k=\"as\"><msub><mi>α</mi><mi>s</mi></msub></mrow><mspace width=\"0.167em\"></mspace><mi mathvariant=\"normal\">ℏ</mi><mi>c</mi></mrow><mrow class=\"dk\" data-k=\"r\"><mi>r</mi></mrow></mfrac></mrow></math>",
+    why:TT("Take a quark and an antiquark very close together. The force looks like the electric pull in hydrogen, and fades with distance in the same way. Only the strength is different: alpha with an s stands where electricity has 1/137.")},
+    {m:"<math display=\"block\"><mrow><mrow class=\"dk\" data-k=\"as\"><msub><mi>α</mi><mi>s</mi></msub></mrow><mo stretchy=\"false\">(</mo><mi>Q</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mrow><mn>12</mn><mi>π</mi></mrow><mrow><mo stretchy=\"false\">(</mo><mn>33</mn><mo>−</mo><mn>2</mn><msub><mi>n</mi><mi>f</mi></msub><mo stretchy=\"false\">)</mo><mspace width=\"0.167em\"></mspace><mi>ln</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msup><mi>Q</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><msup><mi mathvariant=\"normal\">Λ</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo></mrow></mfrac></mrow></math>",
+    why:TT("But this strength is not constant. Look closer, with a larger momentum Q, and the force gets weaker. Look from farther away and it grows. David Gross, Frank Wilczek, and David Politzer found this in 1973. Here the number of quark kinds is n with an f, and Lambda is measured. Near Lambda the formula fails, so the rest needs another idea.")},
+    {m:"<math display=\"block\"><mrow><msup><mi>N</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>8</mn></mrow></math>",
+    why:TT("The force is carried by gluons, and there are eight kinds. A particle of light has no electric charge, so two beams of light pass through each other. Gluons do carry color, so they pull on one another too. That is the great difference from electricity.")},
+    {m:"<math display=\"block\"><mtable rowspacing=\"0.16em\" columnalign=\"left\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>G</mi><mo>∝</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msup><mrow class=\"dk\" data-k=\"r\"><mi>r</mi></mrow><mn>2</mn></msup></mrow></mfrac></mstyle></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>G</mi><mo>∝</mo><mfrac><mn>1</mn><mi>A</mi></mfrac></mstyle></mstyle></mtd></mtr></mtable></math>",
+    why:TT("Call the strength of the field G. Around an electric charge it spreads over a sphere, so it thins out: that is the first row. The color field is pulled together into a tube with a cross section A that stays the same, so the field in it never thins: the second row. The tube is a model, but supercomputers that solve the theory on a grid see it form.")},
+    {m:"<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mrow class=\"dk\" data-k=\"V\"><mi>V</mi></mrow></mrow><mrow><mi>d</mi><mrow class=\"dk\" data-k=\"r\"><mi>r</mi></mrow></mrow></mfrac><mo>=</mo><msub><mo>∫</mo><mi>A</mi></msub><mi>u</mi><mspace width=\"0.167em\"></mspace><mi>d</mi><mi>A</mi><mo>=</mo><mrow class=\"dk\" data-k=\"sig\"><mi>σ</mi></mrow></mrow></math>",
+    why:TT("Each new piece of tube holds as much energy as the last one. Here u is the energy packed into each bit of volume. Add it up across the tube, and you have the energy in each length of string. Call it sigma.")},
+    {m:"<math display=\"block\"><mrow><mrow class=\"dk\" data-k=\"V\"><mi>V</mi></mrow><mo stretchy=\"false\">(</mo><mrow class=\"dk\" data-k=\"r\"><mi>r</mi></mrow><mo stretchy=\"false\">)</mo><mo>=</mo><mo form=\"prefix\">−</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mspace width=\"0.167em\"></mspace><mfrac><mrow><mrow class=\"dk\" data-k=\"as\"><msub><mi>α</mi><mi>s</mi></msub></mrow><mspace width=\"0.167em\"></mspace><mi mathvariant=\"normal\">ℏ</mi><mi>c</mi></mrow><mrow class=\"dk\" data-k=\"r\"><mi>r</mi></mrow></mfrac><mo>+</mo><mrow class=\"dk\" data-k=\"sig\"><mi>σ</mi></mrow><mspace width=\"0.167em\"></mspace><mrow class=\"dk\" data-k=\"r\"><mi>r</mi></mrow></mrow></math>",
+    why:TT("Put the two parts together. This is the Cornell potential, first written down in the 1970s. No one has derived it from the theory with pencil and paper. It is a fit, and calculations of quantum chromodynamics (QCD), the theory of the strong force, on a grid agree with it.")},
+    {m:"<math display=\"block\"><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mrow class=\"dk\" data-k=\"V\"><mi>V</mi></mrow></mrow><mrow><mi>d</mi><mrow class=\"dk\" data-k=\"r\"><mi>r</mi></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mspace width=\"0.167em\"></mspace><mfrac><mrow><mrow class=\"dk\" data-k=\"as\"><msub><mi>α</mi><mi>s</mi></msub></mrow><mspace width=\"0.167em\"></mspace><mi mathvariant=\"normal\">ℏ</mi><mi>c</mi></mrow><msup><mrow class=\"dk\" data-k=\"r\"><mi>r</mi></mrow><mn>2</mn></msup></mfrac><mo>+</mo><mrow class=\"dk\" data-k=\"sig\"><mi>σ</mi></mrow><mspace width=\"0.278em\"></mspace><mo>→</mo><mspace width=\"0.278em\"></mspace><mrow class=\"dk\" data-k=\"sig\"><mi>σ</mi></mrow></mrow></math>",
+    why:TT("What does it cost to pull? The first part dies away, and the second does not. However far apart they are, the quarks pull on each other with the same force, about the weight of fifteen tonnes. The energy needed to separate them completely has no limit.")},
+    {m:"<math display=\"block\"><mrow><mrow class=\"dk\" data-k=\"V\"><mi>V</mi></mrow><mo stretchy=\"false\">(</mo><msub><mrow class=\"dk\" data-k=\"r\"><mi>r</mi></mrow><mi>s</mi></msub><mo stretchy=\"false\">)</mo><mo>+</mo><mn>2</mn><msub><mi>m</mi><mi>q</mi></msub><msup><mi>c</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi><mo>=</mo><mn>2</mn><msub><mrow class=\"dk\" data-k=\"M\"><mi>M</mi></mrow><mrow><mi>q</mi><mover accent=\"true\"><mi>u</mi><mo>ˉ</mo></mover></mrow></msub><mspace width=\"0.167em\"></mspace><msup><mi>c</mi><mn>2</mn></msup></mrow></math>",
+    why:TT("So the string never lets go. It snaps instead. Once the energy put in is enough to make a new quark and antiquark, they appear at the broken ends. You wanted one quark and you get two mesons, each with a pair inside. That is why a quark never comes out alone.")},
+    {m:"<math display=\"block\"><mrow><mi mathvariant=\"normal\">Δ</mi><mrow class=\"dk\" data-k=\"V\"><mi>V</mi></mrow><mo>=</mo><mo form=\"prefix\">−</mo><mfrac><mrow><mi>π</mi><mspace width=\"0.167em\"></mspace><mi mathvariant=\"normal\">ℏ</mi><mi>c</mi></mrow><mrow><mn>12</mn><mspace width=\"0.167em\"></mspace><mrow class=\"dk\" data-k=\"r\"><mi>r</mi></mrow></mrow></mfrac></mrow></math>",
+    why:TT("A string can also shake, and quantum mechanics never lets it lie still. Add up the smallest shaking of every note it can play, and this is left over. It has no adjustable number in it. Martin Lüscher worked it out around 1980, and calculations on a grid confirm it.")},
+    {m:"<math display=\"block\"><mrow><mrow class=\"dk\" data-k=\"M\"><mi>M</mi></mrow><msup><mi>c</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><msubsup><mo>∫</mo><mn>0</mn><mrow><mi>L</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msubsup><mfrac><mrow><mrow class=\"dk\" data-k=\"sig\"><mi>σ</mi></mrow><mspace width=\"0.167em\"></mspace><mi>d</mi><mi>s</mi></mrow><msqrt><mrow><mn>1</mn><mo>−</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mi>s</mi><mi mathvariant=\"normal\">/</mi><mi>L</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></msqrt></mfrac><mo>=</mo><mfrac><mrow><mi>π</mi><mspace width=\"0.167em\"></mspace><mrow class=\"dk\" data-k=\"sig\"><mi>σ</mi></mrow><mspace width=\"0.167em\"></mspace><mi>L</mi></mrow><mn>2</mn></mfrac></mrow></math>",
+    why:TT("Now test sigma in a different way. Take light quarks on a string of length L that spins like a baton, with its ends at the speed of light. Relativity makes the fast parts count for more. The energy of the whole string is the mass of a meson.")},
+    {m:"<math display=\"block\"><mrow><mi mathvariant=\"normal\">ℏ</mi><mrow class=\"dk\" data-k=\"J\"><mi>J</mi></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><mspace width=\"0.167em\"></mspace><mrow class=\"dk\" data-k=\"sig\"><mi>σ</mi></mrow></mrow><mi>c</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mrow><mi>L</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msubsup><mfrac><mrow><mn>2</mn><msup><mi>s</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mi>L</mi><mspace width=\"0.278em\"></mspace><mi>d</mi><mi>s</mi></mrow><msqrt><mrow><mn>1</mn><mo>−</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mi>s</mi><mi mathvariant=\"normal\">/</mi><mi>L</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></msqrt></mfrac><mo>=</mo><mfrac><mrow><mi>π</mi><mspace width=\"0.167em\"></mspace><mrow class=\"dk\" data-k=\"sig\"><mi>σ</mi></mrow><mspace width=\"0.167em\"></mspace><msup><mi>L</mi><mn>2</mn></msup></mrow><mrow><mn>8</mn><mi>c</mi></mrow></mfrac></mrow></math>",
+    why:TT("Do the same for the spin J, counted in units of ħ. Each piece adds its momentum times its distance from the middle.")},
+    {m:"<math display=\"block\"><mrow><mrow class=\"dk\" data-k=\"J\"><mi>J</mi></mrow><mo>=</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><mrow class=\"dk\" data-k=\"M\"><mi>M</mi></mrow><msup><mi>c</mi><mn>2</mn></msup><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>π</mi><mspace width=\"0.167em\"></mspace><mrow class=\"dk\" data-k=\"sig\"><mi>σ</mi></mrow><mspace width=\"0.167em\"></mspace><mi mathvariant=\"normal\">ℏ</mi><mi>c</mi></mrow></mfrac></mrow></math>",
+    why:TT("The length drops out of the two. Plot the spin of mesons against their mass squared, and they should lie on a straight line, with a slope that gives sigma. They do. Such lines were seen in the 1960s, before anyone had a theory of quarks.")},
+    {m:"<math display=\"block\"><mrow><mo>−</mo><mfrac><msup><mi mathvariant=\"normal\">ℏ</mi><mn>2</mn></msup><msub><mi>m</mi><mi>q</mi></msub></mfrac><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>u</mi></mrow><mrow><mi>d</mi><msup><mrow class=\"dk\" data-k=\"r\"><mi>r</mi></mrow><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mrow><mo fence=\"true\">(</mo><mrow class=\"dk\" data-k=\"V\"><mi>V</mi></mrow><mo stretchy=\"false\">(</mo><mrow class=\"dk\" data-k=\"r\"><mi>r</mi></mrow><mo stretchy=\"false\">)</mo><mo>+</mo><mfrac><mrow><msup><mi mathvariant=\"normal\">ℏ</mi><mn>2</mn></msup><mspace width=\"0.167em\"></mspace><mi>l</mi><mo stretchy=\"false\">(</mo><mi>l</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow><mrow><msub><mi>m</mi><mi>q</mi></msub><mspace width=\"0.167em\"></mspace><msup><mrow class=\"dk\" data-k=\"r\"><mi>r</mi></mrow><mn>2</mn></msup></mrow></mfrac><mo fence=\"true\">)</mo></mrow><mi>u</mi><mo>=</mo><mi>E</mi><mspace width=\"0.167em\"></mspace><mi>u</mi></mrow></math>",
+    why:TT("Heavy quarks move slowly enough for the equation from the first derivation. The electric pull is swapped for V, and the two equal quarks circle each other. Again only some energies let the wave die out. A computer has to find them, and it does so for the check below.")},
+    {m:"<math display=\"block\"><mrow><msub><mrow class=\"dk\" data-k=\"M\"><mi>M</mi></mrow><mi>n</mi></msub><msup><mi>c</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><msub><mi>m</mi><mi>q</mi></msub><msup><mi>c</mi><mn>2</mn></msup><mo>+</mo><msub><mi>E</mi><mi>n</mi></msub><mo>+</mo><mi>C</mi></mrow></math>",
+    why:TT("Each level is a particle of its own, with a mass you can weigh. C is one more number to fit, because the potential says nothing about where zero lies. In hydrogen, a jump changes the mass by almost nothing. Here it changes it by a fifth. A charm quark and its antiquark were first seen together in November 1974, and the family of levels convinced physicists that quarks are real.")},
+    {m:"<math display=\"block\"><mrow><mrow><mo fence=\"true\">⟨</mo><mi>W</mi><mo fence=\"true\">⟩</mo></mrow><mo>∼</mo><msup><mi>e</mi><mrow><mo>−</mo><mrow class=\"dk\" data-k=\"sig\"><mi>σ</mi></mrow><mspace width=\"0.167em\"></mspace><mi>A</mi><mi mathvariant=\"normal\">/</mi><mi mathvariant=\"normal\">ℏ</mi><mi>c</mi></mrow></msup></mrow></math>",
+    why:TT("Kenneth Wilson turned the question into one a computer can answer. Follow a pair as it is made, held apart, and brought back. W measures its path. If W shrinks with the area A inside the path, quarks are confined. Supercomputers find that it does while no new quarks can appear. No one has proved it from the equations. It is one of the great open problems of mathematics.")}]});
 /* ATOM-DERIVATIONS END */
 
   /* ---- Try it: every derivation has a picture that answers to sliders, drawn by the models above. A knob is
@@ -306,6 +386,17 @@ LIST.push({
         m.line([[0,0],[120,120]],"var(--ink3)","dv-dash"); Object.keys(BA_MEAS).forEach(function(k){ var p=k.split("-"); m.dot(+p[0],p[1]-p[0],"var(--ink3)",2.2); });
         m.line(range(4,300,4).map(function(a){ var z=bestZ(a,q,s); return a-z>200||z>118?[z,NaN]:[z,a-z]; }),css("math"),"dv-thick");
         return {figs:[g.end(),m.end()], say:none?TT("With so little push there is no best size. Every nucleus would gain by growing, and fusion would pay forever."):TT("The best size is {a} particles, near {E}. Lighter nuclei gain by joining, and heavier ones by splitting.",{a:best,E:AtomI18N.elName(Math.min(118,bestZ(best,q,s)))})+(v.q===100&&v.s===100?" "+TT("These are the real forces."):"")}; }},
+    quark:{about:TT("Take hold of a charm quark and pull it away from its antiquark. The first chart shows the energy that costs, and where the string snaps. The second shows the masses the same string gives to the family of particles made of that pair. Then change the string and see which strength fits."),
+      knobs:[{k:"r",name:TT("Distance, in femtometers"),min:0.1,max:2,step:0.01,v:0.6,d:2},{k:"s",name:TT("String strength, in billions of electronvolts per femtometer"),min:0.5,max:1.5,step:0.01,v:0.9,d:2}],
+      draw:function(v,env,w){ var q=QQ.c, at=snapAt("c",v.s), top=2*q.pair-2*q.m-QC, gone=v.r>=at, E=function(r){ return quarkV(q,v.s,r); }, F=v.s+4/3*q.a*AtomQCD.C.hbarc/(v.r*v.r), rs=range(0.03,2.001,0.01), names=[["1S",0],["1P",1],["2S",2]];
+        var g=chart(w,270,{x:[0,2],y:[-1,3],yt:[0,1,2,3].map(function(y){ return [y,env.nf(y,0)]; }),xt:[0,0.5,1,1.5,2].map(function(x){ return [x,env.nf(x,1)]; }),xn:TT("Distance between the quarks, in femtometers"),yn:TT("Energy put in, in billions of electronvolts")});
+        g.line(rs.map(function(r){ return [r,r>at||E(r)<-1?NaN:E(r)]; }),css("qr"),"dv-thick").line(rs.map(function(r){ return [r,r<at||E(r)>3?NaN:E(r)]; }),css("qr"),"dv-dash").line([[at,top],[2,top]],css("predict"),"dv-thick").mark(at,css("line2"),"dv-dash").dot(v.r,gone?top:Math.max(-1,E(v.r)),"var(--ink)",5);
+        var ms=quarkMasses(v.s).slice(0,3), m=chart(w,270,{x:[0,3],y:[2.7,4.5],yt:[3,3.5,4,4.5].map(function(y){ return [y,env.nf(y,1)]; }),xt:names.map(function(n){ return [n[1]+0.5,n[0]]; }),xn:TT("Level"),yn:TT("Mass, in billions of electronvolts")}), off=0;
+        m.line([[0,2*q.pair],[3,2*q.pair]],css("predict"),"dv-dash");
+        ms.forEach(function(x,i){ off=Math.max(off,Math.abs(x.mine-x.seen)); m.line([[i+0.12,x.seen],[i+0.88,x.seen]],"var(--ink3)","dv-thick"); m.line([[i+0.24,x.mine],[i+0.76,x.mine]],css("qr"),"dv-thick"); });
+        var fig=TT("The masses miss the measured ones by up to {d} million electronvolts.",{d:env.nf(off*1000,0)});
+        return {figs:[g.end(),m.end()], keys:[[["qr",TT("Stretching the string")],["predict",TT("Two mesons instead")]],[["qr",TT("This string")],["ink3",TT("Measured")],["predict",TT("Enough for two mesons")]]],
+          say:(gone?TT("At {r} femtometers the string has snapped, because a new quark and antiquark cost less than a longer string. You hold two mesons, and no quark is alone.",{r:env.nf(v.r,2)}):TT("At {r} femtometers the string pulls with the weight of {w} tonnes. It snaps at {a}.",{r:env.nf(v.r,2),w:env.nf(F*1.602176634e5/9806.65,1),a:env.nf(at,2)}))+" "+(Math.abs(v.s-AtomQCD.C.sigma)<0.005?TT("This is the string the app uses, and the masses fit."):fig)}; }},
     cosmos:{about:TT("Heat the core of a star. The first chart shows two protons meeting: the energies they have, the chance to get through, and the narrow window where both are possible. The second shows the power from the chain and from the cycle."),
       knobs:[{k:"t",name:TT("Temperature, in millions of degrees"),min:4,max:40,step:0.1,v:15.7,d:1},{k:"c",name:TT("Carbon, nitrogen, and oxygen, percent of the gas"),min:0,max:3,step:0.1,v:1,d:1}],
       draw:function(v,env,w){ var t=v.t*1e6, kt=BK*t*1000, eg=gamow(PP)*1000, e0=windowAt(eg/1000,t)*1000, top=Math.exp(-3*e0/kt), es=range(0.05,30,0.15);
@@ -387,6 +478,31 @@ LIST.push({
     return (x===PP?nH*nH/2*Q/2:nH*rho*cno/(14.0030740*mu)*Q)*sv/rho; }
   function crossing(cno){ var a=5e6, b=6e7, i; for(i=0;i<50;i++){ var m=(a+b)/2; if(output(PN,m,0.7,cno/100,1.5e5)>output(PP,m,0.7,0,1.5e5)) b=m; else a=m; } return a; }
 
+  /* two heavy quarks on a string. Masses of the mesons in GeV (Particle Data Group, 2026): the lowest pair, the P states, and so on */
+  var QQ={c:{a:0.4472, m:1.9904, pair:(1.86966+1.86484)/2}, b:{a:0.3554, m:5.3131, pair:(5.27941+5.27972)/2}}, QC=-1.0666;
+  /* each group of levels as one mass, weighted by how many ways its spins can point, which averages the shifts from spin away.
+     The first five masses set the five numbers above (a and m for each kind, and QC) for the app's own string; the last three do not */
+  var PAIRS=[["c",0,0,"1S","J/ψ, η<sub>c</sub>",(3*3.096900+2.98409)/4],["c",0,1,"1P","χ<sub>c</sub>",(3.41550+3*3.51067+5*3.55617)/9],["c",1,0,"2S","ψ(2S), η<sub>c</sub>(2S)",(3*3.686097+3.6378)/4],
+    ["b",0,0,"1S","Υ, η<sub>b</sub>",(3*9.46040+9.3987)/4],["b",0,1,"1P","χ<sub>b</sub>",(9.85944+3*9.89278+5*9.91221)/9],
+    ["b",1,0,"2S","Υ(2S)",10.0234],["b",1,1,"2P","χ<sub>b</sub>(2P)",(10.2325+3*10.25546+5*10.26865)/9],["b",2,0,"3S","Υ(3S)",10.3551]];
+  /* line 14: the k-th level (from 0) for that l, in GeV. The wave is grown outward (Numerov) and its zeros counted; halving closes in on the energy */
+  function quarkLevel(q,sig,k,l){
+    var hc=AtomQCD.C.hbarc, t=hc*hc/q.m, end=sig>0?5:40*hc/(q.m*q.a), n=2400, h=end/n, g=h*h/12, lo=sig>0?-3:-q.m*q.a*q.a, hi=sig>0?6:0, V=[0], i, j;
+    for(i=1;i<=n;i++) V.push(l*(l+1)/(i*i*h*h)+(sig*i*h-4/3*q.a*hc/(i*h))/t);
+    for(j=0;j<42;j++){ var E=(lo+hi)/2, a=0, b=1e-9, f0=0, f1=V[1]-E/t, zero=0;
+      /* at the center the wave goes as r^(l+1), and u times V has a finite value there for l = 0 and l = 1 */
+      var c=l===0?-4/3*q.a*hc/t*b/h:l===1?2*b/(h*h):0, y0=-g*c, y1=b*(1-g*f1);
+      for(i=2;i<=n;i++){ var y2=2*y1-y0+12*g*f1*b; f1=V[i]-E/t; a=b; b=y2/(1-g*f1); y0=y1; y1=y2; if(a*b<0) zero++; if(Math.abs(b)>1e200) break; }
+      if(zero>k) hi=E; else lo=E; }
+    return (lo+hi)/2; }
+  function quarkMasses(sig){ return PAIRS.map(function(p,i){ var q=QQ[p[0]]; return {pair:p[0], name:p[3], who:p[4], seen:p[5], fit:i<5, mine:2*q.m+QC+quarkLevel(q,sig||AtomQCD.C.sigma,p[1],p[2])}; }); }
+  function quarkV(q,sig,r){ return -4/3*q.a*AtomQCD.C.hbarc/r+sig*r; }
+  /* line 9: where the energy put in is enough for two mesons */
+  function snapAt(k,sig){ var q=QQ[k], B=2*q.pair-2*q.m-QC; return (B+Math.sqrt(B*B+16/3*q.a*AtomQCD.C.hbarc*sig))/(2*sig); }
+  /* line 13 read backwards: the straight line through the spins 1 to 4 of ρ(770), a₂(1320), ρ₃(1690) and a₄(1970) gives the string */
+  var SPIN=[0.77526,1.3182,1.6888,1.967];
+  function stringFromSpin(){ var x=SPIN.map(function(m){ return m*m; }), mx=x.reduce(function(a,b){ return a+b; })/4, up=0, dn=0; x.forEach(function(v,i){ up+=(v-mx)*(i+1-2.5); dn+=(v-mx)*(v-mx); }); return dn/up/(2*Math.PI*AtomQCD.C.hbarc); }
+
   var CHECKS={
     hydrogen:function(env){
       var C=env.constants, mu=C.me*C.mp/(C.me+C.mp), k=C.alpha*C.hbar*C.c /* e²/4πε0 */, hc=C.h*C.c/C.qe*1e9, worst=0, ok=true;
@@ -461,9 +577,24 @@ LIST.push({
       if(cno.some(function(q){ return !(q>0); })||!(a>3.5&&a<4.5)||!(b>18&&b<21)||!(c>38&&c<43)||!(cross>15e6&&cross<20e6)) ok=false;
       return {ok:ok, rows:rows, worst:worst, head:[TT("Step"),TT("This derivation"),TT("The app"),TT("Power of the temperature")],
         say:TT("The chain and the cycle give off the same energy, because both turn four hydrogen atoms into one of helium. By these formulas the cycle takes over at about {a} million degrees. The Sun's center is at about {b} million.",{a:env.nf(cross/1e6,0),b:env.nf(SUN_T/1e6,1)}),
-        note:TT("Energies in millions of electronvolts, from measured masses, calculated as this opened. They include the share that neutrinos carry away. Powers are for the Sun's center, and for 100 million degrees in the case of helium.")}; }
+        note:TT("Energies in millions of electronvolts, from measured masses, calculated as this opened. They include the share that neutrinos carry away. Powers are for the Sun's center, and for 100 million degrees in the case of helium.")}; },
+    quark:function(env){
+      var ok=true, worst=0, Q=AtomQCD.C, far=(AtomQCD.mesonV(4)-AtomQCD.mesonV(3.99))/0.01, s=stringFromSpin(), c=snapAt("c",Q.sigma), b=snapAt("b",Q.sigma), t=Q.sigma*1.602176634e5/9806.65;
+      var rows=quarkMasses().map(function(r){ var d=Math.abs(r.mine-r.seen)*1000; if(!(d<(r.fit?3:45))) ok=false; if(!r.fit) worst=Math.max(worst,d);
+        return {name:r.pair==="c"?TT("Charm and its antiquark"):TT("Bottom and its antiquark"), sub:r.name+" · "+r.who, cells:[env.nf(r.mine,3),env.nf(r.seen,3),r.fit?TT("sets the numbers"):TT("predicted")]}; });
+      if(!(Math.abs(far/Q.sigma-1)<0.02)||!(Math.abs(s/Q.sigma-1)<0.05)||!(Math.abs(t-Q.tonnes)<1e-6)||!(c>1&&c<Q.rBreak)||!(b>1&&b<Q.rBreak)) ok=false;
+      return {ok:ok, rows:rows, worst:worst, head:[TT("Two quarks"),TT("This derivation"),TT("Measured"),TT("How it is used")],
+        say:TT("Five masses set the five numbers that line 14 needs. The other three come out within {a} million electronvolts of the measured ones. Spinning mesons, by line 13, give a string of {s} billion electronvolts per femtometer without any of those numbers, and the app uses {t}. That is a pull of {w} tonnes. The string should snap at about {c} femtometers for charm and {b} for bottom. A calculation on a grid gave about {r}.",{a:Math.ceil(worst),s:env.nf(s,2),t:env.nf(Q.sigma,2),w:env.nf(t,1),c:env.nf(c,2),b:env.nf(b,2),r:env.nf(Q.rBreak,2)}),
+        note:TT("Masses in billions of electronvolts, calculated as this opened. Measured values come from the Particle Data Group (2026). Where a level has several particles, their average is shown, and for 2S and 3S of bottom only the one with spin 1. A femtometer is a millionth of a billionth of a meter, a little more than the radius of a proton.")}; }
   };
   var SOURCES={
+    wilson1974:TT("Wilson, K. G. (1974). Confinement of quarks. <i>Physical Review D, 10</i>(8), 2445–2459. https://doi.org/10.1103/PhysRevD.10.2445"),
+    eichten1978:TT("Eichten, E., Gottfried, K., Kinoshita, T., Lane, K. D., &amp; Yan, T.-M. (1978). Charmonium: The model. <i>Physical Review D, 17</i>(11), 3090–3117. https://doi.org/10.1103/PhysRevD.17.3090"),
+    luscher2002:TT("Lüscher, M., &amp; Weisz, P. (2002). Quark confinement and the bosonic string. <i>Journal of High Energy Physics, 2002</i>(07), 049. https://doi.org/10.1088/1126-6708/2002/07/049"),
+    bali2001:TT("Bali, G. S. (2001). QCD forces and heavy quark bound states. <i>Physics Reports, 343</i>(1–2), 1–136. https://doi.org/10.1016/S0370-1573(00)00079-X"),
+    bali2005:TT("Bali, G. S., Neff, H., Düssel, T., Lippert, T., &amp; Schilling, K. (2005). Observation of string breaking in QCD. <i>Physical Review D, 71</i>(11), 114513. https://doi.org/10.1103/PhysRevD.71.114513"),
+    bulava2024:TT("Bulava, J., Knechtli, F., Koch, V., Morningstar, C., &amp; Peardon, M. (2024). <i>The quark-mass dependence of the potential energy between static colour sources in the QCD vacuum with light and strange quarks</i> [Preprint]. arXiv. https://arxiv.org/abs/2403.00754"),
+    pdg2026:TT("Particle Data Group. (2026). Review of particle physics. <i>International Journal of Modern Physics A, 41</i>, 2630011. https://doi.org/10.1142/S0217751X26300115"),
     bethe1936:TT("Bethe, H. A., &amp; Bacher, R. F. (1936). Nuclear physics A: Stationary states of nuclei. <i>Reviews of Modern Physics, 8</i>(2), 82–229. https://doi.org/10.1103/RevModPhys.8.82"),
     bohrwheeler1939:TT("Bohr, N., &amp; Wheeler, J. A. (1939). The mechanism of nuclear fission. <i>Physical Review, 56</i>(5), 426–450. https://doi.org/10.1103/PhysRev.56.426"),
     ame2020:TT("Wang, M., Huang, W. J., Kondev, F. G., Audi, G., &amp; Naimi, S. (2021). The AME 2020 atomic mass evaluation (II). Tables, graphs and references. <i>Chinese Physics C, 45</i>(3), 030003. https://doi.org/10.1088/1674-1137/abddaf"),
@@ -504,8 +635,11 @@ LIST.push({
   function printHTML(d,env){
     return "<div class=\"dv-paper\"><h1>"+esc(d.title)+"</h1><p>"+esc(d.question)+"</p><ol>"+d.lines.map(function(l){ return "<li><div dir=\"ltr\">"+l.m+"</div><p>"+esc(l.why)+"</p></li>"; }).join("")+"</ol>"+
       "<h2>"+TT("What the letters mean")+"</h2><ul>"+Object.keys(d.symbols).map(function(k){ return "<li>"+d.symbols[k].m+" "+esc(d.symbols[k].name)+"</li>"; }).join("")+"</ul>"+
-      "<h2>"+TT("Live check")+"</h2>"+checkHTML(d,env)+"<h2>"+TT("What this leaves out")+"</h2><p>"+esc(d.limit)+"</p><h2>"+TT("Sources")+"</h2>"+sourcesHTML(d)+"</div>";
+      "<h2>"+TT("Live check")+"</h2>"+checkHTML(d,env)+"<h2>"+TT("What this leaves out")+"</h2><p>"+esc(d.limit)+"</p><h2>"+TT("At the frontier")+"</h2>"+nowHTML(d)+"<h2>"+TT("Sources")+"</h2>"+sourcesHTML(d)+"</div>";
   }
+
+  var STATUS={measured:TT("Measured"), achieved:TT("Achieved"), hint:TT("A hint"), open:TT("Open puzzle"), prediction:TT("Prediction"), disputed:TT("Disputed")};
+  function nowHTML(d){ return "<ul class=\"dv-now\">"+d.now.map(function(x){ return "<li><span class=\"lb-nxchip\" data-st=\""+x.st+"\">"+STATUS[x.st]+"</span><p>"+esc(x.text)+"</p><p class=\"dv-fine\"><a href=\""+esc(x.url)+"\" target=\"_blank\" rel=\"noopener\" dir=\"ltr\">"+esc(x.cite)+"</a></p></li>"; }).join("")+"</ul>"; }
 
   /* env: esc-free helpers from the labs. nf(v,digits), line(upper,lower) in nm, color(nm), constants,
      calm(), print(html), copy(line), moved(line), pick(id) */
@@ -515,7 +649,7 @@ LIST.push({
   /* the picture is drawn at the width it has, so its letters are never scaled */
   function tryStart(box,T,env){ var figs=box.querySelector(".dv-figs"), say=box.querySelector(".dv-say"), ins=[].slice.call(box.querySelectorAll("[data-knob]")), wide=0, wait=0;
     function draw(){ var v={}, two=0; ins.forEach(function(x,i){ var k=T.knobs[i]; v[k.k]=+x.value; x.parentNode.querySelector("b").textContent=env.nf(v[k.k],k.d); x.setAttribute("aria-valuetext",env.nf(v[k.k],k.d)); });
-      wide=box.clientWidth; if(!wide) return; two=T===TRY.slater||T===TRY.nucleus||T===TRY.cosmos; var w=two&&wide>=720?Math.floor((wide-26)/2):Math.min(wide,820), o=T.draw(v,env,w);
+      wide=box.clientWidth; if(!wide) return; two=T===TRY.slater||T===TRY.nucleus||T===TRY.cosmos||T===TRY.quark; var w=two&&wide>=720?Math.floor((wide-26)/2):Math.min(wide,820), o=T.draw(v,env,w);
       figs.innerHTML=o.figs.map(function(s,i){ return "<figure style=\"width:"+w+"px\">"+s+(o.keys?"<figcaption>"+o.keys[i].map(function(k){ return "<span><i style=\"background:var(--lb-"+k[0]+")\"></i>"+esc(k[1])+"</span>"; }).join("")+"</figcaption>":"")+"</figure>"; }).join("");
       if(o.html) say.innerHTML=o.say; else say.textContent=o.say; }
     box.addEventListener("input",draw);
@@ -534,7 +668,8 @@ LIST.push({
       tryHTML(d)+
       "<div class=\"dv-check\"><h4>"+TT("Live check")+"</h4>"+checkHTML(d,env)+"</div>"+
       "<div class=\"dv-limit\"><h4>"+TT("What this leaves out")+"</h4><p>"+esc(d.limit)+"</p><details><summary>"+TT("Sources")+"</summary>"+sourcesHTML(d)+"</details>"+
-        "<div class=\"dv-ctl\"><button type=\"button\" class=\"lb-btn sm ghost\" data-dv=\"copy\">"+TT("Copy link")+"</button><button type=\"button\" class=\"lb-btn sm ghost\" data-dv=\"print\">"+TT("Print")+"</button></div></div></section>";
+        "<div class=\"dv-ctl\"><button type=\"button\" class=\"lb-btn sm ghost\" data-dv=\"copy\">"+TT("Copy link")+"</button><button type=\"button\" class=\"lb-btn sm ghost\" data-dv=\"print\">"+TT("Print")+"</button></div></div>"+
+      "<div class=\"dv-front\"><h4>"+TT("At the frontier")+"</h4><p class=\"dv-fine\">"+TT("What experiments and calculations are finding now, and how sure it is.")+"</p>"+nowHTML(d)+"</div></section>";
     var q=function(s){ return host.querySelector(s); }, rows=[].slice.call(host.querySelectorAll(".dv-board li")), board=q(".dv-board"), range=q("input"), play=q("[data-dv=play]");
     [].forEach.call(host.querySelectorAll(".dk"),function(x){ x.style.color="var(--lb-"+d.symbols[x.getAttribute("data-k")].c+")"; });
 
@@ -593,6 +728,6 @@ LIST.push({
       return ["derivation: "+d.id+" agrees with the app's own calculation and with what was measured", !!c&&c.ok, c?c.rows.map(function(r){ return r.name+" "+r.cells.join("/"); }).join(" "):"no check"]; });
   }
   /* i18n:on */
-  return {list:function(){ return LIST.map(function(d){ return {id:d.id, title:d.title}; }); }, has:function(id){ return !!find(id); }, player:player, mount:mount, print:function(id,env){ return printHTML(find(id),env); }, measured:{balmer:BALMER}, tries:TRY, models:{wave:wave, drop:drop, bestSize:bestSize, hiding:hiding, crossing:crossing, chain:function(t){ return output(PP,t,0.7,0,1.5e5); }, cycle:function(t){ return output(PN,t,0.7,0.01,1.5e5); }}, selfTest:selfTest};
+  return {list:function(){ return LIST.map(function(d){ return {id:d.id, title:d.title}; }); }, has:function(id){ return !!find(id); }, player:player, mount:mount, print:function(id,env){ return printHTML(find(id),env); }, measured:{balmer:BALMER}, tries:TRY, models:{wave:wave, drop:drop, bestSize:bestSize, hiding:hiding, crossing:crossing, quarkLevel:quarkLevel, quarkMasses:quarkMasses, snapAt:snapAt, stringFromSpin:stringFromSpin, chain:function(t){ return output(PP,t,0.7,0,1.5e5); }, cycle:function(t){ return output(PN,t,0.7,0.01,1.5e5); }}, selfTest:selfTest};
 })();
 /* ATOM-DERIVE END */

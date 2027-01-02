@@ -6,7 +6,8 @@
     "2.4.0": "Raised on purpose: the labs from 185 to 215 KB, the whole app from 526 to 555 KB, and a language's labs slice from 74 to 92 KB. 2.4.0 added four parts to the Particles lab (fermions and bosons with a ladder to fill, gluons and color with a tube that snaps and the proton's mass by part, the Higgs up close with its field drawn and its decays charted, and reactions and antimatter with a checker of eight reactions), a meson builder, and Up and coming, twenty-seven recent results with their numbers and sources, with seven self-tests. About 1,500 English words of new prose live in the labs, and every language carries them; Russian, Hindi, Bengali, Arabic, and Urdu take two or three bytes a letter. The first screen and the site slices stayed inside their limits.",
     "2.5.0 P1": "Raised on purpose: the whole app from 555 to 600 KB. The derivations need a math font (STIX Two Math, cut down to 31 KB), because no two computers draw equations in the same one, and a player for them. The app's one file carries both. On the website they are a file, a style sheet, and a font of their own, fetched only when a reader opens a derivation, with limits of their own below, so the first screen has not grown.",
     "2.5.0 P2": "Raised on purpose: the derivations from 12 to 20 KB and the whole app from 600 to 610 KB. P2 added four derivations (hydrogen from Schrödinger's equation, a wavelength's color, the filling order, and Slater's shielding), 41 lines with their reasons, and a live check for each. The website still fetches them only when a reader opens one; the first screen and the labs stayed inside their limits.",
-    "2.5.0 P3": "Raised on purpose: the derivations from 20 to 36 KB and the whole app from 610 to 623 KB. P3 added two derivations of 15 lines each (the liquid drop and why iron holds together best; fusion in stars and where the elements come from), their live checks, and a Try it panel under every derivation: seven working models with sliders, drawn as they move. The website still fetches all of it only when a reader opens a derivation; the first screen and the labs stayed inside their limits."
+    "2.5.0 P3": "Raised on purpose: the derivations from 20 to 36 KB and the whole app from 610 to 623 KB. P3 added two derivations of 15 lines each (the liquid drop and why iron holds together best; fusion in stars and where the elements come from), their live checks, and a Try it panel under every derivation: seven working models with sliders, drawn as they move. The website still fetches all of it only when a reader opens a derivation; the first screen and the labs stayed inside their limits.",
+    "2.5.0 P4": "Raised on purpose: the derivations from 36 to 46 KB and the whole app from 623 to 634 KB. P4 added the eighth derivation (16 lines on confinement), its live check, which solves for the masses of eight groups of particles, its Try it panel, and At the frontier: under every derivation, the experiments and calculations that test it now, nineteen in all, each with its status and its source. The website still fetches all of it only when a reader opens a derivation; the first screen and the labs stayed inside their limits."
   },
   "bytes": {
     "first screen (index.html, site.css, and the five scripts it starts with)": {
@@ -35,7 +36,7 @@
       ]
     },
     "the derivations, fetched when one is opened": {
-      "kb": 36,
+      "kb": 46,
       "files": [
         "docs/assets/atom-derive.js",
         "docs/assets/atom-derive.css"
@@ -68,7 +69,7 @@
       ]
     },
     "the whole app in one file": {
-      "kb": 623,
+      "kb": 634,
       "files": [
         "app/atom.html"
       ]

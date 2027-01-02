@@ -94,5 +94,19 @@
     "schrodinger1926",
     "nistAsd",
     "codata2022"
+  ],
+  "now": [
+    {
+      "st": "measured",
+      "text": "One jump in hydrogen has now been measured as 730,690,248,610.79 kilohertz, give or take 0.48. Theory gives the same number. That tests the Standard Model of particle physics to 0.7 parts in a trillion.",
+      "cite": "Maisenbacher et al., Nature 650, 845 (2026)",
+      "url": "https://doi.org/10.1038/s41586-026-10124-3"
+    },
+    {
+      "st": "measured",
+      "text": "The same experiment gives the size of the proton, 0.8406 femtometers. It agrees with the value from hydrogen whose electron is swapped for a muon, a heavier relative. For years the two seemed to disagree.",
+      "cite": "Maisenbacher et al., Nature 650, 845 (2026)",
+      "url": "https://doi.org/10.1038/s41586-026-10124-3"
+    }
   ]
 }

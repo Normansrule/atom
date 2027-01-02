@@ -1979,7 +1979,7 @@
 "in": [
 "app"
 ],
-"n": 1,
+"n": 2,
 "slice": "labs"
 },
 "A ladder of energy levels, the lowest at the bottom. Add identical particles one at a time and see where each one has to go.": {
@@ -2430,6 +2430,13 @@
 "n": 1,
 "slice": "derive"
 },
+"A second place for the rapid process: a giant flare from a magnetar, a neutron star with a very strong magnetic field. Gamma rays seen after a flare in 2004 fit newly made heavy elements, about a millionth of the Sun's mass. The authors estimate that such flares made at least 1 to 10 percent of all of them in our galaxy.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "A sheet of rippling lines. Two bright ripples, two electrons, approach each other; a wavy line, a photon, passes between them, and they turn away. A faint shimmer covers the whole sheet.": {
 "in": [
 "site"
@@ -2485,6 +2492,20 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"A string can also shake, and quantum mechanics never lets it lie still. Add up the smallest shaking of every note it can play, and this is left over. It has no adjustable number in it. Martin Lüscher worked it out around 1980, and calculations on a grid confirm it.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"A string has been snapped in the laboratory, with atoms in place of quarks. Lasers held neutral atoms in a pattern that obeys similar rules, with a string whose strength could be set. The team watched it break as two new charges appeared.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "A tone 40 octaves below this light: {fmt} Hz.": {
 "in": [
@@ -2673,7 +2694,7 @@
 "in": [
 "app"
 ],
-"n": 1,
+"n": 2,
 "slice": "labs"
 },
 "Across a period each step adds a proton that pulls the same shell in tighter, so atoms shrink from left to right.": {
@@ -3604,6 +3625,13 @@
 "n": 1,
 "slice": "site"
 },
+"At the frontier": {
+"in": [
+"app"
+],
+"n": 2,
+"slice": "derive"
+},
 "At the marble. The edge of the atom is {n} meters away in every direction, and there is nothing in between.": {
 "in": [
 "deep.js"
@@ -3624,6 +3652,20 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"At {r} femtometers the string has snapped, because a new quark and antiquark cost less than a longer string. You hold two mesons, and no quark is alone.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"At {r} femtometers the string pulls with the weight of {w} tonnes. It snaps at {a}.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "At {w} nanometers, X is {x}, Y is {y}, and Z is {z}. The screen shows {c}.": {
 "in": [
@@ -4152,12 +4194,19 @@
 "n": 1,
 "slice": "labs"
 },
+"Bali, G. S. (2001). QCD forces and heavy quark bound states. <i>Physics Reports, 343</i>(1–2), 1–136. https://doi.org/10.1016/S0370-1573(00)00079-X": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Bali, G. S., Neff, H., Düssel, T., Lippert, T., &amp; Schilling, K. (2005). Observation of string breaking in QCD. <i>Physical Review D, 71</i>(11), 114513. https://doi.org/10.1103/PhysRevD.71.114513": {
 "in": [
 "app",
 "site"
 ],
-"n": 2,
+"n": 3,
 "slice": "site"
 },
 "Ball, R. D., et al. (NNPDF Collaboration). (2022). Evidence for intrinsic charm quarks in the proton. <i>Nature, 608</i>, 483–487. https://doi.org/10.1038/s41586-022-04998-2": {
@@ -4764,6 +4813,13 @@
 "n": 1,
 "slice": "site"
 },
+"Bottom and its antiquark": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Box filler": {
 "in": [
 "app"
@@ -5066,6 +5122,13 @@
 "n": 3,
 "slice": "labs"
 },
+"Bulava, J., Knechtli, F., Koch, V., Morningstar, C., &amp; Peardon, M. (2024). <i>The quark-mass dependence of the potential energy between static colour sources in the QCD vacuum with light and strange quarks</i> [Preprint]. arXiv. https://arxiv.org/abs/2403.00754": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Bulk properties": {
 "in": [
 "app"
@@ -5111,6 +5174,13 @@
 "slice": "labs"
 },
 "But protons push each other apart. To touch, they would need hundreds of times the energy that the heat of the Sun's core gives them. By the old physics, the Sun could not shine.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"But this strength is not constant. Look closer, with a larger momentum Q, and the force gets weaker. Look from farther away and it grows. David Gross, Frank Wilczek, and David Politzer found this in 1973. Here the number of quark kinds is n with an f, and Lambda is measured. Near Lambda the formula fails, so the rest needs another idea.": {
 "in": [
 "app"
 ],
@@ -5249,6 +5319,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Call the strength of the field G. Around an electric charge it spreads over a sphere, so it thins out: that is the first row. The color field is pulled together into a tube with a cross section A that stays the same, so the field in it never thins: the second row. The tube is a model, but supercomputers that solve the theory on a grid see it form.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Can PEM electrolyzers use far less iridium, or none, while surviving acid and high voltage for years?": {
 "in": [
@@ -5572,6 +5649,13 @@
 "n": 1,
 "slice": "site"
 },
+"Can you see a color outside every curve above? Researchers used a laser to light up thousands of single cells in the eye, aiming only at the cones for medium wavelengths. No natural light can do that, because it always excites the others too. People described a blue-green stronger than any they knew. No screen can show it.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Canada (Saskatchewan, the largest reserves by far), Russia, Belarus, China, Germany.": {
 "in": [
 "app"
@@ -5866,6 +5950,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Charm and its antiquark": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Check": {
 "in": [
@@ -7108,7 +7199,7 @@
 "in": [
 "app"
 ],
-"n": 1,
+"n": 2,
 "slice": "labs"
 },
 "Distance": {
@@ -7125,6 +7216,13 @@
 "n": 1,
 "slice": "site"
 },
+"Distance between the quarks, in femtometers": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Distance between two protons": {
 "in": [
 "app"
@@ -7140,6 +7238,13 @@
 "slice": "labs"
 },
 "Distance from the nucleus, in Bohr radii": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"Distance, in femtometers": {
 "in": [
 "app"
 ],
@@ -7173,6 +7278,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Do the same for the spin J, counted in units of ħ. Each piece adds its momentum times its distance from the middle.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Does berkelium's chemistry mirror terbium's, the lanthanide above it, or do relativistic effects change its bonding and its +4 state?": {
 "in": [
@@ -7208,6 +7320,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Does the table still work at its bottom edge? For the first time, molecules that hold nobelium, element 102, have been identified directly, one atom at a time, by weighing them. The same method can now test whether the heaviest elements still belong in the columns where we put them.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Doesn't hold together": {
 "in": [
@@ -7511,12 +7630,26 @@
 "n": 1,
 "slice": "derive"
 },
+"Each level is a particle of its own, with a mass you can weigh. C is one more number to fit, because the potential says nothing about where zero lies. In hydrogen, a jump changes the mass by almost nothing. Here it changes it by a fifth. A charm quark and its antiquark were first seen together in November 1974, and the family of levels convinced physicists that quarks are real.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Each line is one jump of an electron between two allowed energy levels, and the light carries off exactly the difference. The levels are set by the element's nuclear charge and its electrons, so no two elements have the same set of lines.": {
 "in": [
 "app"
 ],
 "n": 1,
 "slice": "labs"
+},
+"Each new piece of tube holds as much energy as the last one. Here u is the energy packed into each bit of volume. Add it up across the tube, and you have the energy in each length of string. Call it sigma.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Each proton carries +1 and each electron −1, so the charge is {z} − {e} = {qs}.{q}": {
 "in": [
@@ -7596,6 +7729,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Eichten, E., Gottfried, K., Kinoshita, T., Lane, K. D., &amp; Yan, T.-M. (1978). Charmonium: The model. <i>Physical Review D, 17</i>(11), 3090–3117. https://doi.org/10.1103/PhysRevD.17.3090": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Elam, W. T., Ravel, B. D., &amp; Sieber, J. R. (2002). A new atomic database for X-ray spectroscopic calculations. <i>Radiation Physics and Chemistry, 63</i>, 121&ndash;128. Values as carried by XrayDB, version 9.2 (2023).": {
 "in": [
@@ -8004,6 +8144,13 @@
 "n": 1,
 "slice": "derive"
 },
+"Energy put in, in billions of electronvolts": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Energy released, Q": {
 "in": [
 "app"
@@ -8040,6 +8187,13 @@
 "slice": "derive"
 },
 "Energy, this derivation": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"Enough for two mesons": {
 "in": [
 "app"
 ],
@@ -8993,6 +9147,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Five masses set the five numbers that line 14 needs. The other three come out within {a} million electronvolts of the measured ones. Spinning mesons, by line 13, give a string of {s} billion electronvolts per femtometer without any of those numbers, and the app uses {t}. That is a pull of {w} tonnes. The string should snap at about {c} femtometers for charm and {b} for bottom. A calculation on a grid gave about {r}.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Flerovium appears to be a very volatile metal, but with only a few atoms measured, how strongly does it really bond, and did stray molecules skew earlier experiments?": {
 "in": [
@@ -10112,6 +10273,13 @@
 "n": 1,
 "slice": "app"
 },
+"Heavy quarks move slowly enough for the equation from the first derivation. The electric pull is swapped for V, and the two equal quarks circle each other. Again only some energies let the wave die out. A computer has to find them, and it does so for the check below.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Helium and neon": {
 "in": [
 "app"
@@ -10337,6 +10505,13 @@
 "n": 1,
 "slice": "site"
 },
+"How big are the heaviest nuclei? Lasers measured the size of fermium, element 100, in eight isotopes. The size grows smoothly as neutrons are added. The effect of shells fades there, so a heavy nucleus behaves more like a drop.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "How big is a proton?": {
 "in": [
 "site"
@@ -10476,6 +10651,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"How it is used": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "How long does a free neutron live?": {
 "in": [
@@ -10688,6 +10870,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Hydrogen's lines now measure the universe. Between us and distant quasars lies thin gas, and its hydrogen takes a bite out of their light at the first line of the Lyman series. The Dark Energy Spectroscopic Instrument (DESI) read those bites in more than 820,000 quasars. They give a distance scale from about 11 billion years ago to within 0.65 percent.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Hydrogen's nucleus is one proton, and its one electron feels all of its charge; there is nothing in between.": {
 "in": [
@@ -11813,6 +12002,13 @@
 "n": 1,
 "slice": "app"
 },
+"Kenneth Wilson turned the question into one a computer can answer. Follow a pair as it is made, held apart, and brought back. W measures its path. If W shrinks with the area A inside the path, quarks are confined. Supercomputers find that it does while no new quarks can appear. No one has proved it from the equations. It is one of the great open problems of mathematics.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Kept on this device by Atom (normansrule.github.io/atom). Nothing was sent anywhere.": {
 "in": [
 "app"
@@ -11847,6 +12043,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Knocking an electron out of an atom takes time. X-ray pulses shorter than a millionth of a billionth of a second showed inner electrons of oxygen, in a molecule of nitric oxide, leaving up to 700 attoseconds late. An attosecond is a billionth of a billionth of a second. Part of the delay comes from the other electrons, which move while it leaves.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Known limits: the moving three-dimensional pictures (the electron cloud, a molecule) are described in words but cannot be explored further by touch or screen reader, and two small 18-column tables have targets under 44 pixels. If something blocks a student, the <a href=\"https://github.com/Normansrule/atom/issues/new?template=bug-report.yml\">problem report form</a> reaches the author.": {
 "in": [
@@ -12007,6 +12210,13 @@
 "n": 1,
 "slice": "site"
 },
+"Lawrencium, element 103, lets go of its last electron at only about 4.96 electronvolts. That matches calculations with relativity, in which the electron sits in 7p, where Madelung's rule says 6d. Only a few atoms at a time have ever been studied, so no one has seen the arrangement itself.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Layered oxide": {
 "in": [
 "app"
@@ -12020,6 +12230,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Lead-208 has full shells of both protons and neutrons, so it should be a perfect ball. When it is excited, it is not: it stretches a little, like a rugby ball. Three kinds of theory fail to explain how much.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Lead-acid batteries are about 85% of use — every car has one. Also radiation shielding, cable sheathing, and lead in some solders and glasses.": {
 "in": [
@@ -12156,6 +12373,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Level": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Level {n}": {
 "in": [
@@ -12594,6 +12818,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"Lüscher, M., &amp; Weisz, P. (2002). Quark confinement and the bosonic string. <i>Journal of High Energy Physics, 2002</i>(07), 049. https://doi.org/10.1088/1126-6708/2002/07/049": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "MRI contrast": {
 "in": [
@@ -13046,6 +13277,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Mass, in billions of electronvolts": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Mass, lighter after": {
 "in": [
 "app"
@@ -13066,6 +13304,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Masses in billions of electronvolts, calculated as this opened. Measured values come from the Particle Data Group (2026). Where a level has several particles, their average is shown, and for 2S and 3S of bottom only the one with spin 1. A femtometer is a millionth of a billionth of a meter, a little more than the radius of a proton.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Master": {
 "in": [
@@ -13142,7 +13387,7 @@
 "app",
 "site"
 ],
-"n": 7,
+"n": 10,
 "slice": "site"
 },
 "Measured (AME2020): {nf} MeV.": {
@@ -14605,6 +14850,13 @@
 "n": 1,
 "slice": "site"
 },
+"Now test sigma in a different way. Take light quarks on a string of length L that spins like a baton, with its ends at the speed of light. Relativity makes the fast parts count for more. The energy of the whole string is the mass of a meson.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Now the distance. With u = rR, the equation looks like motion along a line. The turning adds a new term that pushes outward, and it is stronger for bigger ℓ.": {
 "in": [
 "app"
@@ -14922,6 +15174,13 @@
 "slice": "site"
 },
 "One full turn brings you back to where you started, so the wave must meet itself there. It does only when a whole number of waves fits around the circle. That is why m is a whole number.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"One jump in hydrogen has now been measured as 730,690,248,610.79 kilohertz, give or take 0.48. Theory gives the same number. That tests the Standard Model of particle physics to 0.7 parts in a trillion.": {
 "in": [
 "app"
 ],
@@ -15282,7 +15541,7 @@
 "in": [
 "app"
 ],
-"n": 1,
+"n": 2,
 "slice": "labs"
 },
 "Open the battery bench. It starts with graphite and lithium cobalt oxide, the cell in most phones.": {
@@ -15560,6 +15819,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Oxygen-28 has 8 protons and 20 neutrons, both numbers that should hold a nucleus extra tightly. It was made at last, and it falls apart at once into oxygen-24 and four neutrons. So 20 is not a special number for every nucleus.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "P(r) = r²R(r)², how far from the nucleus": {
 "in": [
 "site.js"
@@ -15650,7 +15916,7 @@
 "app",
 "site"
 ],
-"n": 2,
+"n": 3,
 "slice": "site"
 },
 "Particles": {
@@ -15659,6 +15925,13 @@
 ],
 "n": 2,
 "slice": "labs"
+},
+"Particles made of four charm quarks exist. The Compact Muon Solenoid (CMS) experiment measured the spin of three of them, and it fits 2. The authors say that favors four quarks held tightly together over two mesons side by side, but does not settle it.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Particles of four and five quarks": {
 "in": [
@@ -16387,7 +16660,7 @@
 "in": [
 "app"
 ],
-"n": 1,
+"n": 2,
 "slice": "labs"
 },
 "Press Listen like a Geiger counter and hear the clicks thin out as the atoms run out.": {
@@ -16748,6 +17021,13 @@
 "n": 1,
 "slice": "derive"
 },
+"Put the two parts together. This is the Cornell potential, first written down in the 1970s. No one has derived it from the theory with pencil and paper. It is a fit, and calculations of quantum chromodynamics (QCD), the theory of the strong force, on a grid agree with it.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Pyrochlore in carbonatite intrusions (weathered carbonatite at Araxá in Brazil is by far the largest deposit) and columbite-tantalite pegmatites.": {
 "in": [
 "app"
@@ -16911,6 +17191,13 @@
 "n": 1,
 "slice": "app"
 },
+"Quarks carry a charge of their own. It comes in three kinds, called red, green, and blue, though it has nothing to do with real color. The strong force acts on it. When a quark meets its own anticolor, the mathematics of three colors gives the pull a strength of 4/3.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Quarks carry a kind of charge called color, drawn here as red, green, and blue. They hold together by trading gluons, and each trade swaps the colors of the two quarks. The three colors always add up to none.": {
 "in": [
 "app"
@@ -16924,6 +17211,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Quarks pulled out of empty space come in pairs whose spins point the same way. The STAR experiment at Brookhaven National Laboratory found that particles made from such pairs keep part of it, 18 percent give or take 4, when they fly out close together. It is a way to watch confinement happen.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Quarks trade color": {
 "in": [
@@ -17858,7 +18152,7 @@
 "in": [
 "app"
 ],
-"n": 1,
+"n": 2,
 "slice": "labs"
 },
 "Seen from above. A ring {n} meters across is the edge of the atom. At its center is a football field, {m} meters long, drawn to the same scale. The nucleus is a marble on the field’s center spot, far too small to see from here.": {
@@ -18294,6 +18588,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Slater's rules treat the other electrons as a fixed cloud. In argon that is not enough: electrons from 3s and 3p leave up to about 290 attoseconds apart, and the timing comes out right only when the calculation lets the electrons react to one another.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Slater's stand-in for the shell number": {
 "in": [
 "app"
@@ -18399,6 +18700,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"So the string never lets go. It snaps instead. Once the energy put in is enough to make a new quark and antiquark, they appear at the broken ends. You wanted one quark and you get two mesons, each with a pair inside. That is why a quark never comes out alone.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "So the sum must end, and it ends only if the top of that fraction reaches zero for some whole k. That makes n a whole number, always bigger than ℓ. The sums that end are the associated Laguerre polynomials.": {
 "in": [
@@ -19059,6 +19367,20 @@
 "n": 1,
 "slice": "site"
 },
+"Stretching the string": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"String strength, in billions of electronvolts per femtometer": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Stromeyer and Hermann": {
 "in": [
 "app"
@@ -19312,6 +19634,20 @@
 ],
 "n": 2,
 "slice": "site"
+},
+"Take a quark and an antiquark very close together. The force looks like the electric pull in hydrogen, and fades with distance in the same way. Only the strength is different: alpha with an s stands where electricity has 1/137.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"Take hold of a charm quark and pull it away from its antiquark. The first chart shows the energy that costs, and where the string snaps. The second shows the masses the same string gives to the family of particles made of that pair. Then change the string and see which strength fits.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Take it with you": {
 "in": [
@@ -19868,6 +20204,13 @@
 "n": 1,
 "slice": "app"
 },
+"The CNO cycle has been seen at work in the Sun. The Borexino detector, deep under a mountain in Italy, caught its neutrinos. They show that about one percent of the Sun's energy comes from the cycle, and that the Sun holds more carbon and nitrogen than some had thought.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "The Calculate lab": {
 "in": [
 "app"
@@ -19937,6 +20280,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"The James Webb Space Telescope looked at the glow left after two dense stars merged. It saw a line that fits tellurium, element 52, which the rapid process should make in large amounts.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "The James Webb Space Telescope's 18 mirror segments are beryllium, which stays stiff in deep-space cold; some fusion blanket designs use beryllium to multiply neutrons for breeding tritium.": {
 "in": [
@@ -20563,6 +20913,13 @@
 "n": 1,
 "slice": "app"
 },
+"The force is carried by gluons, and there are eight kinds. A particle of light has no electric charge, so two beams of light pass through each other. Gluons do carry color, so they pull on one another too. That is the great difference from electricity.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "The force that changes what a thing is": {
 "in": [
 "site"
@@ -20738,6 +21095,13 @@
 "n": 1,
 "slice": "site"
 },
+"The length drops out of the two. Plot the spin of mesons against their mass squared, and they should lie on a straight line, with a slope that gives sigma. They do. Such lines were seen in the 1960s, before anyone had a theory of quarks.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "The lightest element with no stable isotope at all, and the first element to be made artificially — hence the name, from the Greek for 'artificial'. Its absence leaves a gap in the periodic table's abundance curve that Mattauch's rule explains.": {
 "in": [
 "app"
@@ -20779,6 +21143,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"The masses miss the measured ones by up to {d} million electronvolts.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "The masses the Higgs field gives the proton's three quarks": {
 "in": [
@@ -21209,6 +21580,13 @@
 "n": 1,
 "slice": "site"
 },
+"The same experiment gives the size of the proton, 0.8406 femtometers. It agrees with the value from hydrogen whose electron is swapped for a muon, a heavier relative. For years the two seemed to disagree.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "The same push, again and again. The photon has no rest mass and never stops. The electron jumps ahead; the top quark barely moves. Between pushes nothing slows down: the field resists a change in motion, not motion. The lanes are not to scale. At true scale the electron would cross the page 340,000 times before the top quark crossed it once.": {
 "in": [
 "site"
@@ -21348,6 +21726,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"The string is a picture that works well, not something proved. The levels treat the quarks as slow. Bottom quarks move at about 0.3 of the speed of light and charm quarks at nearly half, so charm is the rougher case. The small shifts from the spins of the quarks are averaged away. The fitted strength of the short-range pull is different for charm and bottom, as line 3 says it should be. Lines 11 to 13 give the light quarks no mass and leave out how they spin. The snapping distance here is where new mesons become possible, and a real string wavers around that point. The newest calculations on a grid put the string about a tenth stronger than the app does. Nothing here covers matter so hot that the strings melt.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "The strong force acts only on the six quarks and on the gluon that carries it.": {
 "in": [
@@ -21782,7 +22167,7 @@
 "in": [
 "app"
 ],
-"n": 5,
+"n": 6,
 "slice": "derive"
 },
 "This derivation leaves out the electron's spin, relativity, and the Lamb shift, so the energies differ from the measured ones by about one part in a hundred thousand. Only an atom with one electron can be solved exactly like this. For every other atom, Atom's orbitals are approximations.": {
@@ -21847,6 +22232,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"This is the string the app uses, and the masses fit.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "This is {el}&rsquo;s <b>{orb}</b> orbital, computed rather than drawn: <b>ψ = R(r) · Y(θ, φ)</b>. It holds the electron that puts {el} in the {blk} block, and that subshell is full, so it is perfectly round. The other {n, plural, one {# electron screens} other {# electrons screen}} the nucleus, so it feels a charge of about <b>{ze}</b>, not {Z} (Slater&rsquo;s rules).": {
 "in": [
@@ -21917,6 +22309,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"This string": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Thompson, Ghiorso, and Seaborg": {
 "in": [
@@ -22459,6 +22858,13 @@
 "n": 1,
 "slice": "labs"
 },
+"Two experiments at the Large Hadron Collider see more pairs of top quarks than expected just where a pair has barely enough energy to exist. It fits a top quark and its antiquark that hold on to each other for an instant before they decay. Whether it is that, or a new particle, is still being studied.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Two famous anomalies: one closed, one still being tested": {
 "in": [
 "app"
@@ -22493,6 +22899,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Two mesons instead": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Two more things that are not obvious": {
 "in": [
@@ -22570,6 +22983,13 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"Two quarks": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Two to a box, opposite spins (the Pauli exclusion principle). The boxes keep this rule for you.": {
 "in": [
@@ -23192,6 +23612,13 @@
 "n": 1,
 "slice": "site"
 },
+"What does it cost to pull? The first part dies away, and the second does not. However far apart they are, the quarks pull on each other with the same force, about the weight of fifteen tonnes. The energy needed to separate them completely has no limit.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "What each element is helping build right now. Pick a field to light up its elements; every card ends with an open problem someone could take on.": {
 "in": [
 "site.js"
@@ -23205,6 +23632,20 @@
 ],
 "n": 1,
 "slice": "app"
+},
+"What experiments and calculations are finding now, and how sure it is.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"What happens if you try to pull a quark out of a proton?": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "What holds it together": {
 "in": [
@@ -23403,6 +23844,13 @@
 ],
 "n": 1,
 "slice": "site"
+},
+"Where does the string of real QCD break? A calculation with quarks as light as the real ones finds hints of it between about 0.96 and 1.16 femtometers. Older work with heavier quarks gave about 1.25.": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "Where each element was made. Most of the hydrogen and helium are from the Big Bang; nearly everything heavier was forged in stars, their explosions, and their collisions. Pick a source to see its share.": {
 "in": [
@@ -23650,6 +24098,13 @@
 "n": 1,
 "slice": "app"
 },
+"Why a quark never comes out alone": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "Why can’t a quark ever escape?": {
 "in": [
 "site"
@@ -23838,6 +24293,13 @@
 ],
 "n": 1,
 "slice": "labs"
+},
+"Wilson, K. G. (1974). Confinement of quarks. <i>Physical Review D, 10</i>(8), 2445–2459. https://doi.org/10.1103/PhysRevD.10.2445": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
 },
 "With 2 electrons, each one is pulled by the nucleus and pushed by the other, and no exact formula exists. The standard shortcut:": {
 "in": [
@@ -25515,6 +25977,13 @@
 "n": 1,
 "slice": "app"
 },
+"distance between the quarks": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "distance where the outer electrons are most likely to be": {
 "in": [
 "app"
@@ -25761,6 +26230,13 @@
 "n": 1,
 "slice": "derive"
 },
+"energy in each length of string": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "energy of a collision": {
 "in": [
 "app"
@@ -25783,6 +26259,13 @@
 "slice": "site"
 },
 "energy of the photon": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"energy of the pull": {
 "in": [
 "app"
 ],
@@ -26827,6 +27310,13 @@
 "n": 2,
 "slice": "labs"
 },
+"mass of a meson": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "masses": {
 "in": [
 "app"
@@ -27683,6 +28173,13 @@
 "n": 1,
 "slice": "site"
 },
+"predicted": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "probability density; the brightness you see": {
 "in": [
 "app"
@@ -28090,6 +28587,13 @@
 "n": 1,
 "slice": "app"
 },
+"sets the numbers": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "shader Y_lm = YlmReal for l ≤ 3": {
 "in": [
 "app"
@@ -28216,6 +28720,13 @@
 "n": 1,
 "slice": "site"
 },
+"spin of a meson": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
 "spontaneous fission": {
 "in": [
 "app"
@@ -28294,6 +28805,13 @@
 "slice": "labs"
 },
 "strength of the electric push": {
+"in": [
+"app"
+],
+"n": 1,
+"slice": "derive"
+},
+"strength of the strong force": {
 "in": [
 "app"
 ],

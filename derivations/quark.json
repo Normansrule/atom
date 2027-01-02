@@ -1,0 +1,148 @@
+{
+  "id": "quark",
+  "order": 8,
+  "title": "Why a quark never comes out alone",
+  "question": "What happens if you try to pull a quark out of a proton?",
+  "symbols": {
+    "V": {
+      "tex": "V",
+      "name": "energy of the pull",
+      "color": "bench"
+    },
+    "r": {
+      "tex": "r",
+      "name": "distance between the quarks",
+      "color": "math"
+    },
+    "as": {
+      "tex": "\\alpha_s",
+      "name": "strength of the strong force",
+      "color": "e"
+    },
+    "sig": {
+      "tex": "\\sigma",
+      "name": "energy in each length of string",
+      "color": "qr"
+    },
+    "M": {
+      "tex": "M",
+      "name": "mass of a meson",
+      "color": "predict"
+    },
+    "J": {
+      "tex": "J",
+      "name": "spin of a meson",
+      "color": "explore"
+    }
+  },
+  "lines": [
+    {
+      "tex": "\\frac{4}{3} = \\frac{N^2-1}{2N}, \\qquad N = 3",
+      "why": "Quarks carry a charge of their own. It comes in three kinds, called red, green, and blue, though it has nothing to do with real color. The strong force acts on it. When a quark meets its own anticolor, the mathematics of three colors gives the pull a strength of 4/3."
+    },
+    {
+      "tex": "\\sym{V}(\\sym{r}) = -\\frac{4}{3}\\,\\frac{\\sym{as}\\,\\hbar c}{\\sym{r}}",
+      "why": "Take a quark and an antiquark very close together. The force looks like the electric pull in hydrogen, and fades with distance in the same way. Only the strength is different: alpha with an s stands where electricity has 1/137."
+    },
+    {
+      "tex": "\\sym{as}(Q) = \\frac{12\\pi}{(33-2n_f)\\,\\ln(Q^2/\\Lambda^2)}",
+      "why": "But this strength is not constant. Look closer, with a larger momentum Q, and the force gets weaker. Look from farther away and it grows. David Gross, Frank Wilczek, and David Politzer found this in 1973. Here the number of quark kinds is n with an f, and Lambda is measured. Near Lambda the formula fails, so the rest needs another idea."
+    },
+    {
+      "tex": "N^2 - 1 = 8",
+      "why": "The force is carried by gluons, and there are eight kinds. A particle of light has no electric charge, so two beams of light pass through each other. Gluons do carry color, so they pull on one another too. That is the great difference from electricity."
+    },
+    {
+      "tex": "\\begin{array}{l} \\displaystyle G \\propto \\frac{1}{4\\pi \\sym{r}^2} \\\\ \\displaystyle G \\propto \\frac{1}{A} \\end{array}",
+      "why": "Call the strength of the field G. Around an electric charge it spreads over a sphere, so it thins out: that is the first row. The color field is pulled together into a tube with a cross section A that stays the same, so the field in it never thins: the second row. The tube is a model, but supercomputers that solve the theory on a grid see it form."
+    },
+    {
+      "tex": "\\frac{d\\sym{V}}{d\\sym{r}} = \\int_A u \\, dA = \\sym{sig}",
+      "why": "Each new piece of tube holds as much energy as the last one. Here u is the energy packed into each bit of volume. Add it up across the tube, and you have the energy in each length of string. Call it sigma."
+    },
+    {
+      "tex": "\\sym{V}(\\sym{r}) = -\\frac{4}{3}\\,\\frac{\\sym{as}\\,\\hbar c}{\\sym{r}} + \\sym{sig}\\,\\sym{r}",
+      "why": "Put the two parts together. This is the Cornell potential, first written down in the 1970s. No one has derived it from the theory with pencil and paper. It is a fit, and calculations of quantum chromodynamics (QCD), the theory of the strong force, on a grid agree with it."
+    },
+    {
+      "tex": "F = \\frac{d\\sym{V}}{d\\sym{r}} = \\frac{4}{3}\\,\\frac{\\sym{as}\\,\\hbar c}{\\sym{r}^2} + \\sym{sig} \\;\\rightarrow\\; \\sym{sig}",
+      "why": "What does it cost to pull? The first part dies away, and the second does not. However far apart they are, the quarks pull on each other with the same force, about the weight of fifteen tonnes. The energy needed to separate them completely has no limit."
+    },
+    {
+      "tex": "\\sym{V}(\\sym{r}_s) + 2m_q c^2 + C = 2\\sym{M}_{q\\bar{u}}\\,c^2",
+      "why": "So the string never lets go. It snaps instead. Once the energy put in is enough to make a new quark and antiquark, they appear at the broken ends. You wanted one quark and you get two mesons, each with a pair inside. That is why a quark never comes out alone."
+    },
+    {
+      "tex": "\\Delta \\sym{V} = -\\frac{\\pi\\,\\hbar c}{12\\,\\sym{r}}",
+      "why": "A string can also shake, and quantum mechanics never lets it lie still. Add up the smallest shaking of every note it can play, and this is left over. It has no adjustable number in it. Martin Lüscher worked it out around 1980, and calculations on a grid confirm it."
+    },
+    {
+      "tex": "\\sym{M}c^2 = 2\\int_0^{L/2} \\frac{\\sym{sig}\\,ds}{\\sqrt{1-(2s/L)^2}} = \\frac{\\pi\\,\\sym{sig}\\,L}{2}",
+      "why": "Now test sigma in a different way. Take light quarks on a string of length L that spins like a baton, with its ends at the speed of light. Relativity makes the fast parts count for more. The energy of the whole string is the mass of a meson."
+    },
+    {
+      "tex": "\\hbar \\sym{J} = \\frac{2\\,\\sym{sig}}{c}\\int_0^{L/2} \\frac{2s^2/L\\;ds}{\\sqrt{1-(2s/L)^2}} = \\frac{\\pi\\,\\sym{sig}\\,L^2}{8c}",
+      "why": "Do the same for the spin J, counted in units of ħ. Each piece adds its momentum times its distance from the middle."
+    },
+    {
+      "tex": "\\sym{J} = \\frac{(\\sym{M}c^2)^2}{2\\pi\\,\\sym{sig}\\,\\hbar c}",
+      "why": "The length drops out of the two. Plot the spin of mesons against their mass squared, and they should lie on a straight line, with a slope that gives sigma. They do. Such lines were seen in the 1960s, before anyone had a theory of quarks."
+    },
+    {
+      "tex": "-\\frac{\\hbar^2}{m_q}\\frac{d^2u}{d\\sym{r}^2} + \\left(\\sym{V}(\\sym{r}) + \\frac{\\hbar^2\\,l(l+1)}{m_q\\,\\sym{r}^2}\\right)u = E\\,u",
+      "why": "Heavy quarks move slowly enough for the equation from the first derivation. The electric pull is swapped for V, and the two equal quarks circle each other. Again only some energies let the wave die out. A computer has to find them, and it does so for the check below."
+    },
+    {
+      "tex": "\\sym{M}_n c^2 = 2m_q c^2 + E_n + C",
+      "why": "Each level is a particle of its own, with a mass you can weigh. C is one more number to fit, because the potential says nothing about where zero lies. In hydrogen, a jump changes the mass by almost nothing. Here it changes it by a fifth. A charm quark and its antiquark were first seen together in November 1974, and the family of levels convinced physicists that quarks are real."
+    },
+    {
+      "tex": "\\left\\langle W \\right\\rangle \\sim e^{-\\sym{sig}\\,A/\\hbar c}",
+      "why": "Kenneth Wilson turned the question into one a computer can answer. Follow a pair as it is made, held apart, and brought back. W measures its path. If W shrinks with the area A inside the path, quarks are confined. Supercomputers find that it does while no new quarks can appear. No one has proved it from the equations. It is one of the great open problems of mathematics."
+    }
+  ],
+  "check": "quark",
+  "limit": "The string is a picture that works well, not something proved. The levels treat the quarks as slow. Bottom quarks move at about 0.3 of the speed of light and charm quarks at nearly half, so charm is the rougher case. The small shifts from the spins of the quarks are averaged away. The fitted strength of the short-range pull is different for charm and bottom, as line 3 says it should be. Lines 11 to 13 give the light quarks no mass and leave out how they spin. The snapping distance here is where new mesons become possible, and a real string wavers around that point. The newest calculations on a grid put the string about a tenth stronger than the app does. Nothing here covers matter so hot that the strings melt.",
+  "sources": [
+    "wilson1974",
+    "eichten1978",
+    "luscher2002",
+    "bali2001",
+    "bali2005",
+    "bulava2024",
+    "takahashi2002",
+    "pdg2026"
+  ],
+  "now": [
+    {
+      "st": "measured",
+      "text": "Two experiments at the Large Hadron Collider see more pairs of top quarks than expected just where a pair has barely enough energy to exist. It fits a top quark and its antiquark that hold on to each other for an instant before they decay. Whether it is that, or a new particle, is still being studied.",
+      "cite": "ATLAS Collaboration, Reports on Progress in Physics (2026)",
+      "url": "https://doi.org/10.1088/1361-6633/ae60a0"
+    },
+    {
+      "st": "measured",
+      "text": "Quarks pulled out of empty space come in pairs whose spins point the same way. The STAR experiment at Brookhaven National Laboratory found that particles made from such pairs keep part of it, 18 percent give or take 4, when they fly out close together. It is a way to watch confinement happen.",
+      "cite": "STAR Collaboration, Nature (2026)",
+      "url": "https://doi.org/10.1038/s41586-025-09920-0"
+    },
+    {
+      "st": "achieved",
+      "text": "A string has been snapped in the laboratory, with atoms in place of quarks. Lasers held neutral atoms in a pattern that obeys similar rules, with a string whose strength could be set. The team watched it break as two new charges appeared.",
+      "cite": "González-Cuadra et al., Nature 642, 321 (2025)",
+      "url": "https://doi.org/10.1038/s41586-025-09051-6"
+    },
+    {
+      "st": "hint",
+      "text": "Where does the string of real QCD break? A calculation with quarks as light as the real ones finds hints of it between about 0.96 and 1.16 femtometers. Older work with heavier quarks gave about 1.25.",
+      "cite": "Cea et al., arXiv:2607.07143 (2026)",
+      "url": "https://arxiv.org/abs/2607.07143"
+    },
+    {
+      "st": "measured",
+      "text": "Particles made of four charm quarks exist. The Compact Muon Solenoid (CMS) experiment measured the spin of three of them, and it fits 2. The authors say that favors four quarks held tightly together over two mesons side by side, but does not settle it.",
+      "cite": "CMS Collaboration, Nature 648, 58 (2025)",
+      "url": "https://doi.org/10.1038/s41586-025-09711-7"
+    }
+  ]
+}

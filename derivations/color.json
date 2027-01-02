@@ -67,5 +67,13 @@
     "wyman2013",
     "srgb1999",
     "nistAsd"
+  ],
+  "now": [
+    {
+      "st": "measured",
+      "text": "Can you see a color outside every curve above? Researchers used a laser to light up thousands of single cells in the eye, aiming only at the cones for medium wavelengths. No natural light can do that, because it always excites the others too. People described a blue-green stronger than any they knew. No screen can show it.",
+      "cite": "Fong et al., Science Advances 11 (2025)",
+      "url": "https://doi.org/10.1126/sciadv.adu1052"
+    }
   ]
 }

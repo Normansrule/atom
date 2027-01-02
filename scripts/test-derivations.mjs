@@ -67,13 +67,13 @@ function world(change = (x) => x) {
   const read = (f) => fs.readFileSync(path.join(ROOT, "docs", "assets", f), "utf8"), ctx = { TT: (s, v = {}) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]), AtomI18N: { elName: (z) => "Z" + z }, console, Math };
   ctx.window = ctx; vm.createContext(ctx); vm.runInContext(read("atom-data.js") + "\nthis.QM=QM;", ctx);
   const eng = read("atom-engines.js"), app = fs.readFileSync(path.join(ROOT, "app", "atom.html"), "utf8");
-  vm.runInContext(eng.slice(eng.indexOf("var AtomColor"), eng.indexOf("var AtomQCD")), ctx);
+  vm.runInContext(eng.slice(eng.indexOf("var AtomColor"), eng.indexOf("})();", eng.indexOf("var AtomQCD")) + 5), ctx);
   vm.runInContext(/\/\* ATOM-DERIVE BEGIN \*\/[\s\S]*?\/\* ATOM-DERIVE END \*\//.exec(app)[0], ctx);
   const ie = JSON.parse(/var IE1=(\[[^\]]*\])/.exec(app)[1]), C = ctx.QM.C, ry = C.Rinf / (1 + C.me / C.mp);
   return { run: () => Object.fromEntries(ctx.AtomDerive.selfTest(change({ constants: { ...C }, ie: (z) => ie[z - 1], line: (u, l) => 1e9 / ry / (1 / (l * l) - 1 / (u * u)) })).map((r) => [r[0].split(" ")[1], r])), ctx };
 }
 test("every derivation agrees with the app and with what was measured", () => {
-  const r = world().run(); assert.deepEqual(Object.keys(r), ["hydrogen", "balmer", "color", "filling", "slater", "nucleus", "cosmos"]);
+  const r = world().run(); assert.deepEqual(Object.keys(r), ["hydrogen", "balmer", "color", "filling", "slater", "nucleus", "cosmos", "quark"]);
   for (const k in r) assert.ok(r[k][1], r[k].join(" | "));
 });
 test("each check fails when what it rests on is wrong", () => {
@@ -87,6 +87,8 @@ test("each check fails when what it rests on is wrong", () => {
   const n = world(); vm.runInContext("SEMF.aC*=1.2;", n.ctx); assert.equal(n.run().nucleus[1], false);
   const s = world(); s.ctx.QM.C.alpha *= 1.1; assert.equal(s.run().cosmos[1], false);
   const h = world(); vm.runInContext("MASS_EXCESS.he4+=0.01;", h.ctx); assert.equal(h.run().cosmos[1], false);
+  const g = world(); g.ctx.AtomQCD.C.sigma *= 1.08; assert.equal(g.run().quark[1], false);
+  const m = world(); m.ctx.AtomQCD.mesonV = (r) => r * r; assert.equal(m.run().quark[1], false);
 });
 
 // ---- the models under the Try it sliders
@@ -114,6 +116,37 @@ test("the cycle passes the chain a little above the Sun's center, sooner with mo
   const { crossing, chain, cycle } = M(), t = crossing(1);
   assert.ok(t > 18e6 && t < 19.5e6, "crossing at " + t); assert.ok(crossing(3) < t && crossing(0.3) > t);
   assert.ok(chain(15.7e6) > cycle(15.7e6) && chain(25e6) < cycle(25e6));
+});
+test("a pair of heavy quarks has hydrogen's levels when the string is taken away", () => {
+  const { quarkLevel } = M(), hc = 0.1973269804, a = 0.45, m = 5, ry = m * (4 * a / 3) ** 2 / 4;
+  for (const [k, l, n] of [[0, 0, 1], [1, 0, 2], [0, 1, 2]]) assert.ok(Math.abs(quarkLevel({ a, m }, 0, k, l) / (-ry / (n * n)) - 1) < 2e-3, `n ${n}, l ${l}: ` + quarkLevel({ a, m }, 0, k, l));
+  /* and the levels of a string alone: the first zero of the Airy function */
+  assert.ok(Math.abs(quarkLevel({ a: 0, m: 1.5 }, 0.9, 0, 0) / (2.33810741 * (0.9 * 0.9 * hc * hc / 1.5) ** (1 / 3)) - 1) < 1e-3);
+});
+test("the five fitted numbers fit their five masses, and the three masses left over come out by themselves", () => {
+  const rows = M().quarkMasses(); assert.equal(rows.length, 8);
+  rows.forEach((r) => assert.ok(Math.abs(r.mine - r.seen) < (r.fit ? 0.001 : 0.035), r.pair + r.name + " " + r.mine + " " + r.seen));
+  assert.deepEqual([...rows].map((r) => r.fit), [true, true, true, true, true, false, false, false]);
+});
+test("the string snaps where the energy put in would make two mesons, sooner when it is stronger", () => {
+  const { snapAt } = M(), c = snapAt("c", 0.9), b = snapAt("b", 0.9);
+  assert.ok(c > 0.95 && c < 1.15 && b > 1.1 && b < 1.3, c + " " + b); assert.ok(snapAt("c", 1.3) < c && snapAt("c", 0.6) > c);
+});
+test("the spinning mesons give a string close to the app's, and use none of the fitted numbers", () => {
+  const s = M().stringFromSpin(); assert.ok(s > 0.86 && s < 0.94, "string " + s);
+});
+test("every derivation says what is being tested now, each with a status and a source that can be opened", () => {
+  for (const d of readAll()) { assert.ok(d.now && d.now.length, d.id + " has nothing under At the frontier");
+    for (const x of d.now) { assert.match(x.url, /^https:\/\/(doi\.org|arxiv\.org\/abs)\//); assert.match(x.cite, /\((19|20)\d\d\)$/); assert.ok(x.text.length > 60); } }
+});
+test("a frontier item with an unknown status, or a link that is not https, stops the build", () => {
+  const it = { st: "measured", text: "Something was measured.", cite: "A, B 1 (2026)", url: "https://doi.org/10.1/x" };
+  assert.ok(compile(doc({ now: [it] })).includes('now:[{st:"measured", text:TT("Something was measured.")'));
+  assert.throws(() => compile(doc({ now: [{ ...it, st: "sure" }] })), /status/); assert.throws(() => compile(doc({ now: [{ ...it, url: "http://x.org" }] })), /https/); assert.throws(() => compile(doc({ now: [{ ...it, cite: "" }] })), /source/);
+});
+test("the page and the paper both carry the frontier, with its status in words", () => {
+  const w = world(), h = w.ctx.AtomDerive.print("quark", { constants: { ...w.ctx.QM.C }, nf: (v, d) => v.toFixed(d), color: () => "" });
+  assert.match(h, /At the frontier/); assert.match(h, /Measured/); assert.match(h, /href="https:/);
 });
 test("every Try it panel draws and speaks at both ends of every slider, with no number missing", () => {
   const w = world(), T = w.ctx.AtomDerive.tries, ie = JSON.parse(/var IE1=(\[[^\]]*\])/.exec(fs.readFileSync(path.join(ROOT, "app", "atom.html"), "utf8"))[1]), C = w.ctx.QM.C, ry = C.Rinf / (1 + C.me / C.mp);

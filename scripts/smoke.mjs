@@ -930,7 +930,7 @@ await visit("2.5 derivation, still", `${BASE}#lab=math&derive=balmer&line=3`, as
   // on a short window, scrolled to the end, the reason once slid over the live check below it
   await page.setViewportSize({ width: 1280, height: 720 });
   const under = await page.evaluate(async () => { document.querySelector(".dv-limit").scrollIntoView(); await new Promise((r) => setTimeout(r, 200)); const box = (e) => e.getBoundingClientRect(), a = box(document.querySelector(".dv-side"));
-    return [...document.querySelectorAll(".dv-try,.dv-check,.dv-limit")].filter((e) => { const b = box(e); return a.right > b.left + 1 && a.left < b.right - 1 && a.bottom > b.top + 1 && a.top < b.bottom - 1; }).map((e) => e.className); });
+    return [...document.querySelectorAll(".dv-try,.dv-check,.dv-limit,.dv-front")].filter((e) => { const b = box(e); return a.right > b.left + 1 && a.left < b.right - 1 && a.bottom > b.top + 1 && a.top < b.bottom - 1; }).map((e) => e.className); });
   !under.length ? ok(n, "scrolled to the end, the reason covers nothing below it") : fail(n, "the reason covers " + under.join(", "));
 }, { wait: 4000, context: { reducedMotion: "reduce" } });
 
@@ -954,7 +954,7 @@ await visit("2.5 app derivation", `${BASE}app/#lab=math&derive=balmer&line=8`, a
   await page.focus(".dv-board"); await page.keyboard.press("Space"); (await dvLine(page)) === 1 ? ok(n, "play from the last line starts again") : fail(n, "Space on the last line went to " + (await dvLine(page)));
 }, { wait: 6000 });
 
-// 2.5: seven derivations to choose from, and the cards that lead to them
+// 2.5: eight derivations to choose from, and the cards that lead to them
 for (const app of ["", "app/"]) await visit(`2.5 choosing a derivation${app && ", app"}`, `${BASE}${app}#lab=math&derive=hydrogen&line=2`, async (page, n) => {
   await board(page); const seen = [];
   for (const id of await page.evaluate(() => [...document.querySelectorAll("[data-pick]")].map((b) => b.dataset.pick))) {
@@ -964,7 +964,7 @@ for (const app of ["", "app/"]) await visit(`2.5 choosing a derivation${app && "
       return { id, on, hash: location.hash, focus: document.activeElement.dataset.pick, ok: !!document.querySelector(".dv-check .dv-ok"), rows: document.querySelectorAll(".dv-tw tbody tr").length, out, wide: b.scrollWidth - b.clientWidth }; }, id));
   }
   const bad = seen.filter((x) => x.on !== x.id || x.focus !== x.id || !x.ok || x.rows < 4 || x.out || x.wide > 0);
-  seen.length === 7 && !bad.length ? ok(n, "each of the seven opens, keeps the focus on its name, passes its live check, and shows every line inside its board") : fail(n, JSON.stringify(bad.length ? bad : seen));
+  seen.length === 8 && !bad.length ? ok(n, "each of the eight opens, keeps the focus on its name, passes its live check, and shows every line inside its board") : fail(n, JSON.stringify(bad.length ? bad : seen));
   const card = await page.evaluate(() => [1, 24, 17, 26, 6].map((z) => /derive=(\w+)/.exec(AtomLabs.cardActions(z))?.[1]).join());
   card === "hydrogen,filling,slater,nucleus,cosmos" ? ok(n, "the cards of hydrogen, chromium, chlorine, iron, and carbon lead to their own derivations") : fail(n, "cards lead to " + card);
   await page.evaluate(() => { const a = document.createElement("div"); a.innerHTML = AtomLabs.cardActions(24); document.body.append(a); a.querySelector("a").click(); a.remove(); });
@@ -986,6 +986,8 @@ await visit("2.5 try it", `${BASE}#lab=math&derive=hydrogen&line=3`, async (page
   /runs away/.test(off) && /dies out/.test(on) && /−3\.40/.test(on) ? ok(n, "hydrogen's wave runs away at n = 1.90 and dies out at 2, at −3.40 electronvolts") : fail(n, off + " | " + on);
   await press(page, "[data-pick=nucleus]"); await board(page); const real = (await trying(page)).say, strong = await say(0, 200), none = await say(0, 0), size = (s) => +/size is (\d+)/.exec(s)?.[1];
   size(real) >= 56 && size(real) <= 62 && size(strong) < 40 && /no best size/.test(none) ? ok(n, `the best nucleus has ${size(real)} particles, ${size(strong)} with twice the push, and none without it`) : fail(n, [real, strong, none].join(" | "));
+  await press(page, "[data-pick=quark]"); await board(page); const held = await say(0, 0.6), split = await say(0, 1.5), weak = await say(1, 0.6);
+  /pulls with the weight of/.test(held) && /snapped/.test(split) && /miss the measured ones/.test(weak) ? ok(n, "the string holds at 0.6 femtometers, has snapped at 1.5, and a weaker one misses the measured masses") : fail(n, [held, split, weak].join(" | "));
 }, { wait: 4000 });
 
 await visit("2.5 try it on a phone", `${BASE}app/#lab=math&derive=nucleus&line=15`, async (page, n) => {
@@ -994,11 +996,28 @@ await visit("2.5 try it on a phone", `${BASE}app/#lab=math&derive=nucleus&line=1
   m.over <= 0 && !m.out && !m.small && /^1,1$/.test(m.scale) ? ok(n, "both charts fit at 360 pixels at full size, and every control has room for a thumb") : fail(n, JSON.stringify(m));
 }, { wait: 6000, viewport: { width: 360, height: 740 } });
 
+// 2.5, P4: the tube that snaps in Particles leads to the derivation behind it
+await visit("2.5 from the tube to its math", `${BASE}#lab=particles&view=color`, async (page, n) => {
+  await until(page, () => !!document.querySelector("#labsHost [data-smtube]"), null, 30000); await press(page, '#labsHost a[href$="derive=quark"]');
+  (await until(page, () => document.querySelector("[data-pick=quark]")?.getAttribute("aria-pressed") === "true", null, 8000)) ? ok(n, "the link under the tube opens the quark derivation") : fail(n, "the link did not open the derivation");
+}, { wait: 4000 });
+
+// 2.5, P4: what is being tested now, under every derivation, on a phone too
+await visit("2.5 at the frontier", `${BASE}#lab=math&derive=quark&line=9`, async (page, n) => {
+  await board(page); const bad = [];
+  for (const id of await page.evaluate(() => [...document.querySelectorAll("[data-pick]")].map((b) => b.dataset.pick))) {
+    await press(page, `[data-pick=${id}]`); await board(page);
+    const m = await page.evaluate(() => { const f = document.querySelector(".dv-front"), li = [...f.querySelectorAll("li")], w = f.getBoundingClientRect(); return { li: li.length, whole: li.every((x) => x.querySelector(".lb-nxchip").textContent && x.querySelector("p").textContent.length > 60 && /^https:/.test(x.querySelector("a").href) && x.querySelector("a").rel === "noopener"), out: [...f.querySelectorAll("*")].filter((x) => x.getBoundingClientRect().right > w.right + 1).length, over: document.documentElement.scrollWidth - innerWidth }; });
+    if (!m.li || !m.whole || m.out || m.over > 0) bad.push(id + " " + JSON.stringify(m));
+  }
+  !bad.length ? ok(n, "all eight say what is being tested now, how sure it is, and where it is published, and fit at 360 pixels") : fail(n, bad.join(" | "));
+}, { wait: 4000, viewport: { width: 360, height: 740 } });
+
 // what a derivation looks like, in both themes, against the pictures in scripts/shots. Chromium only: each engine smooths
 // letters its own way. SMOKE_SHOTS=write takes new ones; look at them before they are committed.
 if (ENGINE === "chromium" && !(ONLY && !ONLY.test("2.5 shots")) && !(SKIP && SKIP.test("2.5 shots"))) {
   const n = "2.5 shots", dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "shots"); console.log(`\n${n}`);
-  for (const [id, at] of [["hydrogen", 14], ["balmer", 8], ["color", 7], ["filling", 11], ["slater", 9], ["nucleus", 15], ["cosmos", 15]]) for (const theme of ["dark", "light"]) {
+  for (const [id, at] of [["hydrogen", 14], ["balmer", 8], ["color", 7], ["filling", 11], ["slater", 9], ["nucleus", 15], ["cosmos", 15], ["quark", 9]]) for (const theme of ["dark", "light"]) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 1700 }, reducedMotion: "reduce", colorScheme: theme });
     await page.goto(`${ORIGIN}${BASE}app/#lab=math&derive=${id}&line=${at}`, { waitUntil: "load" }); await board(page);
     await page.evaluate((t) => { document.documentElement.setAttribute("data-theme", t); return document.fonts.ready; }, theme);

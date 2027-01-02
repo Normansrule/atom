@@ -107,5 +107,25 @@
     "ame2020",
     "epelbaum2013",
     "johnson2019"
+  ],
+  "now": [
+    {
+      "st": "measured",
+      "text": "The James Webb Space Telescope looked at the glow left after two dense stars merged. It saw a line that fits tellurium, element 52, which the rapid process should make in large amounts.",
+      "cite": "Levan et al., Nature 626, 737 (2024)",
+      "url": "https://doi.org/10.1038/s41586-023-06759-1"
+    },
+    {
+      "st": "hint",
+      "text": "A second place for the rapid process: a giant flare from a magnetar, a neutron star with a very strong magnetic field. Gamma rays seen after a flare in 2004 fit newly made heavy elements, about a millionth of the Sun's mass. The authors estimate that such flares made at least 1 to 10 percent of all of them in our galaxy.",
+      "cite": "Patel et al., The Astrophysical Journal Letters 984, L29 (2025)",
+      "url": "https://arxiv.org/abs/2501.09181"
+    },
+    {
+      "st": "measured",
+      "text": "The CNO cycle has been seen at work in the Sun. The Borexino detector, deep under a mountain in Italy, caught its neutrinos. They show that about one percent of the Sun's energy comes from the cycle, and that the Sun holds more carbon and nitrogen than some had thought.",
+      "cite": "Borexino Collaboration, Physical Review D 108, 102005 (2023)",
+      "url": "https://doi.org/10.1103/PhysRevD.108.102005"
+    }
   ]
 }

@@ -82,5 +82,19 @@
     "madelung1936",
     "allen2002",
     "pdg2024"
+  ],
+  "now": [
+    {
+      "st": "measured",
+      "text": "Does the table still work at its bottom edge? For the first time, molecules that hold nobelium, element 102, have been identified directly, one atom at a time, by weighing them. The same method can now test whether the heaviest elements still belong in the columns where we put them.",
+      "cite": "Pore et al., Nature 644 (2025)",
+      "url": "https://doi.org/10.1038/s41586-025-09342-y"
+    },
+    {
+      "st": "open",
+      "text": "Lawrencium, element 103, lets go of its last electron at only about 4.96 electronvolts. That matches calculations with relativity, in which the electron sits in 7p, where Madelung's rule says 6d. Only a few atoms at a time have ever been studied, so no one has seen the arrangement itself.",
+      "cite": "Sato et al., Nature 520, 209 (2015)",
+      "url": "https://doi.org/10.1038/nature14342"
+    }
   ]
 }
